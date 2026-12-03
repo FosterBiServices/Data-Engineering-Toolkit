@@ -1,4 +1,4 @@
-/* Data File Explorer: column checks. No DOM, so Node can test it.
+/* File reader for the Data Notebook: column checks. No DOM, so Node can test it.
    F.profiler(names, kinds, info) -> { add(batch), finish() -> result }. Every value is looked at once, as it streams past. */
 (function (root) {
   'use strict';
@@ -143,11 +143,12 @@
     return {
       cols,
       add(batch) {
+        const rn = batch.rowNos;   // the rows' numbers in the file, when the batch is a filtered part of it
         for (let i = 0; i < batch.n; i++) {
-          n++;
-          for (let c = 0; c < cols.length; c++) cols[c].add(batch.cols[c][i], n);
+          n++; const at = rn ? rn[i] : n;
+          for (let c = 0; c < cols.length; c++) cols[c].add(batch.cols[c][i], at);
           const h = hashRow(batch.cols, i), first = rows.get(h);
-          if (first === undefined) rows.set(h, n); else { dupRows++; if (dupEx.length < 20) dupEx.push({ row: n, first }); }
+          if (first === undefined) rows.set(h, at); else { dupRows++; if (dupEx.length < 20) dupEx.push({ row: at, first }); }
           if (preview.length < keepRows) preview.push(batch.cols.map(cc => cc[i]));
         }
       },
@@ -258,6 +259,13 @@
       if (I.multiline) add('info', '', 'Values that run over more than one line', I.multiline.toLocaleString('en-US') + ' row' + (I.multiline > 1 ? 's hold' : ' holds') + ' a line break inside a quoted value. Fine for most tools; some line-by-line tools split them.');
       if (I.blankLines) add('info', '', 'Blank lines', I.blankLines.toLocaleString('en-US') + ' blank line' + (I.blankLines > 1 ? 's were' : ' was') + ' skipped.');
     }
+    if (info.xlsx) {
+      const I = info.xlsx, many = (n, one, more) => n.toLocaleString('en-US') + (n > 1 ? more : one);
+      if (I.extraCells) add('high', '', 'Values outside the named columns', many(I.extraCells, ' cell has', ' cells have') + ' a value left or right of the columns named in the header row, so they aren’t read. Name the column, or check the header row.', I.extraEx.slice(0, F.EX));
+      if (I.noValue) add('medium', '', 'Formulas with no saved result', many(I.noValue, ' formula has', ' formulas have') + ' no value saved in the file, so they read as empty. Open the workbook in Excel and save it to store the results.', I.noValueEx.slice(0, F.EX));
+      if (I.merged) add('info', '', 'Merged cells', many(I.merged, ' merged area', ' merged areas') + '. Only the top-left cell of each holds the value; the others read as empty.');
+      if (I.aboveHeader) add('info', '', 'Rows above the column names', many(I.aboveHeader, ' row', ' rows') + ' with values sit above the header row and were skipped (often a title). Set “Column names in row” in Read options if the wrong row was used.');
+    }
     const order = { high: 0, medium: 1, info: 2 };
     find.sort((a, b) => order[a.level] - order[b.level]);
     return { rows: n, cols: out, findings: find, dupRows, preview, info };
@@ -270,11 +278,12 @@
     const m = new Map(); let n = 0, nullKeys = 0; const nullEx = [];
     return {
       add(batch) {
+        const rn = batch.rowNos;
         for (let i = 0; i < batch.n; i++) {
-          n++; let k = '', hasNull = false;
+          n++; const at = rn ? rn[i] : n; let k = '', hasNull = false;
           for (const c of idx) { const v = batch.cols[c][i]; if (v === null || v === undefined || v === '') hasNull = true; k += (v === null || v === undefined ? '\u0000' : String(v)) + '\u0001'; }
-          if (hasNull) { nullKeys++; if (nullEx.length < F.EX) nullEx.push(n); }
-          const e = m.get(k); if (e) { e.c++; if (e.rows.length < 5) e.rows.push(n); } else m.set(k, { c: 1, rows: [n] });
+          if (hasNull) { nullKeys++; if (nullEx.length < F.EX) nullEx.push(at); }
+          const e = m.get(k); if (e) { e.c++; if (e.rows.length < 5) e.rows.push(at); } else m.set(k, { c: 1, rows: [at] });
         }
       },
       finish() {

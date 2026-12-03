@@ -1,4 +1,4 @@
-/* Example for the Data File Explorer: a small, made-up orders file with problems put in on purpose. Generic data only. */
+/* Example for the Data Notebook: a small, made-up orders file with problems put in on purpose. Generic data only. */
 (function (root) {
   root.DFR_EXAMPLE = function () {
     const names = ['Avery Stone', 'Jordan Lee', 'Riley Chen', 'Morgan Diaz', 'Casey Patel', 'Taylor Brooks', 'Jamie Fox', 'Drew Park'];

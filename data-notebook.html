@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Data File Explorer</title>
-<meta name="description" content="Open a CSV, Parquet file or Delta table in your browser: see the first rows and check every column for missing values, odd types, duplicates and more. Nothing is uploaded or installed.">
+<title>Data Notebook</title>
+<meta name="description" content="Open a CSV, Excel workbook, Parquet file or Delta table and work through it in steps, like a notebook with no code: show rows, filter, choose columns, check every column, summarize, check a key, download as CSV or Excel. Read in your browser; nothing is uploaded or installed.">
 <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAOoElEQVR4XuVbe4xc11n/nXNf89jZXa/tPEntBDtu3ToN0IaaAEEVKK1oC3+wEm4ECkhVhYRaBBJIoGIiBBIgqhZVIEQbVU2rIBYJmrZKC2ooQZFpKdDGdRrHEOImOHb92vXuvO7roN935s7cuXNnfMfYjaP85PHcvXPmzPm+8z1+5zvnKkxCAYcV8FAKQDcO/OL9UMnPmhQHocwuBbQAtrkuYQywCaNOKo0jMM7fd45+6ksAUuCwBh4yAPgaoiCINKLgqN116Oc1nN8A1FuU0jAmBfga//51CAUojeGYYb6eIvnT3tOP/rUd7EhGIqeAVQdYSxbuXt2Zpv5fKe39DAU2aWxgkEIZ9sz21+vsZzCgIRhloKCVdhUVYtLos1qH79v6xtpZDGTNKcBqJbhr9XYHweNKu/tMHMZQRos6X9XgLKpUub5r0vh4gv47+0+v/U9mCfR3Co/W639hW+KlR5R295okjKCU96qWuwhjIuX4nknjE06kD24++8hF4DA0Vp+hSaexG39SOX4l4bVWcBw9+dLjxkKHcbQpfeX9iNdT2xUczlHl/Wk1FttKQrvyOLGUkbJKYFx9xnZfP/DAz2nHXzNxP4aCO2vmlVLodPswUTzZTGs0mjUbXBQQxhpR5Aza5SRRBjU/Hg46NQq90AUYZvKuDMDzEvhuKuGd6IQeQMOVYDx6126CupcM202FQazcwE2TcLV79DN/q3DfYbd+4cS/K+0eQBozzGcjngCFD8MIb37D7bhz981IjbFh0UCs4sL6Fv7pq8fgOEAUO7hlqY0fvu0c0tzksH2UaPzz8zehE1ldN7wY991xGp4zEpTQCvjqiztwaqMJz02RpAo/tvs0tjdDcKSZ+J4Gjp9t4ejplTFlTUEC7WqTxke7K3t/SDXuOnQ/4HwRJjGDKF8KrRR6/RB7dt2M/3jsT1AP/NJ2D/7Wx/DI33wZzaUWHv+lL+DevReQhlYYIkkBpw589Ik78WuPvU3ufeQ9/4oPvv05JF26gm1HpWkfeOrECt758P1o93wc+sH/wqcfeAppPOpP7EAD57cc/MifvwvPn28hEEuYlaw4c44Ckne4JsWqdhyYNE2hZs9+HCW45cYVET6OEyhKNbBE/u17LvbRMiKDxVqE71tqo91WCBMFxYb8yURhmzLYu+MS1MBveZ32FNa7jC3MYvyn4EdG+lishdjcqmPPjg0R7EJHwR20Y59pCiwGCW5e7OK5s0uoIZnNVpgVtOOkSbLqQuGgkByb56f7jjg2RFBjjARAukQG49AdFELGBg7KKDF1CW7sPgtSmrNnJD5k4DXvcfYZ5Ph9+jy/yz7YF8F2VGS+nbiKBmi/scSGClBGWZlxUCuo11mGVy3fU8i84EXkPytG8Dzyn12VdnMxNGFGoOychuY89JYzk0XkMtA6hlYxIzPlP7sq7eYm6TK4JsNwRbuxv+C6NH1G+VQCY4Y4Scg7JQ5IVlBG/JRmyeidNeU1AyEjfgZe2/s5lzJKIj37yHI829Ed2Gd+0AyYNf6enqHxcqiZOT8P8XvPwemzFxHFCTx3PFs6js0Kz7/0XShPYbPv4cxWDbtv7AGh9WvRYWqg6sDJ9YVhpOa10ziNFdL3LDTQLHzg2JkaLvV8KCfFyfUWtGuwsznqTybSATbaGmc266KEedSgGgfeW7k9/bvfj/C2H7gTb/j+W5FSGMWwxMCkcf7iJh5/8j/FVKLEwe6VTdy766wEqGzG2DpKHfzjiVtESUQriPBTe0/B04zetqXIpYCnTu7ECxdaQ4v5yT2nsL3ZH1oB9eS5Bt8+s4Svv7SjCg8Yj0XzKEAGpTW2tjpAp5djYgO4LprbWmItNPl+rBGH5byqViswwV65Mbp+giDPBKm0kfeM4KZo+hWYYAGVXYCgz/f7IXasLOGmfbsGgip511pjs93Fiy+fQy3whSUGboJWbdLAOGuhkE4721qlWG7FpdmA7TJSw99ZakTCOvPgX1FiECezqFw5KiuAph7FMW5YWcKXPvkh7CXhSSm4VQDFbHd6eO+vfwRf/pdvot6sYWWphUYjsFk2B1rHxY02LtGSACwuNLBtqTmRDRgPOp0+zl3clN+gYm/YvmilLNLrKMGZ8+tIkgE9r4jKa33OftiPsO+OW/HGvbdJtK8FnrwHvidBcftyCz9xzxuR9EI4jiMDlvw8KKVk71RavTai0rzmvWI7fpd98DNaFH9PslChTyIIXLgSmCuHNEFlC8gQJ6nMPGFTmzVHsQZl0A+joR1aTlCSZYVL5PmCpb9lKPKKaZwh324ezK0ACp2ZfZH1XY4lXo+o7AJVMW2GrlfMbQHijymZWzpmAWSChMPknUOpZZfdLLk3xSsmMMXRKqGyAuy6W2Gr05OUx1ceLqsgALY6/cFqzg6fvKHon+JCBSWxeFvM73SpBLZIIsUPSbfTmfuVxIHKCuCs12s1HH32JD74+w/j7v23y70sDjBLnL14CZ/6u6+gttCQZfP59U0060HpTG5udYfBcuNSW/oqgqK2u/1ButWSZqUWWVAg2/XDGEyFs1aqZZiLCWbotHusbEz2pxRqzfpwlhToKmxWIC6KGYNWYO/zimlusopj1/4mF6qyDDShLEm1061jGipbgAxUKjoptOegvlAf61OKoFEssSBwPDHHduQLG8wPi9dczcWpllog0Yk8uDqdWMgIuYqcYTtxBalHlMSBK4y+1RUgpScjpOfjf/grePPrd9vF0IAJcmAXN7bwqw99HMf/+yUYXcdv3vc0Dt19Et0wqwgNqK/W+IMn3oQvfPt1Ism795/E77z9Wzk3sNZQ94FHv7ELH37yAAI3huu52L68IMvu/JovK9ayKFs1cGaorABHaWx2O3jrgT144D0/PtWkVt9xEL/7R5/GjTd7+MC9z+DW5RDRiBuJSwQN4P1bx/HYsV3Sz/vvOY577jiPfmdUFJVVngfsbLbxiX/bh0s9BztavsSUJF9mHiDwXWx2erJanccVKisgg0RmBixZ8TETWJ2TITJAZeyPrLATuuj0I4Qxzda2Y9GDRY4wYWHF3uN10ldoh0rqgAQtwE9tH/lNDxsr5p3n6ZhbAUSW2qymB2bNgkkhNXLg9jUqirK+ycJnsSbIe2yXCUsRs+9fS1x1JvhqwxVZQJkLMCAmajyXs36XvbLAzb9ZISoWRZNB26x6Thegq2cl8WuFuRUgtcExU7ei+YN71i2Y1xUafoxGYODpkckzgDkB4Ms22OC7TgonMGgmNu/bGGAkCLKPvBKEP5SkwSugAILKCkhMino9wDeffQGfeezJqWlw7YtH4C8EuNB28WdP7Z+aBv/ya/uGAY/XOxaiqWlwo0s+EaPdDVEL+lPTYMQjDXNqYi4mmBGhME4m9gYzIpRxBc4gNz+rESF3KhHqx+NEiJhGhOYVfi4LsGbJWoBGGoVo97Ym3XJAhbM01fTCCSrM6M7Ste+MqHDDi0qpMFs0udE5iNUUnAouy4JzTvwQlV3AQiFNEnzgwZ+euhj68MOfw/pGG9rRCIJg5mKIlkR4rotWgVrbX7OLoW6P5MYWZZeXm1MXQ1ypzovKCuDMtztdvOXAHnz0Q7889XdYwPzjj61hcfuS1Ah93y1dDrO/s+c3pJ+lxSYWF2oTCx2aNGuCp757EUmSoNVqYmW5Wbog4tm9fhQhnDMOVFaAxPbUYKHBgZYXRFgTWGgEQg4zf7Qps6CvweGGDOybh9HSYsNBTsyKwOyTLlBcEVrS9D1YDRK2FG63xotBhwpgWToPmxQLKFu1ljSsurit2q4MV50JXmkweqVQ2QUyMAKPTHBUjbPb5ld3ofK9wNwKcB3WAyeNzm5sKKkXZHlqal4u+Ku0K/WVcb/ONk7KMPW3LoPKLsBlqB94OP78/+LYiRel+tPjUjeKZTOEW+asAX7la8fg1HyJ2jxURRvJDlVk77Sgbi8cDo3XWX4fawtIH3bThYe0IsTcKyz0SfT7sdQh5znuIKl2nt3hrPKy1Gripp3LMzdHMzJkt6vGwc8oSBYvKLQ9eDFpWVYoC36PgVYOZxXAUp3drr/cnI9jLheQHd/Ax7kLGzj30pmZ2+PZgFmhKQvT+QVVRqMnNWV3oTLF2A1ae0hrrM9Cu3kwlwLEDHshfvSt+2cekJC0JwcXHFHYGHcdbKezHyqUYL+NZt0Kmue5g+14HsfJZpYlMbLMfDuxTHHF8i32WaisAA6y2w+x7/Zb8MQjvzdxRCbD+377L/CJR/8BC8sL2LmyiFrNn2SCSmH9UkdiBrG8tIDlxcZQIRkoGBX18tl1Me9Ws44bdiyWlMTsbtWpMxfEQuYJiJUVILXAKMFNO7eJ8Pyh/CGpKInhux5233YDDEvng90jDmxi8aJ4+GkUf3ktDK/QUPYPpB9bh2Q7mv8kExyU09hnLmZUARVQfWtNDkpagTiYvKYNHBloVHaIugTFrbEqmFYKnTPu5cEHItCeJ3XMysXEPOb3ykLU1uahsu/Ys2nFgyzluBzbu5ol62sHHhOVzZXv8P8jUt/nMzaXg+Rrx8aDxK4I8+8UPjsoKdYwo79iWXwaxrbV/h+2Pm74yliZcYS7TGvG8HiVuMNUCAnxHIm0zAZUBHO53a3VQoGpmOdeeBnKY1BLEaeDYKj49NLoRSLD1JZB0pwebyPttZY+svOIEuHlcHShrZxZMEjtTuzloYymzJT9mjwwka0VqJz82sDCHqwkrc3cxRY+PB5eHl88kweElv5ms892cjahwBe4NU4uUMFKxh+Y4JCuxSMzRLZCLENxQTV923t8N1hSZYmzVt4en3hkZnXVwdpaUn/Toc9pt/YuE0sBbuYTY3l6Ou5b3PuraIavBPjkmFvz0rj3+e63Hn03ZddY2y8VJTd2HzRJeIKPlrHhrPHJLhCDYPF1vQvPx+aS8ARlpcyUffCo7GFsPvvI+USF9xuTHFdu4NFUqqbG6xt8cFKeFPMoG2WkrHxmkA+L5hLLa/rR2Qyv6Yenh3hNPT7/f9EB4uCl8YvvAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMCIgZmlsbD0iIzBBMkQ1QSI+PC9yZWN0PjxyZWN0IHg9IjY4IiB5PSI0NCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiByeD0iMiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjEyIj48L3JlY3Q+PHJlY3QgeD0iMzYiIHk9IjYwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIiBmaWxsLW9wYWNpdHk9IjAuMTIiPjwvcmVjdD48cmVjdCB4PSI1MiIgeT0iNjAiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgcng9IjIiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC4xMiI+PC9yZWN0PjxyZWN0IHg9IjY4IiB5PSI2MCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiByeD0iMiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjEyIj48L3JlY3Q+PHJlY3QgeD0iMzYiIHk9Ijc2IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIiBmaWxsLW9wYWNpdHk9IjAuMTIiPjwvcmVjdD48cmVjdCB4PSI1MiIgeT0iNzYiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgcng9IjIiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC4xMiI+PC9yZWN0PjxyZWN0IHg9IjY4IiB5PSI3NiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiByeD0iMiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjEyIj48L3JlY3Q+PHJlY3QgeD0iMzYiIHk9IjI4IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIiBmaWxsLW9wYWNpdHk9IjAuMTIiPjwvcmVjdD48cmVjdCB4PSI1MiIgeT0iMjgiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgcng9IjIiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC4xMiI+PC9yZWN0PjxyZWN0IHg9IjY4IiB5PSIyOCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiByeD0iMiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjEyIj48L3JlY3Q+PHJlY3QgeD0iMjAiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIj48L3JlY3Q+PHJlY3QgeD0iMjAiIHk9IjI4IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIj48L3JlY3Q+PHJlY3QgeD0iMjAiIHk9IjQ0IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIj48L3JlY3Q+PHJlY3QgeD0iMjAiIHk9IjYwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIj48L3JlY3Q+PHJlY3QgeD0iMjAiIHk9Ijc2IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIj48L3JlY3Q+PHJlY3QgeD0iMzYiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRjJBOTAwIj48L3JlY3Q+PHJlY3QgeD0iNTIiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRjJBOTAwIj48L3JlY3Q+PHJlY3QgeD0iNjgiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRjJBOTAwIj48L3JlY3Q+PHJlY3QgeD0iMzYiIHk9IjQ0IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRjJBOTAwIj48L3JlY3Q+PHJlY3QgeD0iNTIiIHk9IjQ0IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRjJBOTAwIj48L3JlY3Q+PC9zdmc+">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -502,7 +502,7 @@ pre.stepcode{margin:0;padding:8px 10px;max-height:260px;overflow:auto;background
 .taskbody textarea { min-height: 64px; font-family: var(--mono); font-size: 13px; width: 100%; }
 @media (max-width: 560px) { .taskfold { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: center; } .taskfold .tsum { grid-column: 2; white-space: normal; } .taskfold .tlab { min-width: 0; } }
 .taskbody .picker-head h3 { font-size: 13px; } .taskbody .picker-head .hint { font-size: 12px; color: var(--muted); font-weight: 400; }
-/* Data File Explorer */
+/* File reader pages (Data Notebook) */
 .drop{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:2px dashed var(--line);border-radius:12px;padding:22px 16px;background:var(--surface);color:var(--ink)}
 .drop.over{border-color:var(--gold);background:var(--accent-soft)}
 .drop:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -566,143 +566,169 @@ dl.kv dd{margin:0;font-family:var(--mono);font-size:12.5px;overflow-wrap:anywher
 table.sumtable th{cursor:pointer}
 table.sumtable th[aria-sort]::after{content:' ↓';color:var(--muted)}
 table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
+
+/* Data Notebook: a plain column of steps, each with its result under it */
+.nbwrap{max-width:1120px;gap:14px;padding-block:18px 56px}
+.nbbar{display:flex;gap:12px;align-items:center;background:var(--band);color:var(--band-ink);border-radius:10px;padding:10px 14px;border-bottom:3px solid var(--gold)}
+.nbbar img{width:34px;height:34px;flex:none;border-radius:8px}
+.nbbar .txt{display:flex;flex-direction:column;min-width:0}
+.nbbar h1{font-size:20px;color:var(--band-ink)}
+.nbbar .txt span{font-size:13px;color:var(--band-muted)}
+.nbbar .clear-btn{align-self:center}
+.nbhead .suite-nav{margin-bottom:-4px}
+.filecard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:10px;position:sticky;top:0;z-index:5}
+.fc-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.fc-icon{width:30px;height:36px;flex:none;border-radius:4px;border:1.5px solid var(--accent);position:relative;background:linear-gradient(var(--line),var(--line)) 6px 12px/16px 1.5px no-repeat,linear-gradient(var(--line),var(--line)) 6px 18px/16px 1.5px no-repeat,linear-gradient(var(--line),var(--line)) 6px 24px/12px 1.5px no-repeat}
+.fc-main{flex:1 1 220px;min-width:0}
+.fc-name{font-family:var(--mono);font-size:14.5px;font-weight:500;overflow-wrap:anywhere}
+.fc-meta{font-size:13px;color:var(--muted)}
+.fc-btns{display:flex;flex-wrap:wrap;gap:6px}
+.fc-opts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;border-top:1px solid var(--line);padding-top:10px}
+.fc-opts .note{flex-basis:100%}
+.nbempty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:2px dashed var(--line);border-radius:12px;padding:40px 16px;background:var(--surface)}
+.nbempty>span:not(.btns){font-size:14px;color:var(--muted);max-width:60ch}
+.nbempty .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}
+.dropveil{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:color-mix(in srgb,var(--band) 55%,transparent);pointer-events:none}
+.dropveil span{background:var(--surface);color:var(--ink);border:2px dashed var(--gold);border-radius:12px;padding:22px 30px;font-weight:600}
+.cells{display:flex;flex-direction:column}
+.cell{display:grid;grid-template-columns:44px minmax(0,1fr);border:1px solid transparent;border-radius:10px;padding:6px 6px 6px 0}
+.cell:hover,.cell:focus-within{border-color:var(--line);background:color-mix(in srgb,var(--surface) 55%,transparent)}
+.cell.err{border-color:color-mix(in srgb,var(--err) 45%,transparent)}
+.cell-gut{display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:6px}
+.runbtn{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent);display:grid;place-items:center;padding:0}
+.runbtn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.runbtn::before{content:'';border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor;margin-left:3px}
+.cell.running .runbtn::before{border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;width:12px;height:12px;margin:0;animation:nbspin .8s linear infinite}
+@keyframes nbspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.cell.running .runbtn::before{animation:none}}
+.cno{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.cell-main{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cell-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-height:30px}
+.cell-title{font-family:var(--cond);font-weight:600;font-size:16px;background:none;border:0;padding:0;color:var(--ink);text-align:left}
+.cell-title::before{content:'▾ ';color:var(--muted);font-size:12px}
+.cell.folded .cell-title::before{content:'▸ '}
+.cell-sum{display:flex;flex-wrap:wrap;gap:4px;min-width:0;flex:1 1 120px}
+.cell-sum span{font-family:var(--mono);font-size:12px;background:var(--surface-2);color:var(--muted);border-radius:999px;padding:1px 9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cell-tools{display:flex;gap:2px;margin-left:auto;opacity:.35}
+.cell:hover .cell-tools,.cell:focus-within .cell-tools{opacity:1}
+.cell-tools button{border:0;background:none;color:var(--muted);width:28px;height:28px;border-radius:6px;font-size:15px;line-height:1;padding:0}
+.cell-tools button:hover{background:var(--surface-2);color:var(--ink)}
+.cell-tools button[data-act=del]:hover{color:var(--err)}
+.cell.folded .cell-form,.cell.folded .cell-out{display:none}
+.cell-form{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.cell-form .line{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.cell-form input[type=number]{width:96px;font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:5px 7px}
+.cell-form input[type=text]{width:170px;padding:5px 8px}
+.cell-form select{padding:5px 6px;max-width:220px}
+.cell-form .lbl{font-size:12.5px;color:var(--muted);font-weight:500}
+.cell-form .x{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;padding:2px 6px;border-radius:50%}
+.cell-form .x:hover{color:var(--err)}
+.cell-form textarea{font-family:var(--sans);font-size:14px;min-height:70px}
+.cell-out{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cell-out:empty{display:none}
+.cell-out .count{font-size:14px}
+.cell-out .count b{font-variant-numeric:tabular-nums}
+.cell-out .outbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.cell-out .pending{font-size:13px;color:var(--muted);font-style:italic}
+.cell.note .notetext{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:80ch}
+.cell.note .notetext:empty::before{content:'Empty note. Select Edit to write one.';color:var(--muted)}
+.adder{display:flex;justify-content:center;position:relative;height:18px;margin:2px 0}
+.adder::before{content:'';position:absolute;left:44px;right:0;top:50%;border-top:1px dashed transparent}
+.adder:hover::before,.adder:focus-within::before{border-top-color:var(--line)}
+.addbtn{position:relative;font-size:12.5px;font-weight:500;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:0 12px;height:22px;margin-top:-2px;opacity:.6}
+.adder:hover .addbtn,.addbtn:focus-visible,.adder.last .addbtn{opacity:1}
+.addbtn:hover{color:var(--accent);border-color:var(--accent)}
+.adder.last{height:auto;margin-top:8px}
+.adder.last .addbtn{height:32px;padding:0 16px;font-size:14px}
+.addmenu{position:absolute;top:26px;z-index:6;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:6px;width:min(420px,92vw);display:grid;gap:2px}
+.adder.last .addmenu{top:38px}
+.addmenu button{display:flex;flex-direction:column;gap:1px;text-align:left;border:0;background:none;border-radius:7px;padding:7px 10px;color:var(--ink)}
+.addmenu button:hover,.addmenu button:focus-visible{background:var(--accent-soft)}
+.addmenu button b{font-weight:600;font-size:14px}
+.addmenu button span{font-size:12.5px;color:var(--muted)}
+.cell .finds li{background:var(--bg)}
+@media (max-width:640px){
+  .cell{grid-template-columns:34px minmax(0,1fr)}
+  .runbtn{width:26px;height:26px}
+  .adder::before{left:34px}
+  .filecard{position:static}
+  .nbbar .txt span{display:none}
+}
+.finds.compact{gap:0;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.cell .finds.compact li{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:7px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.cell .finds.compact li:last-child{border-bottom:0}
+.finds.compact li p{margin:0;font-size:13px}
+.finds.compact .exs{margin-top:2px}
+.fc-delta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+.cell-out .dl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cell-out .dl .btn{padding:4px 10px;font-family:var(--mono);font-size:12.5px}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap nbwrap">
 
-  <header class="top">
-    <div class="brandbar">
+  <header class="top nbhead">
+    <div class="nbbar">
       <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMCIgZmlsbD0iIzBBMkQ1QSI+PC9yZWN0PjxyZWN0IHg9IjY4IiB5PSI0NCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiByeD0iMiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjEyIj48L3JlY3Q+PHJlY3QgeD0iMzYiIHk9IjYwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIiBmaWxsLW9wYWNpdHk9IjAuMTIiPjwvcmVjdD48cmVjdCB4PSI1MiIgeT0iNjAiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgcng9IjIiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC4xMiI+PC9yZWN0PjxyZWN0IHg9IjY4IiB5PSI2MCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiByeD0iMiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjEyIj48L3JlY3Q+PHJlY3QgeD0iMzYiIHk9Ijc2IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIiBmaWxsLW9wYWNpdHk9IjAuMTIiPjwvcmVjdD48cmVjdCB4PSI1MiIgeT0iNzYiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgcng9IjIiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC4xMiI+PC9yZWN0PjxyZWN0IHg9IjY4IiB5PSI3NiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiByeD0iMiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjEyIj48L3JlY3Q+PHJlY3QgeD0iMzYiIHk9IjI4IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIiBmaWxsLW9wYWNpdHk9IjAuMTIiPjwvcmVjdD48cmVjdCB4PSI1MiIgeT0iMjgiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgcng9IjIiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC4xMiI+PC9yZWN0PjxyZWN0IHg9IjY4IiB5PSIyOCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiByeD0iMiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjEyIj48L3JlY3Q+PHJlY3QgeD0iMjAiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIj48L3JlY3Q+PHJlY3QgeD0iMjAiIHk9IjI4IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIj48L3JlY3Q+PHJlY3QgeD0iMjAiIHk9IjQ0IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIj48L3JlY3Q+PHJlY3QgeD0iMjAiIHk9IjYwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIj48L3JlY3Q+PHJlY3QgeD0iMjAiIHk9Ijc2IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIj48L3JlY3Q+PHJlY3QgeD0iMzYiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRjJBOTAwIj48L3JlY3Q+PHJlY3QgeD0iNTIiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRjJBOTAwIj48L3JlY3Q+PHJlY3QgeD0iNjgiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRjJBOTAwIj48L3JlY3Q+PHJlY3QgeD0iMzYiIHk9IjQ0IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRjJBOTAwIj48L3JlY3Q+PHJlY3QgeD0iNTIiIHk9IjQ0IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRjJBOTAwIj48L3JlY3Q+PC9zdmc+" alt="Foster BI Services">
-      <div class="txt">
-        <span class="eyebrow">Data engineering toolkit</span>
-        <h1>Data File Explorer</h1>
-        <p class="lede">Open a CSV, a Parquet file or a Delta table and look at it here: the first rows, every column&rsquo;s values and the things worth a closer look. Nothing to install, and nothing leaves your computer.</p>
-      </div>
+      <div class="txt"><h1>Data Notebook</h1><span>CSV, Excel, Parquet and Delta tables, read in your browser. Nothing is uploaded or installed.</span></div>
       <button type="button" class="clear-btn" id="clearEntries" aria-controls="clearConfirm" aria-expanded="false">Clear entries</button>
     </div>
     <div class="clear-confirm" id="clearConfirm" role="alertdialog" aria-labelledby="clearMsg" hidden>
-      <span id="clearMsg"><b>Clear the page?</b> This closes the file and puts the settings back to how they started. Your file itself isn&rsquo;t touched.</span>
+      <span id="clearMsg"><b>Clear the page?</b> This closes the file, removes the steps and puts the read options back. Your file itself isn&rsquo;t touched.</span>
       <span class="btns"><button type="button" class="btn danger" id="clearYes">Clear entries</button><button type="button" class="btn" id="clearAllPages">Clear all pages</button><button type="button" class="btn" id="clearNo">Cancel</button></span>
     </div>
-    <div class="clear-done msg ok" id="clearDone" role="status" hidden>Cleared. Open a file in Step 1.</div>
-    <div class="banner" id="exampleBanner" hidden>
-      <span><strong>Example data loaded.</strong> A small orders file with a few problems in it, to show what the page finds. Open your own file to replace it.</span>
-      <span class="btns"><button class="btn" id="startOwn" type="button">Start with my own</button></span>
-    </div>
+    <div class="clear-done msg ok" id="clearDone" role="status" hidden>Cleared. Open a file to start again.</div>
   </header>
 
-  <section class="step" aria-labelledby="s1">
-    <div class="step-num">Step<b>1</b></div>
-    <div class="step-body">
-      <div class="step-head">
-        <h2 id="s1">Open a file</h2>
-        <p>The page reads the file inside your browser. It isn&rsquo;t uploaded or copied anywhere, nothing is installed, and when you close the tab it&rsquo;s gone.</p>
+  <section class="filecard" id="fileCard" aria-label="The open file">
+    <div class="fc-row">
+      <span class="fc-icon" aria-hidden="true"></span>
+      <div class="fc-main">
+        <div class="fc-name" id="fcName">No file open</div>
+        <div class="fc-meta" id="fcMeta">Open a CSV, an Excel workbook, a Parquet file or a Delta table folder, or drop one anywhere on the page.</div>
       </div>
-      <div class="drop" id="drop" tabindex="0" role="button" aria-describedby="dropHint">
-        <b>Drop a file or a Delta table folder here</b>
-        <span id="dropHint">CSV or text (.csv .txt .tsv), Parquet (.parquet), a Delta table folder (the one holding <span class="mono">_delta_log</span>), or a folder of Parquet files</span>
-        <span class="btns">
-          <label class="btn primary filebtn">Choose a file<input type="file" id="pickFile" accept=".csv,.txt,.tsv,.tab,.dat,.psv,.parquet,.pq,text/csv,text/plain"></label>
-          <label class="btn filebtn">Choose a folder<input type="file" id="pickFolder" webkitdirectory directory multiple></label>
-        </span>
+      <div class="fc-btns">
+        <label class="btn filebtn">Open file<input type="file" id="pickFile" accept=".csv,.txt,.tsv,.tab,.dat,.psv,.xlsx,.xlsm,.parquet,.pq,text/csv,text/plain"></label>
+        <label class="btn filebtn">Open folder<input type="file" id="pickFolder" webkitdirectory directory multiple></label>
+        <button type="button" class="btn" id="optsBtn" aria-expanded="false" aria-controls="opts">Read options</button>
+        <button type="button" class="btn primary" id="runAll" hidden>Run all</button>
       </div>
-      <p class="note" id="folderNote">A folder: choose the table&rsquo;s own folder (the one with <span class="mono">_delta_log</span> inside). The browser may ask you to confirm it can read the folder. It only reads; it can&rsquo;t change anything.</p>
-      <div class="qgrid" id="opts">
-        <label class="lab">Rows to check<select data-k="limit"><option value="0">All rows</option><option value="100000">The first 100,000</option><option value="1000000">The first 1,000,000</option><option value="10000000">The first 10,000,000</option></select></label>
-        <label class="lab" data-only="csv">Separator<select data-k="sep"><option value="">Find it</option><option value=",">Comma</option><option value=";">Semicolon</option><option value="tab">Tab</option><option value="|">Pipe |</option></select></label>
-        <label class="lab" data-only="csv">Encoding<select data-k="encoding"><option value="">Find it</option><option value="utf-8">UTF-8</option><option value="windows-1252">Windows (cp1252)</option><option value="utf-16le">UTF-16</option></select></label>
-        <label class="chk" data-only="csv"><input type="checkbox" data-k="header"> The first row holds the column names</label>
-        <label class="lab" data-only="delta" hidden>Version of the table<select id="deltaVersion"></select></label>
-        <label class="lab" data-only="tables" hidden>Table in this folder<select id="deltaTable"></select></label>
-      </div>
-      <div id="status" class="msgs" aria-live="polite"></div>
-      <div class="readbar" id="progress" hidden><div class="bar"><span id="progBar"></span></div><span id="progText"></span><button type="button" class="btn" id="stopBtn">Stop</button></div>
     </div>
+    <div class="fc-delta" id="deltaOpts" hidden>
+      <label class="lab inl" data-only="delta" hidden>Version<select id="deltaVersion"></select></label>
+      <label class="lab inl" data-only="tables" hidden>Table in this folder<select id="deltaTable"></select></label>
+      <label class="lab inl" data-only="xlsx" hidden>Sheet<select id="xlSheet"></select></label>
+    </div>
+    <div class="fc-opts" id="opts" hidden>
+      <label class="lab">Rows to read<select data-k="limit"><option value="0">All rows</option><option value="100000">The first 100,000</option><option value="1000000">The first 1,000,000</option><option value="10000000">The first 10,000,000</option></select></label>
+      <label class="lab" data-only="csv">Separator<select data-k="sep"><option value="">Find it</option><option value=",">Comma</option><option value=";">Semicolon</option><option value="tab">Tab</option><option value="|">Pipe |</option></select></label>
+      <label class="lab" data-only="csv">Encoding<select data-k="encoding"><option value="">Find it</option><option value="utf-8">UTF-8</option><option value="windows-1252">Windows (cp1252)</option><option value="utf-16le">UTF-16</option></select></label>
+      <label class="chk" data-only="csv xlsx"><input type="checkbox" data-k="header"> The first row holds the column names</label>
+      <label class="lab" data-only="xlsx" hidden>Column names in row<input type="number" min="1" step="1" data-k="xrow" placeholder="first with values" aria-describedby="xrowHint"><span class="hint" id="xrowHint">Rows above it (a title) are left out</span></label>
+      <p class="note">A folder: choose the table&rsquo;s own folder (the one with <span class="mono">_delta_log</span> inside), or a folder of Parquet files. The browser may ask you to confirm it can read the folder; it only reads.</p>
+    </div>
+    <div class="readbar" id="progress" hidden><div class="bar"><span id="progBar"></span></div><span id="progText"></span><button type="button" class="btn" id="stopBtn">Stop</button></div>
+    <div id="status" class="msgs" aria-live="polite"></div>
   </section>
 
-  <section class="step" aria-labelledby="s2" id="secRows" hidden>
-    <div class="step-num">Step<b>2</b></div>
-    <div class="step-body">
-      <div class="step-head">
-        <h2 id="s2">Look at the rows</h2>
-        <p>The rows as they are in the file. <span class="nullv">null</span> means no value at all, <span class="nullv">empty</span> means empty text, and <span class="sp">dotted</span> marks spaces at the start or end of a value.</p>
-      </div>
-      <div class="stats" id="fileStats"></div>
-      <div class="rowbar">
-        <label class="lab inl">Show the first <input type="number" id="showN" min="1" max="10000" step="1" data-k="show"> rows</label>
-        <label class="lab inl">Only rows where <select id="fCol" aria-label="Column to filter on"></select><select id="fOp" aria-label="How to filter"><option value="has">contains</option><option value="eq">is exactly</option><option value="empty">is empty or null</option><option value="filled">has a value</option><option value="spaces">has spaces at the ends</option></select><input type="text" id="fVal" class="plain" spellcheck="false" autocomplete="off" aria-label="Text to look for" placeholder="text"></label>
-        <span class="muted small" id="rowNote"></span>
-        <button type="button" class="btn" id="rowsDown">Download these rows (.csv)</button>
-      </div>
-      <p class="note" id="downNote">Download writes every row that matches the filter (or every row, with no filter), not only the ones shown. Rows to check in Step 1 still applies.</p>
-      <div class="tablewrap gridwrap" id="gridWrap"><table class="grid" id="grid"></table></div>
-    </div>
+  <div class="banner" id="exampleBanner" hidden>
+    <span><strong>Example file.</strong> A small orders file with a few problems in it. Open your own file to replace it.</span>
+  </div>
+
+  <section class="nbempty" id="empty" hidden>
+    <b>Open a file to start</b>
+    <span>CSV or text, Excel (.xlsx), Parquet, a Delta table folder or a folder of Parquet files. Drop it anywhere on the page, or:</span>
+    <span class="btns">
+      <label class="btn primary filebtn">Open file<input type="file" class="pickAlt" accept=".csv,.txt,.tsv,.tab,.dat,.psv,.xlsx,.xlsm,.parquet,.pq,text/csv,text/plain"></label>
+      <button type="button" class="btn" id="loadExample">Use the example file</button>
+    </span>
   </section>
 
-  <section class="step" aria-labelledby="s3" id="secCheck" hidden>
-    <div class="step-num">Step<b>3</b></div>
-    <div class="step-body">
-      <div class="step-head">
-        <h2 id="s3">What to look at</h2>
-        <p>Checks on every value in every column. A finding is a lead, not always a fault: some files are meant to be that way.</p>
-      </div>
-      <div class="filters" id="levelFilter" role="group" aria-label="Show findings">
-        <label class="chk"><input type="checkbox" value="high" checked> <span class="pill high">High</span></label>
-        <label class="chk"><input type="checkbox" value="medium" checked> <span class="pill medium">Medium</span></label>
-        <label class="chk"><input type="checkbox" value="info" checked> <span class="pill low">Info</span></label>
-      </div>
-      <ul class="finds" id="finds"></ul>
-      <div class="out-head"><h3>Columns</h3><span class="r"><button type="button" class="btn" data-copy="summary">Copy summary</button><button type="button" class="btn" data-save="colcsv">Download column checks (.csv)</button></span></div>
-      <p class="note">Select a column for its most common values, numbers, lengths and dates.</p>
-      <div class="tablewrap"><table class="coltable" id="colTable"></table></div>
-    </div>
-  </section>
+  <main class="cells" id="cells" aria-label="Steps"></main>
 
-  <section class="step" aria-labelledby="s4" id="secSum" hidden>
-    <div class="step-num">Step<b>4</b></div>
-    <div class="step-body">
-      <div class="step-head">
-        <h2 id="s4">Summarize</h2>
-        <p>Totals by group, worked out from every row, shown as a table you can sort and download. Pick the columns to group by (none gives one line for the whole file), then what to work out.</p>
-      </div>
-      <div><b class="small">Group by</b><div class="chips" id="sumGroup"></div></div>
-      <div><b class="small">Work out</b><div class="rowlist" id="sumMeasures"></div><button type="button" class="linkbtn" id="sumAdd">+ Add another</button></div>
-      <label class="chk"><input type="checkbox" id="sumFilter"> Only rows that match the filter in Step 2</label>
-      <div><button type="button" class="btn primary" id="sumRun">Summarize</button></div>
-      <div id="sumOut" class="msgs"></div>
-      <div class="out-head" id="sumHead" hidden><span class="muted small" id="sumNote"></span><span class="r"><button type="button" class="btn" data-save="sumcsv">Download the summary (.csv)</button></span></div>
-      <div class="tablewrap gridwrap" id="sumWrap" hidden><table class="grid sumtable" id="sumTable"></table></div>
-    </div>
-  </section>
-
-  <section class="step" aria-labelledby="s5" id="secKey" hidden>
-    <div class="step-num">Step<b>5</b></div>
-    <div class="step-body">
-      <div class="step-head">
-        <h2 id="s5">Check a key</h2>
-        <p>Pick the column or columns that should identify a row (an order id, or customer and date). The page reads the file again and lists every key used more than once.</p>
-      </div>
-      <div class="chips" id="keyChips"></div>
-      <div><button type="button" class="btn primary" id="keyRun">Check this key</button></div>
-      <div id="keyOut" class="msgs"></div>
-      <div class="tablewrap" id="keyWrap" hidden><table id="keyTable"></table></div>
-    </div>
-  </section>
-
-  <section class="step" aria-labelledby="s6" id="secAbout" hidden>
-    <div class="step-num">Step<b>6</b></div>
-    <div class="step-body">
-      <div class="step-head">
-        <h2 id="s6">About the file</h2>
-        <p id="aboutLede">How the file is built.</p>
-      </div>
-      <div id="about"></div>
-    </div>
-  </section>
-
-  <footer>Everything runs in this page. The file is read in your browser and never sent anywhere; only the settings above are kept in this browser. Check what you find before you act on it.</footer>
+  <footer>Everything runs in this page. The file is read in your browser and never sent anywhere; only the read options are kept in this browser. The steps last until you close the tab. Check what you find before you act on it.</footer>
 </div>
+<div class="dropveil" id="dropVeil" hidden><span>Drop the file or folder to open it</span></div>
 
 <script>
 /* Shared by every page of the Foster BI Data Engineering Toolkit. */
@@ -714,14 +740,14 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
     { file: 'adf-pipeline-generator.html', name: 'ADF Pipeline Generator', prefix: 'dea.' },
     { file: 'python-notebook-generator.html', name: 'Python Notebook Generator (Databricks)', prefix: 'dep.' },
     { file: 'python-script-generator.html', name: 'Python Script Generator (pandas)', prefix: 'des.' },
-    { file: 'data-file-explorer.html', name: 'Data File Explorer (CSV, Parquet, Delta)', prefix: 'dex.' }
+    { file: 'data-notebook.html', name: 'Data Notebook (CSV, Excel, Parquet, Delta)', prefix: 'dnb.' }
   ];
   S.PREFIXES = S.TOOLS.map(t => t.prefix);
   S.NEXT = {
     'adf-pipeline-generator.html': [['python-notebook-generator.html', 'Write the Databricks notebooks this pipeline runs']],
     'python-notebook-generator.html': [['adf-pipeline-generator.html', 'Build the ADF pipeline that runs this notebook'], ['python-script-generator.html', 'Prepare a file with pandas, outside Databricks']],
-    'data-file-explorer.html': [['python-script-generator.html', 'Fix what you found with a pandas script'], ['python-notebook-generator.html', 'Clean it at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the file on a schedule with Azure Data Factory']],
-    'python-script-generator.html': [['data-file-explorer.html', 'Look inside the file first: rows, column checks and keys'], ['python-notebook-generator.html', 'Do this at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the cleaned data on a schedule with Azure Data Factory']]
+    'data-notebook.html': [['python-script-generator.html', 'Fix what you found with a pandas script'], ['python-notebook-generator.html', 'Clean it at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the file on a schedule with Azure Data Factory']],
+    'python-script-generator.html': [['data-notebook.html', 'Look inside the file first: rows, column checks and keys'], ['python-notebook-generator.html', 'Do this at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the cleaned data on a schedule with Azure Data Factory']]
   };
   S.END = '=== END OF PROMPT ===';
   S.READ_RULE = '\n\nHOW TO READ THIS PROMPT\n'
@@ -937,7 +963,10 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
 
   /* ---- nav, what next, footer ---- */
   S.page = () => (location.pathname.split('/').pop() || 'index.html');
+  /* opened as a Claude artifact, the page is on its own: links to the other pages lead nowhere, so there are none */
+  S.inArtifact = () => !!(window.claude && typeof window.claude.use === 'function') || /claude/i.test(location.hostname);
   S.nav = function () {
+    if (S.inArtifact()) return;
     const top = document.querySelector('header.top'); if (!top || S.$('suiteNav')) return;
     const here = S.page();
     const nav = document.createElement('nav'); nav.id = 'suiteNav'; nav.className = 'suite-nav'; nav.setAttribute('aria-label', 'Toolkit');
@@ -988,7 +1017,7 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
 
 </script>
 <script>
-/* Data File Explorer: decompression written for this page (no packages, nothing downloaded).
+/* File reader for the Data Notebook: decompression written for this page (no packages, nothing downloaded).
    Snappy, LZ4 (raw and Hadoop framing), Zstandard (RFC 8878) and gzip (the browser's own DecompressionStream). */
 (function (root) {
   'use strict';
@@ -1280,7 +1309,7 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
 
 </script>
 <script>
-/* Data File Explorer: readers for CSV, Parquet and Delta tables, written for this page. No DOM, so Node can test it.
+/* File reader for the Data Notebook: readers for CSV, Parquet and Delta tables, written for this page. No DOM, so Node can test it.
    A source is { name, size, read(start, end) -> Promise<Uint8Array> }. Rows come out in column-major batches:
    { n, cols: [values per column] }. Nothing leaves the browser. */
 (function (root) {
@@ -1899,7 +1928,7 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
 
 </script>
 <script>
-/* Data File Explorer: column checks. No DOM, so Node can test it.
+/* File reader for the Data Notebook: column checks. No DOM, so Node can test it.
    F.profiler(names, kinds, info) -> { add(batch), finish() -> result }. Every value is looked at once, as it streams past. */
 (function (root) {
   'use strict';
@@ -2044,11 +2073,12 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
     return {
       cols,
       add(batch) {
+        const rn = batch.rowNos;   // the rows' numbers in the file, when the batch is a filtered part of it
         for (let i = 0; i < batch.n; i++) {
-          n++;
-          for (let c = 0; c < cols.length; c++) cols[c].add(batch.cols[c][i], n);
+          n++; const at = rn ? rn[i] : n;
+          for (let c = 0; c < cols.length; c++) cols[c].add(batch.cols[c][i], at);
           const h = hashRow(batch.cols, i), first = rows.get(h);
-          if (first === undefined) rows.set(h, n); else { dupRows++; if (dupEx.length < 20) dupEx.push({ row: n, first }); }
+          if (first === undefined) rows.set(h, at); else { dupRows++; if (dupEx.length < 20) dupEx.push({ row: at, first }); }
           if (preview.length < keepRows) preview.push(batch.cols.map(cc => cc[i]));
         }
       },
@@ -2159,6 +2189,13 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
       if (I.multiline) add('info', '', 'Values that run over more than one line', I.multiline.toLocaleString('en-US') + ' row' + (I.multiline > 1 ? 's hold' : ' holds') + ' a line break inside a quoted value. Fine for most tools; some line-by-line tools split them.');
       if (I.blankLines) add('info', '', 'Blank lines', I.blankLines.toLocaleString('en-US') + ' blank line' + (I.blankLines > 1 ? 's were' : ' was') + ' skipped.');
     }
+    if (info.xlsx) {
+      const I = info.xlsx, many = (n, one, more) => n.toLocaleString('en-US') + (n > 1 ? more : one);
+      if (I.extraCells) add('high', '', 'Values outside the named columns', many(I.extraCells, ' cell has', ' cells have') + ' a value left or right of the columns named in the header row, so they aren’t read. Name the column, or check the header row.', I.extraEx.slice(0, F.EX));
+      if (I.noValue) add('medium', '', 'Formulas with no saved result', many(I.noValue, ' formula has', ' formulas have') + ' no value saved in the file, so they read as empty. Open the workbook in Excel and save it to store the results.', I.noValueEx.slice(0, F.EX));
+      if (I.merged) add('info', '', 'Merged cells', many(I.merged, ' merged area', ' merged areas') + '. Only the top-left cell of each holds the value; the others read as empty.');
+      if (I.aboveHeader) add('info', '', 'Rows above the column names', many(I.aboveHeader, ' row', ' rows') + ' with values sit above the header row and were skipped (often a title). Set “Column names in row” in Read options if the wrong row was used.');
+    }
     const order = { high: 0, medium: 1, info: 2 };
     find.sort((a, b) => order[a.level] - order[b.level]);
     return { rows: n, cols: out, findings: find, dupRows, preview, info };
@@ -2171,11 +2208,12 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
     const m = new Map(); let n = 0, nullKeys = 0; const nullEx = [];
     return {
       add(batch) {
+        const rn = batch.rowNos;
         for (let i = 0; i < batch.n; i++) {
-          n++; let k = '', hasNull = false;
+          n++; const at = rn ? rn[i] : n; let k = '', hasNull = false;
           for (const c of idx) { const v = batch.cols[c][i]; if (v === null || v === undefined || v === '') hasNull = true; k += (v === null || v === undefined ? '\u0000' : String(v)) + '\u0001'; }
-          if (hasNull) { nullKeys++; if (nullEx.length < F.EX) nullEx.push(n); }
-          const e = m.get(k); if (e) { e.c++; if (e.rows.length < 5) e.rows.push(n); } else m.set(k, { c: 1, rows: [n] });
+          if (hasNull) { nullKeys++; if (nullEx.length < F.EX) nullEx.push(at); }
+          const e = m.get(k); if (e) { e.c++; if (e.rows.length < 5) e.rows.push(at); } else m.set(k, { c: 1, rows: [at] });
         }
       },
       finish() {
@@ -2259,7 +2297,7 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
 
 </script>
 <script>
-/* Example for the Data File Explorer: a small, made-up orders file with problems put in on purpose. Generic data only. */
+/* Example for the Data Notebook: a small, made-up orders file with problems put in on purpose. Generic data only. */
 (function (root) {
   root.DFR_EXAMPLE = function () {
     const names = ['Avery Stone', 'Jordan Lee', 'Riley Chen', 'Morgan Diaz', 'Casey Patel', 'Taylor Brooks', 'Jamie Fox', 'Drew Park'];
@@ -2293,16 +2331,292 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
 
 </script>
 <script>
-/* Data File Explorer: page wiring. The file stays in the browser; only the settings are saved (dex.cfg). */
+/* Excel workbooks (.xlsx, .xlsm), read and written in the browser: no packages, nothing downloaded. No DOM, so Node can
+   test it. An .xlsx is a zip of XML files; the zip is unpacked with the browser's own (De)CompressionStream. */
+(function (root) {
+  'use strict';
+  const X = {};
+  const BATCH = 4096, CHUNK = 1 << 20;
+  X.MAX_ROWS = 1048576; X.MAX_COLS = 16384; X.MAX_TEXT = 32767;
+
+  /* ---- zip ---- */
+  const u16 = (b, i) => b[i] | (b[i + 1] << 8), u32 = (b, i) => (b[i] | (b[i + 1] << 8) | (b[i + 2] << 16) | (b[i + 3] << 24)) >>> 0;
+  const u64 = (b, i) => u32(b, i) + u32(b, i + 4) * 4294967296;
+  async function zipDir(src) {
+    const n = Math.min(src.size, 65557), tail = await src.read(src.size - n, src.size);
+    let e = -1; for (let i = tail.length - 22; i >= 0; i--) if (tail[i] === 0x50 && tail[i + 1] === 0x4b && tail[i + 2] === 5 && tail[i + 3] === 6) { e = i; break; }
+    if (e < 0) throw new Error('This isn’t an Excel workbook the page can read (it isn’t a zip file). An .xls from Excel 97-2003 needs saving as .xlsx first.');
+    let count = u16(tail, e + 10), size = u32(tail, e + 12), off = u32(tail, e + 16);
+    if ((off === 0xFFFFFFFF || count === 0xFFFF || size === 0xFFFFFFFF) && e >= 20 && u32(tail, e - 20) === 0x07064b50) {   // zip64
+      const at = u64(tail, e - 12), z = await src.read(at, at + 56);
+      count = u64(z, 32); size = u64(z, 40); off = u64(z, 48);
+    }
+    const cd = await src.read(off, off + size), dec = new TextDecoder(), out = new Map();
+    for (let p = 0, k = 0; k < count && p + 46 <= cd.length && u32(cd, p) === 0x02014b50; k++) {
+      const nl = u16(cd, p + 28), xl = u16(cd, p + 30), cl = u16(cd, p + 32);
+      const ent = { name: dec.decode(cd.subarray(p + 46, p + 46 + nl)), method: u16(cd, p + 10), csize: u32(cd, p + 20), usize: u32(cd, p + 24), lho: u32(cd, p + 42) };
+      for (let q = p + 46 + nl, qe = q + xl; q + 4 <= qe;) {   // zip64 sizes and offset
+        const id = u16(cd, q), len = u16(cd, q + 2); let r = q + 4;
+        if (id === 1) { if (ent.usize === 0xFFFFFFFF) { ent.usize = u64(cd, r); r += 8; } if (ent.csize === 0xFFFFFFFF) { ent.csize = u64(cd, r); r += 8; } if (ent.lho === 0xFFFFFFFF) ent.lho = u64(cd, r); }
+        q += 4 + len;
+      }
+      out.set(ent.name.replace(/\\/g, '/').toLowerCase(), ent);
+      p += 46 + nl + xl + cl;
+    }
+    return out;
+  }
+  async function entryStream(src, ent, onBytes) {
+    const h = await src.read(ent.lho, ent.lho + 30);
+    if (u32(h, 0) !== 0x04034b50) throw new Error('The workbook is damaged (' + ent.name + ').');
+    const start = ent.lho + 30 + u16(h, 26) + u16(h, 28), end = start + ent.csize; let pos = start;
+    const raw = new ReadableStream({ async pull(c) { if (pos >= end) { c.close(); return; } const n = Math.min(end, pos + CHUNK); c.enqueue(await src.read(pos, n)); pos = n; if (onBytes) onBytes((pos - start) / Math.max(1, ent.csize)); } });
+    if (ent.method === 0) return raw;
+    if (ent.method === 8) return raw.pipeThrough(new DecompressionStream('deflate-raw'));
+    throw new Error('The workbook uses a compression the page can’t read (' + ent.method + ').');
+  }
+  async function entryText(src, ent) {
+    const r = (await entryStream(src, ent)).pipeThrough(new TextDecoderStream()).getReader(); let s = '';
+    for (;;) { const { done, value } = await r.read(); if (done) return s; s += value; }
+  }
+
+  /* ---- XML bits ---- */
+  const ENT = { lt: '<', gt: '>', amp: '&', quot: '"', apos: "'" };
+  const decode = s => s.replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => (e[0] === '#' ? String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : +e.slice(1)) : ENT[e] != null ? ENT[e] : m))
+    .replace(/_x([0-9A-Fa-f]{4})_/g, (m, h) => String.fromCharCode(parseInt(h, 16)));
+  const attrs = s => { const o = {}; s.replace(/([\w:]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g, (m, k, a, b) => { o[k] = decode(a != null ? a : b); return ''; }); return o; };
+  /* the text of a shared or inline string: every <t>, leaving out phonetic runs */
+  const richText = x => { let s = ''; x.replace(/<rPh\b[\s\S]*?<\/rPh>/g, '').replace(/<t\b[^>]*?(?:\/>|>([\s\S]*?)<\/t>)/g, (m, t) => { if (t) s += decode(t); return ''; }); return s; };
+  const colNum = letters => { let n = 0; for (let i = 0; i < letters.length; i++) n = n * 26 + letters.charCodeAt(i) - 64; return n - 1; };
+  X.colName = i => { let s = ''; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+
+  /* ---- dates: which cell styles show a date, a time or both ---- */
+  const BUILTIN = { 14: 'd', 15: 'd', 16: 'd', 17: 'd', 18: 't', 19: 't', 20: 't', 21: 't', 22: 'dt', 45: 't', 46: 't', 47: 't' };
+  for (let i = 27; i <= 36; i++) BUILTIN[i] = 'd'; for (let i = 50; i <= 58; i++) BUILTIN[i] = 'd';
+  X.fmtKind = function (code) {
+    if (!code) return '';
+    const s = code.replace(/"[^"]*"/g, '').replace(/\\./g, '').replace(/_.|\*./g, '').replace(/\[(?!h\]|hh\]|m\]|mm\]|s\]|ss\])[^\]]*\]/gi, '').toLowerCase().split(';')[0];
+    if (/general|^[@0#?.,%e+\- ]*$/.test(s)) return '';
+    const d = /[dy]/.test(s), t = /[hs]/.test(s);
+    return d && t ? 'dt' : d ? 'd' : t ? 't' : /m/.test(s) ? 'd' : '';
+  };
+  const pad = n => String(n).padStart(2, '0');
+  X.serialToText = function (x, kind, d1904) {
+    if (!isFinite(x)) return String(x);
+    if (kind === 't' && x < 1) { const s = Math.round(x * 86400); return pad(Math.floor(s / 3600) % 24) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60); }
+    let ms = Math.round(((d1904 ? x + 1462 : x) - 25569) * 86400) * 1000;
+    if (!d1904 && x < 60) ms += 86400000;   // Excel counts a 29 February 1900 that never was
+    const iso = new Date(ms).toISOString();
+    return kind === 'd' && Math.abs(x - Math.round(x)) < 1e-9 ? iso.slice(0, 10) : iso.slice(0, 10) + ' ' + iso.slice(11, 19);
+  };
+  /* a number as Excel shows it with General: at most 15 significant digits */
+  X.numText = function (v) { const x = Number(v); if (!isFinite(x)) return v; if (Number.isInteger(x) && Math.abs(x) < 1e15) return String(x); return String(parseFloat(x.toPrecision(15))); };
+
+  /* ---- open a workbook: its sheets, shared strings and date styles ---- */
+  X.open = async function (src) {
+    const dir = await zipDir(src), get = p => dir.get(p.toLowerCase());
+    const text = async p => { const e = get(p); return e ? entryText(src, e) : null; };
+    const resolve = (base, t) => { if (t[0] === '/') return t.slice(1); const parts = (base + t).split('/'), out = []; parts.forEach(x => { if (x === '..') out.pop(); else if (x !== '.') out.push(x); }); return out.join('/'); };
+    const relsOf = async (path) => { const i = path.lastIndexOf('/'), base = path.slice(0, i + 1), x = await text(base + '_rels/' + path.slice(i + 1) + '.rels'); const m = {}; if (x) x.replace(/<Relationship\b([^>]*)\/?>/g, (z, a) => { const r = attrs(a); m[r.Id] = { target: resolve(base, r.Target || ''), type: (r.Type || '').split('/').pop() }; return ''; }); return m; };
+    const top = await relsOf('');
+    let wbPath = 'xl/workbook.xml'; Object.values(top).forEach(r => { if (r.type === 'officeDocument') wbPath = r.target; });
+    const wb = await text(wbPath);
+    if (!wb) throw new Error(get('word/document.xml') ? 'That is a Word document, not a workbook.' : get('ppt/presentation.xml') ? 'That is a PowerPoint file, not a workbook.' : 'This zip file isn’t an Excel workbook (it has no workbook.xml).');
+    const rels = await relsOf(wbPath);
+    const pr = /<workbookPr\b([^>]*)/.exec(wb), d1904 = !!(pr && /date1904\s*=\s*["'](1|true)["']/i.test(pr[1]));
+    const sheets = []; wb.replace(/<sheet\b([^>]*?)\/?>/g, (m, a) => { const s = attrs(a), r = rels[s['r:id']] || {}; sheets.push({ name: s.name || 'Sheet', state: s.state || 'visible', path: r.target || '', type: r.type || '' }); return ''; });
+    const relOf = t => Object.values(rels).find(r => r.type === t);
+    const book = { src, dir, d1904, sheets, sst: null, styles: [], hasStyles: false };
+    const sx = relOf('styles') && await text(relOf('styles').target);
+    if (sx) {
+      const fm = {}; sx.replace(/<numFmt\b([^>]*?)\/?>/g, (m, a) => { const f = attrs(a); fm[f.numFmtId] = f.formatCode; return ''; });
+      const xfs = /<cellXfs\b[^>]*>([\s\S]*?)<\/cellXfs>/.exec(sx);
+      if (xfs) xfs[1].replace(/<xf\b([^>]*?)(?:\/>|>)/g, (m, a) => { const id = +(attrs(a).numFmtId || 0); book.styles.push(fm[id] != null ? X.fmtKind(fm[id]) : BUILTIN[id] || ''); return ''; });
+    }
+    const ss = relOf('sharedStrings');
+    book.sstPath = ss ? ss.target : get('xl/sharedStrings.xml') ? 'xl/sharedStrings.xml' : null;
+    book.text = text; book.get = get;
+    return book;
+  };
+  async function sharedStrings(book) {
+    if (book.sst) return book.sst;
+    book.sst = [];
+    const x = book.sstPath && await book.text(book.sstPath);
+    if (x) x.replace(/<si\b[^>]*?(?:\/>|>([\s\S]*?)<\/si>)/g, (m, inner) => { book.sst.push(inner ? richText(inner) : ''); return ''; });
+    return book.sst;
+  }
+
+  /* ---- read one sheet: o = { header (bool), headerRow (row number, 0 = the first row with a value), limit, progress(f),
+     onHeader(names, kinds), onBatch(batch) ('stop' to stop) }. Batches carry rowNos: the rows' numbers in Excel. ---- */
+  X.read = async function (book, index, o) {
+    const sh = book.sheets[index]; if (!sh) throw new Error('The workbook has no sheet ' + (index + 1) + '.');
+    if (sh.type && sh.type !== 'worksheet') throw new Error('“' + sh.name + '” is a ' + (sh.type === 'chartsheet' ? 'chart' : sh.type) + ' sheet, with no cells to read.');
+    const ent = book.get(sh.path); if (!ent) throw new Error('The workbook is missing the sheet “' + sh.name + '”.');
+    const sst = await sharedStrings(book), styles = book.styles, d1904 = book.d1904;
+    const info = { sheet: sh.name, dimension: '', rows: 0, blankRows: 0, aboveHeader: 0, headerRow: 0, extraCells: 0, extraEx: [], formulas: 0, noValue: 0, noValueEx: [], merged: 0, dateCells: 0, stopped: false, cutText: 0 };
+    let names = null, width = 0, off = 0, batch = null, sent = 0, stop = false, told = false, pending = [], dimW = 0, lastRow = 0;
+    const newBatch = () => { batch = { n: 0, cols: Array.from({ length: width }, () => []), rowNos: [] }; };
+    const flush = async () => { if (batch && batch.n) { const b = batch; newBatch(); if ((await o.onBatch(b)) === 'stop') { stop = true; told = true; } } };
+    const parseRow = (attr, body) => {
+      const rm = /\br="(\d+)"/.exec(attr), r = rm ? +rm[1] : lastRow + 1; lastRow = r;
+      const cells = []; let prev = -1;
+      if (body) body.replace(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g, (m, a, inner) => {
+        const ref = /\br="([A-Z]+)\d*"/.exec(a), col = ref ? colNum(ref[1]) : prev + 1; prev = col;
+        const t = (/\bt="(\w+)"/.exec(a) || [])[1], s = +((/\bs="(\d+)"/.exec(a) || [])[1] || 0);
+        let v = null; const vm = inner && /<v>([\s\S]*?)<\/v>/.exec(inner), f = inner && /<f\b/.test(inner);
+        if (f) info.formulas++;
+        if (t === 's') v = vm ? (sst[+vm[1]] != null ? sst[+vm[1]] : '') : null;
+        else if (t === 'inlineStr') { const im = inner && /<is>([\s\S]*?)<\/is>/.exec(inner); v = im ? richText(im[1]) : ''; }
+        else if (t === 'str' || t === 'e') v = vm ? decode(vm[1]) : null;
+        else if (t === 'b') v = vm ? (vm[1].trim() === '1' ? 'TRUE' : 'FALSE') : null;
+        else if (t === 'd') v = vm ? vm[1].replace('T', ' ').replace(/(\.\d+)?Z?$/, '') : null;
+        else if (vm && vm[1].trim() !== '') { const k = styles[s] || ''; if (k) { v = X.serialToText(Number(vm[1]), k, d1904); info.dateCells++; } else v = X.numText(vm[1]); }
+        if (v === null && f) { info.noValue++; if (info.noValueEx.length < 5) info.noValueEx.push({ row: r, v: X.colName(col) + r }); }
+        if (v !== null) cells.push([col, v]);
+        return '';
+      });
+      return { r, cells };
+    };
+    const startHeader = (rows) => {   // names and width, from the header row (a table may start in a later column) or (no header) the widest of the first rows
+      if (o.header) { const h = rows[0]; let w = 0; off = Infinity; h.cells.forEach(([c, v]) => { if (String(v).trim() !== '') { if (c + 1 > w) w = c + 1; if (c < off) off = c; } }); if (!w) off = 0; width = Math.min(w - off, X.MAX_COLS); names = Array.from({ length: width }, () => ''); h.cells.forEach(([c, v]) => { if (c >= off && c - off < width) names[c - off] = String(v); }); info.headerRow = h.r; }
+      else { let w = dimW; rows.forEach(x => x.cells.forEach(([c]) => { if (c + 1 > w) w = c + 1; })); width = Math.min(w, X.MAX_COLS); names = Array.from({ length: width }, (_, i) => X.colName(i)); }
+      o.onHeader(names, names.map(() => 'text')); newBatch();
+    };
+    const addRow = async x => {
+      let any = false; const vals = new Array(width).fill(null);
+      x.cells.forEach(([c, v]) => { if (c >= off && c - off < width) { vals[c - off] = v; if (v !== '') any = true; } else if (v !== '') { info.extraCells++; if (info.extraEx.length < 5) info.extraEx.push({ row: x.r, v: X.colName(c) + x.r + ': ' + String(v).slice(0, 40) }); } });
+      if (!any) { info.blankRows++; return; }
+      for (let c = 0; c < width; c++) batch.cols[c].push(vals[c]);
+      batch.rowNos.push(x.r); batch.n++; info.rows++; sent++;
+      if (batch.n >= BATCH) await flush();
+      if (o.limit != null && sent >= o.limit) { stop = true; info.stopped = true; }
+    };
+    const onRow = async x => {
+      if (names) return addRow(x);
+      const has = x.cells.some(([, v]) => String(v).trim() !== '');
+      if (o.header) {
+        if ((o.headerRow && x.r < o.headerRow) || (!o.headerRow && !has)) { if (has) info.aboveHeader++; return; }
+        startHeader([x]); return;
+      }
+      pending.push(x); if (pending.length >= 200) { startHeader(pending); const p = pending; pending = []; for (const y of p) { if (stop) break; await addRow(y); } }
+    };
+    const reader = (await entryStream(book.src, ent, f => o.progress && o.progress(f))).pipeThrough(new TextDecoderStream()).getReader();
+    let buf = '', inData = false, tail = '';
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (value) buf += value;
+      if (!inData) {
+        const dm = /<dimension\b[^>]*\bref="([A-Z]+\d+)(?::([A-Z]+)\d+)?"/.exec(buf);
+        if (dm) { info.dimension = dm[0].replace(/^.*ref="/, '').replace(/"$/, ''); const last = dm[2] || /[A-Z]+/.exec(dm[1])[0]; dimW = colNum(last) + 1; }
+        const sd = buf.indexOf('<sheetData'); if (sd >= 0) { const gt = buf.indexOf('>', sd); if (gt >= 0) { inData = true; if (buf[gt - 1] === '/') { tail = buf.slice(gt + 1); buf = ''; inData = 'done'; } else buf = buf.slice(gt + 1); } }
+      }
+      if (inData === true) {
+        let p = 0;
+        for (;;) {
+          const i = buf.indexOf('<row', p);
+          const endData = buf.indexOf('</sheetData>', p);
+          if (endData >= 0 && (i < 0 || endData < i)) { tail = buf.slice(endData); buf = ''; inData = 'done'; break; }
+          if (i < 0) { const lt = buf.lastIndexOf('<'); p = lt >= p ? lt : buf.length; break; }   // keep a tag cut in two by the chunk
+          const gt = buf.indexOf('>', i); if (gt < 0) { p = i; break; }
+          let body = null, next;
+          if (buf[gt - 1] === '/') next = gt + 1;
+          else { const e = buf.indexOf('</row>', gt); if (e < 0) { p = i; break; } body = buf.slice(gt + 1, e); next = e + 6; }
+          await onRow(parseRow(buf.slice(i + 4, gt), body)); p = next;
+          if (stop) break;
+        }
+        if (inData === true) buf = buf.slice(p);
+      } else if (inData === 'done' && value && tail.length < 8 * CHUNK) tail += value;
+      if (stop || done) { if (!done) { info.stopped = true; try { await reader.cancel(); } catch (e) { } } break; }
+    }
+    if (!names) { if (pending.length || !o.header) startHeader(pending.length ? pending : [{ r: 0, cells: [] }]); else { names = []; o.onHeader([], []); newBatch(); } for (const y of pending) { if (stop) break; await addRow(y); } }
+    if (!told) await flush();
+    info.merged = (tail.match(/<mergeCell\b/g) || []).length;
+    info.names = names;
+    return info;
+  };
+
+  /* ---- write: one sheet, a bold header row that stays in view, numbers as numbers ---- */
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = (crc, b) => { let c = crc ^ 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const xesc = s => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const PLAIN_NUM = /^-?(?:0|[1-9]\d{0,14})(?:\.\d{1,15})?$/;
+  X.writer = function (names, sheetName) {
+    const enc = new TextEncoder(), parts = []; let str = '', crc = 0, size = 0, rows = 0, dropped = 0, cut = 0;
+    const width = Math.min(names.length, X.MAX_COLS);
+    const push = s => { str += s; if (str.length > CHUNK) spill(); };
+    const spill = () => { if (!str) return; const b = enc.encode(str); crc = crc32(crc, b); size += b.length; parts.push(b); str = ''; };
+    const cell = (v, ref, head) => {
+      if (v === null || v === undefined || v === '') return '';
+      if (typeof v === 'boolean') return '<c r="' + ref + '" t="b"><v>' + (v ? 1 : 0) + '</v></c>';
+      if (typeof v === 'number' && isFinite(v)) return '<c r="' + ref + '"><v>' + v + '</v></c>';
+      if (typeof v === 'bigint' || (!head && typeof v === 'string' && PLAIN_NUM.test(v) && !/^-?0\d/.test(v) && v !== '-0' && v.replace(/\D/g, '').replace(/^0+/, '').length <= 15)) return '<c r="' + ref + '"><v>' + String(v) + '</v></c>';
+      let s = String(v); if (s.length > X.MAX_TEXT) { s = s.slice(0, X.MAX_TEXT); cut++; }
+      return '<c r="' + ref + '"' + (head ? ' s="1"' : '') + ' t="inlineStr"><is><t xml:space="preserve">' + xesc(s) + '</t></is></c>';
+    };
+    const cols = Array.from({ length: width }, (_, i) => X.colName(i));
+    const row = (vals, head) => { rows++; let s = '<row r="' + rows + '">'; for (let i = 0; i < width; i++) s += cell(vals[i], cols[i] + rows, head); push(s + '</row>'); };
+    push('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetData>');
+    row(names, true);
+    return {
+      add(vals) { if (rows >= X.MAX_ROWS) { dropped++; return false; } row(vals, false); return true; },
+      get rows() { return rows - 1; }, get dropped() { return dropped; }, get cut() { return cut; }, wide: names.length > X.MAX_COLS,
+      async finish() {
+        push('</sheetData></worksheet>'); spill();
+        const name = xesc(String(sheetName || 'Sheet1').replace(/[\\/?*[\]:]/g, ' ').slice(0, 31) || 'Sheet1');
+        const files = [
+          ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+          ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+          ['xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="' + name + '" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+          ['xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+          ['xl/styles.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>']
+        ].map(([n, t]) => { const b = enc.encode(t); return { name: n, parts: [b], crc: crc32(0, b), size: b.length }; });
+        files.push({ name: 'xl/worksheets/sheet1.xml', parts, crc, size });
+        return X.zip(files);
+      }
+    };
+  };
+  /* files: [{name, parts: [Uint8Array], crc, size}] -> Blob; the big ones deflated where the browser can */
+  X.zip = async function (files) {
+    const enc = new TextEncoder(), out = [], central = []; let off = 0;
+    const d = new Date(), time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    const hdr = (n) => new DataView(new ArrayBuffer(n));
+    for (const f of files) {
+      let data = new Blob(f.parts), method = 0;
+      if (f.size > 1024 && typeof CompressionStream === 'function') { data = await new Response(data.stream().pipeThrough(new CompressionStream('deflate-raw'))).blob(); method = 8; }
+      if (data.size > 0xFFFFFFF0 || off > 0xFFFFFFF0) throw new Error('Too large for one .xlsx file. Download a CSV instead.');
+      const name = enc.encode(f.name), L = hdr(30);
+      L.setUint32(0, 0x04034b50, true); L.setUint16(4, 20, true); L.setUint16(6, 0x0800, true); L.setUint16(8, method, true); L.setUint16(10, time, true); L.setUint16(12, date, true);
+      L.setUint32(14, f.crc, true); L.setUint32(18, data.size, true); L.setUint32(22, f.size, true); L.setUint16(26, name.length, true); L.setUint16(28, 0, true);
+      out.push(L.buffer, name, data);
+      const C = hdr(46);
+      C.setUint32(0, 0x02014b50, true); C.setUint16(4, 20, true); C.setUint16(6, 20, true); C.setUint16(8, 0x0800, true); C.setUint16(10, method, true); C.setUint16(12, time, true); C.setUint16(14, date, true);
+      C.setUint32(16, f.crc, true); C.setUint32(20, data.size, true); C.setUint32(24, f.size, true); C.setUint16(28, name.length, true); C.setUint32(42, off, true);
+      central.push(C.buffer, name);
+      off += 30 + name.length + data.size;
+    }
+    const cdSize = central.reduce((a, x) => a + x.byteLength, 0), E = hdr(22);
+    E.setUint32(0, 0x06054b50, true); E.setUint16(8, files.length, true); E.setUint16(10, files.length, true); E.setUint32(12, cdSize, true); E.setUint32(16, off, true);
+    return new Blob(out.concat(central, [E.buffer]), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  };
+
+  root.DFR_XLSX = X;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Data Notebook: a column of steps over one file read in the browser. Each step gets the rows the steps above it leave
+   (Filter rows, Choose columns), and one read of the file feeds every step that needs running. Only the read options are
+   saved (dnb.cfg); the file and the steps are never saved. */
 (function () {
   'use strict';
-  const S = window.DE_SUITE, R = window.DFR_READ, F = window.DFR, $ = S.$, esc = S.esc;
-  const store = S.store('dex.');
-  const BLANK = { limit: '0', sep: '', encoding: '', header: true, show: 100 };
-  const PREVIEW_MAX = 10000;
-  let cfg, st, D = null, res = null, busy = false, stopReq = false, gridRows = null, keySel = [], sumG = [], sumM = [{ fn: 'count', col: null }], sumRes = null;
+  const S = window.DE_SUITE, R = window.DFR_READ, F = window.DFR, XL = window.DFR_XLSX, $ = S.$, esc = S.esc;
+  const store = S.store('dnb.');
+  const BLANK = { limit: '0', sep: '', encoding: '', header: true, xrow: '' };
+  const num = n => Number(n).toLocaleString('en-US');
+  const plural = (n, one, many) => num(n) + ' ' + (n === 1 ? one : (many || one + 's'));
+  let cfg, D = null, base = null, res = null, busy = false, stopReq = false, interrupt = false, again = false;
+  let cells = [], seq = 0, touched = false, runTimer = null;
 
-  /* ---- settings ---- */
+  /* ---- read options ---- */
   function load() {
     const s = store.get('cfg', null), o = s && typeof s === 'object' ? s : {};
     cfg = Object.assign({}, BLANK);
@@ -2310,35 +2624,33 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
     if (['', ',', ';', 'tab', '|'].indexOf(o.sep) >= 0) cfg.sep = o.sep;
     if (['', 'utf-8', 'windows-1252', 'utf-16le'].indexOf(o.encoding) >= 0) cfg.encoding = o.encoding;
     if (typeof o.header === 'boolean') cfg.header = o.header;
-    const n = parseInt(o.show, 10); if (n >= 1 && n <= PREVIEW_MAX) cfg.show = n;
-    st = { example: !s && !store.get('blank', false) };
+    if (/^[1-9]\d{0,6}$/.test(String(o.xrow))) cfg.xrow = String(o.xrow);
+    return !s && !store.get('blank', false);
   }
   const save = () => { store.set('cfg', cfg); store.del('blank'); };
-  function fill() {
-    document.querySelectorAll('[data-k]').forEach(el => { const v = cfg[el.dataset.k]; if (el.type === 'checkbox') el.checked = !!v; else el.value = v; });
-  }
-  document.addEventListener('change', e => {
-    const el = e.target; if (!el.dataset || !el.dataset.k) return;
+  const fill = () => document.querySelectorAll('[data-k]').forEach(el => { const v = cfg[el.dataset.k]; if (el.type === 'checkbox') el.checked = !!v; else el.value = v; });
+  $('opts').addEventListener('change', e => {
+    const el = e.target; if (!el.dataset.k) return;
     const k = el.dataset.k;
-    if (k === 'show') { let n = parseInt(el.value, 10); if (!(n >= 1)) n = 100; cfg.show = Math.min(PREVIEW_MAX, n); el.value = cfg.show; save(); showRows(); return; }
-    cfg[k] = el.type === 'checkbox' ? el.checked : el.value; save();
-    if (D && (k === 'limit' || (D.kind === 'csv' && (k === 'sep' || k === 'encoding' || k === 'header')))) run();
+    if (k === 'xrow') { const n = parseInt(el.value, 10); cfg.xrow = n >= 1 ? String(n) : ''; el.value = cfg.xrow; }
+    else cfg[k] = el.type === 'checkbox' ? el.checked : el.value;
+    save();
+    if (D && (k === 'limit' || (D.kind === 'csv' && k !== 'xrow') || (D.kind === 'xlsx' && (k === 'header' || k === 'xrow')))) reopen();
   });
+  $('optsBtn').addEventListener('click', () => { const o = $('opts'); o.hidden = !o.hidden; $('optsBtn').setAttribute('aria-expanded', String(!o.hidden)); });
 
   /* ---- sources ---- */
   const fileSrc = (f, path) => ({ name: f.name, path: path || f.name, size: f.size, file: f, read: async (a, b) => new Uint8Array(await f.slice(a, b).arrayBuffer()) });
   const bytesSrc = (name, bytes) => ({ name, path: name, size: bytes.length, read: async (a, b) => bytes.subarray(a, b) });
   const fmtBytes = n => (n < 1024 ? n + ' bytes' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : n < 1073741824 ? (n / 1048576).toFixed(1) + ' MB' : (n / 1073741824).toFixed(2) + ' GB');
-  const num = n => Number(n).toLocaleString('en-US');
-
   async function looksParquet(src) { if (src.size < 12) return false; const h = await src.read(0, 4); return String.fromCharCode.apply(null, h) === 'PAR1'; }
 
-  /* one file: CSV or Parquet */
   async function openFile(f) {
     const src = fileSrc(f), ext = (/\.[^.]+$/.exec(f.name) || [''])[0].toLowerCase();
-    if (/^\.(xlsx|xlsm|xls|xlsb)$/.test(ext)) return fail('Excel files can’t be opened here. In Excel, use File > Save As > CSV, then open the CSV.');
+    if (ext === '.xls' || ext === '.xlsb') return fail((ext === '.xls' ? 'Excel 97-2003 files (.xls)' : 'Excel binary workbooks (.xlsb)') + ' can’t be read here. In Excel, use File > Save As > Excel Workbook (.xlsx), then open that.');
+    if (ext === '.xlsx' || ext === '.xlsm') { let book; try { book = await XL.open(src); } catch (e) { return fail(e.message); } if (!book.sheets.length) return fail('The workbook has no sheets.'); return setData(xlsxData(src, book)); }
     if (/^\.(json|jsonl|avro|orc|zip|gz)$/.test(ext)) return fail('The page reads CSV and text files, Parquet and Delta tables. ' + ext + ' files can’t be opened here.');
-    if (ext === '.crc' || f.name === '_last_checkpoint') return fail('That file is part of a Delta table. Choose the table’s folder instead (Choose a folder).');
+    if (ext === '.crc' || f.name === '_last_checkpoint') return fail('That file is part of a Delta table. Choose the table’s folder instead (Open folder).');
     if (await looksParquet(src)) return setData(parquetData(src));
     if (ext === '.parquet' || ext === '.pq') return fail('This file ends in ' + ext + ' but isn’t Parquet (it doesn’t start with PAR1).');
     setData(csvData(src));
@@ -2358,6 +2670,19 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
       }
     };
   }
+  function xlsxData(src, book) {
+    const sel = $('xlSheet'), first = book.sheets.findIndex(s => s.state === 'visible' && (!s.type || s.type === 'worksheet'));
+    sel.innerHTML = book.sheets.map((s, i) => '<option value="' + i + '"' + (s.type && s.type !== 'worksheet' ? ' disabled' : '') + '>' + esc(s.name) + (s.state !== 'visible' ? ' (hidden)' : '') + (s.type === 'chartsheet' ? ' (chart)' : '') + '</option>').join('');
+    const data = {
+      kind: 'xlsx', name: src.name, size: src.size, what: 'Excel workbook', src, book, sheet: Math.max(0, first),
+      async read(o) {
+        const info = await XL.read(book, this.sheet, { header: cfg.header, headerRow: +cfg.xrow || 0, limit: o.limit, progress: o.progress, onHeader: o.onHeader, onBatch: o.onBatch });
+        this.xl = info; return { xlsx: info };
+      }
+    };
+    sel.value = String(data.sheet); sel.onchange = () => { data.sheet = +sel.value; reopen(); };
+    return data;
+  }
   function parquetData(src) {
     return {
       kind: 'parquet', name: src.name, size: src.size, what: 'Parquet', src, typed: true,
@@ -2370,7 +2695,6 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
       }
     };
   }
-  /* a folder: a Delta table, or Parquet files (hive-style key=value folders become columns) */
   function openFolder(entries, rootName) {
     entries = entries.filter(e => !/(^|\/)(\.|__MACOSX)/.test(e.path));
     const roots = new Set(); entries.forEach(e => { const i = e.path.indexOf('_delta_log/'); if (i >= 0 && (i === 0 || e.path[i - 1] === '/')) roots.add(e.path.slice(0, i)); });
@@ -2385,7 +2709,7 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
     if (pq.length) return setData(pqFolderData(pq, rootName));
     const csv = entries.filter(e => /\.(csv|txt|tsv)$/i.test(e.path));
     if (csv.length === 1) return openFile(csv[0].file);
-    fail('That folder has no Delta log (_delta_log) and no Parquet files.' + (csv.length ? ' It has ' + csv.length + ' CSV files: open them one at a time with Choose a file.' : ''));
+    fail('That folder has no Delta log (_delta_log) and no Parquet files.' + (csv.length ? ' It has ' + csv.length + ' CSV files: open them one at a time with Open file.' : ''));
   }
   function openDelta(entries, prefix, rootName) {
     const files = entries.filter(e => e.path.indexOf(prefix) === 0).map(e => fileSrc(e.file, e.path.slice(prefix.length)));
@@ -2396,7 +2720,7 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
     for (let v = d.latest; v >= minV; v--) vs.push(v);
     vsel.innerHTML = vs.map(v => '<option value="' + v + '">' + (v === d.latest ? 'Latest (' + v + ')' : 'Version ' + v) + '</option>').join('');
     vsel.closest('[data-only]').hidden = false;
-    vsel.onchange = () => { data.version = +vsel.value; run(); };
+    vsel.onchange = () => { data.version = +vsel.value; reopen(); };
     const data = {
       kind: 'delta', name: tname, what: 'Delta table', delta: d, version: d.latest, typed: true,
       size: files.reduce((a, f) => a + f.size, 0),
@@ -2439,156 +2763,321 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
     };
   }
 
-  /* ---- reading with progress ---- */
-  async function pass(onHeader, onBatch, limit) {
-    let last = Date.now(), rows = 0, frac = 0;
-    const tick = async () => {
-      if (Date.now() - last > 80) {
-        last = Date.now();
-        $('progBar').style.width = Math.min(100, Math.round(frac * 100)) + '%';
-        $('progText').textContent = 'Read ' + num(rows) + ' rows…';
-        await new Promise(r => setTimeout(r, 0));
-      }
-    };
-    return D.read({
-      limit: limit || null,
-      progress: f => { frac = f; },
-      onHeader,
-      onBatch: async b => { rows += b.n; onBatch(b); await tick(); if (stopReq) return 'stop'; }
-    });
-  }
-  function busyOn(on, label) {
-    busy = on; $('progress').hidden = !on; if (on) { stopReq = false; $('progBar').style.width = '0%'; $('progText').textContent = label || 'Reading…'; }
-    document.querySelectorAll('#keyRun').forEach(b => { b.disabled = on; });
-  }
+  /* ---- the file card ---- */
   function fail(msg) { busyOn(false); $('status').innerHTML = S.msg('err', esc(msg)); }
-
-  function setData(d) {
-    D = d; st.example = d.example === true; $('exampleBanner').hidden = !st.example;
-    document.querySelectorAll('[data-only="csv"]').forEach(el => { el.hidden = d.kind !== 'csv'; });
-    if (d.kind !== 'delta') { $('deltaVersion').closest('[data-only]').hidden = true; if (d.kind !== 'delta') $('deltaTable').closest('[data-only]').hidden = true; }
-    keySel = []; sumG = []; sumM = [{ fn: 'count', col: null }]; sumRes = null; run();
+  function busyOn(on, label) {
+    busy = on; $('progress').hidden = !on;
+    if (on) { $('progBar').style.width = '0%'; $('progText').textContent = label || 'Reading…'; }
   }
+  function drawCard() {
+    $('empty').hidden = !!D; $('runAll').hidden = !D;
+    $('exampleBanner').hidden = !(D && D.example);
+    if (!D) { $('fcName').textContent = 'No file open'; $('fcMeta').textContent = 'Open a CSV, a Parquet file or a Delta table folder, or drop one anywhere on the page.'; return; }
+    $('fcName').textContent = D.name;
+    const m = [D.what + (D.kind === 'delta' ? ', version ' + D.version : D.kind === 'xlsx' ? ', sheet “' + D.book.sheets[D.sheet].name + '”' : ''), fmtBytes(D.size)];
+    if (res) { m.push(plural(res.rows, 'row') + (res.limited ? ' (the first ' + num(res.rows) + ' only)' : '')); m.push(plural(res.cols.length, 'column')); if (D.kind === 'delta' && D.deleted) m.push(num(D.deleted) + ' deleted rows left out'); m.push('read in ' + (res.ms / 1000).toFixed(1) + ' s'); }
+    $('fcMeta').textContent = m.join(' · ');
+  }
+  function setData(d) {
+    if (busy) { interrupt = true; stopReq = true; }
+    D = d; res = null; base = null; $('status').innerHTML = '';
+    document.querySelectorAll('[data-only]').forEach(el => { const k = el.dataset.only.split(' '); if (k[0] !== 'delta' && k[0] !== 'tables') el.hidden = k.indexOf(d.kind) < 0; });
+    if (d.kind !== 'delta') { $('deltaVersion').closest('[data-only]').hidden = true; $('deltaTable').closest('[data-only]').hidden = true; }
+    $('deltaOpts').hidden = d.kind !== 'delta' && d.kind !== 'xlsx';
+    if (!touched || !cells.length) cells = defaults(!!d.example);
+    cells.forEach(c => { c.out = null; c.err = null; });
+    drawCard(); renderAll(); runSoon(0);
+  }
+  function reopen() { if (!D) return; res = null; base = null; cells.forEach(c => { c.out = null; }); renderAll(); runSoon(0); }
 
-  async function run() {
+  /* ---- steps ---- */
+  const ISNUM = k => ['integer', 'number', 'decimal'].indexOf(k) >= 0;
+  const OPS = [['has', 'contains'], ['eq', 'is'], ['ne', 'is not'], ['starts', 'starts with'], ['gt', 'is more than'], ['lt', 'is less than'], ['ge', 'is at least'], ['le', 'is at most'], ['empty', 'is empty'], ['filled', 'has a value'], ['spaces', 'has spaces at the ends']];
+  const NOVAL = ['empty', 'filled', 'spaces'];
+  const opLabel = op => (OPS.find(o => o[0] === op) || [0, op])[1];
+  const T = {
+    rows: { label: 'Show rows', hint: 'The rows as they are, from any row.', blank: () => ({ n: 20, from: 1 }) },
+    filter: { label: 'Filter rows', hint: 'Keep rows that match. The steps below use only these rows.', blank: () => ({ conds: [{ col: '', op: 'has', val: '' }], join: 'all' }), shapes: true },
+    cols: { label: 'Choose columns', hint: 'Keep some columns. The steps below see only these.', blank: () => ({ keep: [] }), shapes: true },
+    check: { label: 'Check columns', hint: 'Missing values, types, ranges and things worth a look, per column.', blank: () => ({ lv: ['high', 'medium', 'info'] }) },
+    sum: { label: 'Summarize', hint: 'Totals by group: rows, sum, average, distinct, smallest, largest.', blank: () => ({ group: [], m: [{ fn: 'count', col: '' }] }) },
+    key: { label: 'Check a key', hint: 'Which values of a key column (or columns) are used more than once.', blank: () => ({ cols: [] }) },
+    about: { label: 'About the file', hint: 'How the file is built: Parquet footer, Delta history, CSV encoding, Excel sheets.', blank: () => ({}) },
+    note: { label: 'Note', hint: 'Your own words, to explain what the steps show.', blank: () => ({ text: '', edit: true }) }
+  };
+  const ORDER = ['rows', 'filter', 'cols', 'check', 'sum', 'key', 'about', 'note'];
+  const newCell = (type, o) => Object.assign({ id: ++seq, type, out: null, err: null, fold: false }, T[type].blank(), o || {});
+  function defaults(example) {
+    if (example) return [
+      newCell('note', { text: 'An example orders file with a few problems put in it. Each step below works on the file; change one and it runs again. Add more with + Add step.', edit: false }),
+      newCell('rows', { n: 10 }), newCell('check'),
+      newCell('sum', { group: ['Sales Region'], m: [{ fn: 'count', col: '' }, { fn: 'sum', col: 'Amount' }] })
+    ];
+    return [newCell('rows'), newCell('check')];
+  }
+  /* the columns a step sees: the file's, less what Choose columns above it left out */
+  function colsAt(k) {
+    if (!base) return [];
+    let list = base.names.map((name, i) => ({ name, i, kind: base.kinds[i] }));
+    for (let j = 0; j < k && j < cells.length; j++) if (cells[j].type === 'cols' && cells[j].keep.length) { const keep = cells[j].keep; list = list.filter(c => keep.indexOf(c.name) >= 0); }
+    return list;
+  }
+  const shapedAbove = k => cells.slice(0, k).some(c => (c.type === 'filter' && filterReady(c)) || (c.type === 'cols' && c.keep.length));
+  const filterReady = c => c.conds.some(q => q.col && (NOVAL.indexOf(q.op) >= 0 || q.val !== ''));
+  const isNumCol = (name) => { const i = base ? base.names.indexOf(name) : -1; if (i < 0) return false; if (ISNUM(base.kinds[i])) return true; const r = res && res.cols[i]; return !!(r && /number/i.test(r.suggest)); };
+  function heads(c) {
+    switch (c.type) {
+      case 'rows': return [plural(c.n, 'row')].concat(c.from > 1 ? ['from row ' + num(c.from)] : []);
+      case 'filter': { const q = c.conds.filter(x => x.col); return q.slice(0, 2).map(x => x.col + ' ' + opLabel(x.op) + (NOVAL.indexOf(x.op) >= 0 ? '' : ' ' + JSON.stringify(x.val))).concat(q.length > 2 ? ['+' + (q.length - 2) + ' more'] : []).concat(q.length > 1 ? [c.join === 'any' ? 'any of them' : 'all of them'] : []); }
+      case 'cols': return c.keep.length ? [c.keep.length + ' kept'] : ['all columns'];
+      case 'sum': return (c.group.length ? ['by ' + c.group.join(', ')] : ['whole file']).concat(c.m.map(mLabel));
+      case 'key': return c.cols.length ? [c.cols.join(' + ')] : [];
+      default: return [];
+    }
+  }
+  const mLabel = m => (F.MEASURES.find(x => x[0] === m.fn) || [0, m.fn])[1] + (m.fn === 'count' ? '' : ' of ' + m.col);
+
+  /* ---- running: one read of the file feeds every step that needs it ---- */
+  function runSoon(ms) { clearTimeout(runTimer); runTimer = setTimeout(runStale, ms); }
+  function stale(k) {   // a step that shapes rows or columns makes every step below it stale too
+    const c = cells[k]; if (!c) return; c.out = null; c.err = null;
+    if (T[c.type].shapes) for (let j = k + 1; j < cells.length; j++) { cells[j].out = null; cells[j].err = null; }
+  }
+  function compileFilter(c, cols) {
+    const tests = [];
+    for (const q of c.conds) {
+      if (!q.col) continue;
+      const col = cols.find(x => x.name === q.col); if (!col) throw new Error('There is no column “' + q.col + '” here.');
+      if (NOVAL.indexOf(q.op) < 0 && q.val === '') continue;
+      const ci = col.i, v = q.val, lv = v.toLowerCase(), nv = F.toNum(v), cmp = (x) => { const a = F.toNum(x); return a !== null && nv !== null ? a - nv : String(x) < v ? -1 : String(x) > v ? 1 : 0; };
+      const same = x => x != null && (String(x) === v || (nv !== null && F.toNum(x) === nv));
+      const t = {
+        has: x => x != null && String(x).toLowerCase().indexOf(lv) >= 0,
+        eq: same, ne: x => !same(x),
+        starts: x => x != null && String(x).toLowerCase().indexOf(lv) === 0,
+        gt: x => x != null && x !== '' && cmp(x) > 0, lt: x => x != null && x !== '' && cmp(x) < 0,
+        ge: x => x != null && x !== '' && cmp(x) >= 0, le: x => x != null && x !== '' && cmp(x) <= 0,
+        empty: x => x == null || String(x).trim() === '',
+        filled: x => x != null && String(x).trim() !== '',
+        spaces: x => typeof x === 'string' && x !== x.trim() && x.trim() !== ''
+      }[q.op];
+      tests.push((bc, i) => t(bc[ci][i]));
+    }
+    if (!tests.length) return null;
+    return c.join === 'any' ? (bc, i) => tests.some(t => t(bc, i)) : (bc, i) => tests.every(t => t(bc, i));
+  }
+  const need = name => { throw new Error('There is no column “' + name + '” here.'); };
+  const idxOf = (cols, name) => { const k = cols.findIndex(c => c.name === name); return k < 0 ? need(name) : k; };
+  /* a consumer for one step: add(view batch), done(), finish() -> out */
+  function consumer(c, cols, k) {
+    const names = cols.map(x => x.name), kinds = cols.map(x => x.kind);
+    switch (c.type) {
+      case 'rows': { const got = []; let seen = 0; return { add(b) { for (let i = 0; i < b.n; i++) { const rn = b.rowNos ? b.rowNos[i] : b.start + i + 1; seen++; if (rn >= c.from && got.length < c.n) got.push({ n: rn, v: b.cols.map(x => x[i]) }); } }, done: () => got.length >= c.n, finish: () => ({ rows: got, names, kinds, hit: c.hit }) }; }
+      case 'check': { if (!shapedAbove(k) && res) return null; const p = F.profiler(names, kinds, { preview: 0 }); return { add: b => p.add(b), finish: () => ({ r: p.finish({ typed: !!D.typed, delta: D.kind === 'delta' }) }) }; }
+      case 'sum': {
+        const g = c.group.map(n => idxOf(cols, n)), ms = c.m.map(m => { if (m.fn !== 'count' && !m.col) throw new Error('Choose a column for ' + mLabel(m).replace(/ of $/, '') + '.'); return { fn: m.fn, col: m.fn === 'count' ? null : idxOf(cols, m.col) }; });
+        const sm = F.summarize(g, ms);
+        return { add: b => sm.add(b), finish: () => { const r = sm.finish(); return { r, heads: c.group.concat(c.m.map(mLabel)), kinds: g.map(i => kinds[i]).concat(ms.map(m => (['count', 'filled', 'distinct', 'sum', 'avg'].indexOf(m.fn) >= 0 ? 'number' : kinds[m.col]))), ng: g.length, sort: { k: g.length < g.length + ms.length ? g.length : 0, asc: false } }; } };
+      }
+      case 'key': { if (!c.cols.length) throw new Error('Pick the column or columns that make the key.'); const idx = c.cols.map(n => idxOf(cols, n)); const kc = F.keyCheck(idx); return { add: b => kc.add(b), finish: () => ({ r: kc.finish(), names: c.cols.slice() }) }; }
+      default: return null;
+    }
+  }
+  async function runStale() {
     if (!D) return;
-    if (busy) { stopReq = true; setTimeout(run, 120); return; }
-    busyOn(true, 'Opening ' + D.name + '…'); $('status').innerHTML = '';
-    const t0 = Date.now(); let prof = null;
+    if (busy) { interrupt = true; stopReq = true; again = true; return; }
+    const fresh = !res, plan = [];
+    let last = -1; cells.forEach((c, k) => { if (!c.out && !c.err) last = k; });
+    // steps that need no reading
+    const quick = () => cells.forEach((c, k) => {
+      if (c.out || c.err) return;
+      try {
+        if (c.type === 'note') c.out = { note: true };
+        else if (c.type === 'cols') { const before = colsAt(k); c.keep.forEach(n => { if (!before.some(x => x.name === n)) need(n); }); c.out = { keep: c.keep.length || before.length, of: before.length }; }
+        else if (c.type === 'about') c.out = { about: true };
+        else if (c.type === 'check' && res && !shapedAbove(k)) c.out = { r: res, whole: true };
+      } catch (e) { c.err = e.message; }
+    });
+    if (!fresh) quick();
+    if (!fresh || base) {
+      for (let k = 0; k <= last && k < cells.length; k++) {
+        const c = cells[k]; let cols;
+        try { cols = colsAt(k); } catch (e) { c.err = e.message; continue; }
+        if (c.type === 'filter') { let test = null; try { test = compileFilter(c, cols); } catch (e) { c.err = e.message; blockBelow(k); break; } plan.push({ k, filter: true, test, count: 0, before: 0, write: !c.out }); continue; }
+        if (c.type === 'cols') { plan.push({ k, cols: true, idx: colsAt(k + 1).map(x => x.i) }); continue; }
+        if (c.out || c.err) continue;
+        try { const cons = consumer(c, cols, k); if (cons) plan.push({ k, use: true, cons }); } catch (e) { c.err = e.message; }
+      }
+    }
+    const uses = plan.filter(p => p.use), counting = plan.some(p => p.filter && p.write);
+    if (!fresh && !uses.length && !counting) { renderOuts(); return; }
+    // read
+    stopReq = false; interrupt = false; busyOn(true, (fresh ? 'Opening ' : 'Reading ') + D.name + '…');
+    plan.forEach(p => { if (p.use) markRunning(p.k, true); });
+    if (fresh) cells.forEach((c, k) => { if (!c.out && !c.err) markRunning(k, true); });
+    let prof = null, seen = 0, last2 = Date.now(), frac = 0; const t0 = Date.now();
+    let freshPlan = null;
     try {
-      const extra = await pass((names, kinds) => { prof = F.profiler(names, kinds, { preview: PREVIEW_MAX }); }, b => prof.add(b), +cfg.limit || null);
-      const stopped = stopReq;
-      res = prof.finish(Object.assign({ typed: !!D.typed, delta: D.kind === 'delta' }, extra || {}));
-      res.ms = Date.now() - t0; res.stopped = stopped || (extra && extra.csv && extra.csv.stopped); res.limited = +cfg.limit && res.rows >= +cfg.limit;
-      busyOn(false); render();
+      const extra = await D.read({
+        limit: +cfg.limit || null,
+        progress: f => { frac = f; },
+        onHeader: (names, kinds) => {
+          if (fresh) {
+            base = { names, kinds }; prof = F.profiler(names, kinds, { preview: 0 });
+            // now the columns are known, plan the steps for this same read
+            freshPlan = [];
+            for (let k = 0; k < cells.length; k++) {
+              const c = cells[k]; const cols = colsAt(k);
+              if (c.type === 'filter') { let test = null; try { test = compileFilter(c, cols); } catch (e) { c.err = e.message; blockBelow(k); break; } freshPlan.push({ k, filter: true, test, count: 0, before: 0, write: true }); continue; }
+              if (c.type === 'cols') { freshPlan.push({ k, cols: true, idx: colsAt(k + 1).map(x => x.i) }); continue; }
+              if (c.type === 'check' && !shapedAbove(k)) { freshPlan.push({ k, base: true }); continue; }
+              try { const cons = consumer(c, cols, k); if (cons) freshPlan.push({ k, use: true, cons }); } catch (e) { c.err = e.message; }
+            }
+          }
+        },
+        onBatch: async b => {
+          const start = seen; seen += b.n;
+          if (prof) prof.add(b);
+          const P = freshPlan || plan;
+          let rows = null, cidx = null, view = null, all = true;
+          for (const p of P) {
+            if (p.filter) { p.before += rows ? rows.length : b.n; if (p.test) { const src = rows || Array.from({ length: b.n }, (_, i) => i); rows = src.filter(i => p.test(b.cols, i)); view = null; } p.count += rows ? rows.length : b.n; continue; }
+            if (p.cols) { cidx = p.idx; view = null; continue; }
+            if (!p.use || p.done) continue;
+            if (!view) view = viewOf(b, rows, cidx, start);
+            if (view.n) p.cons.add(view);
+            if (p.cons.done && p.cons.done()) p.done = true; else all = false;
+          }
+          if (Date.now() - last2 > 80) { last2 = Date.now(); $('progBar').style.width = Math.min(100, Math.round(frac * 100)) + '%'; $('progText').textContent = 'Read ' + num(seen) + ' rows…'; await new Promise(r => setTimeout(r, 0)); }
+          if (stopReq) return 'stop';
+          if (all && !prof && !P.some(p => p.filter && p.write)) return 'stop';
+        }
+      });
+      const stopped = stopReq && !interrupt;
+      if (interrupt) { busyOn(false); cells.forEach((c, k) => markRunning(k, false)); if (fresh) { res = null; } interrupt = false; again = false; runSoon(0); return; }
+      if (prof) {
+        res = prof.finish(Object.assign({ typed: !!D.typed, delta: D.kind === 'delta' }, extra || {}));
+        res.ms = Date.now() - t0; res.stopped = stopped || !!(extra && extra.csv && extra.csv.stopped); res.limited = !!(+cfg.limit && res.rows >= +cfg.limit);
+        if (D.kind === 'delta') D.deleted = D.deleted || 0;
+      }
+      (freshPlan || plan).forEach(p => {
+        const c = cells[p.k];
+        if (p.filter && p.write) c.out = { count: p.count, before: p.before, partial: stopped, ready: !!p.test };
+        else if (p.use) { c.out = p.cons.finish(); c.out.partial = stopped; }
+        else if (p.base) c.out = { r: res, whole: true };
+      });
+      busyOn(false);
+      if (fresh) quick();
+      const msgs = [];
+      if (stopped) msgs.push(S.msg('warn', 'Stopped after ' + num(seen) + ' rows. The results marked “stopped” cover those rows only.'));
+      else if (res && res.limited) msgs.push(S.msg('warn', 'Only the first ' + num(res.rows) + ' rows were read (Read options). Choose All rows to read the whole file.'));
+      $('status').innerHTML = msgs.join('');
     } catch (e) {
       busyOn(false);
       $('status').innerHTML = S.msg('err', esc(e && e.message ? e.message : String(e)));
-      ['secRows', 'secCheck', 'secSum', 'secKey', 'secAbout'].forEach(id => { $(id).hidden = true; });
+      if (fresh) { res = null; cells.forEach(c => { if (!c.out) c.err = c.err || 'The file couldn’t be read.'; }); }
+    }
+    cells.forEach((c, k) => markRunning(k, false));
+    drawCard();
+    if (fresh && !base) { renderAll(); return; }
+    if (fresh) renderAll(); else renderOuts();
+    if (again) { again = false; runSoon(0); }
+  }
+  function blockBelow(k) { for (let j = k + 1; j < cells.length; j++) if (!cells[j].out && cells[j].type !== 'note') cells[j].err = 'Step ' + (k + 1) + ' can’t run yet, so this step waits for it.'; }
+  function viewOf(b, rows, cidx, start) {
+    const pick = cidx || b.cols.map((_, i) => i);
+    const rn = b.rowNos;   // an Excel sheet gives its own row numbers (blank rows and the rows above the header are left out)
+    if (!rows) return { n: b.n, cols: pick.map(ci => b.cols[ci]), start, rowNos: rn || null };
+    return { n: rows.length, cols: pick.map(ci => { const col = b.cols[ci]; return rows.map(r => col[r]); }), start, rowNos: rows.map(r => (rn ? rn[r] : start + r + 1)) };
+  }
+  /* rows reaching step k (for the count shown under Show rows) */
+  function rowsAt(k) { for (let j = k - 1; j >= 0; j--) { const c = cells[j]; if (c.type === 'filter' && c.out && c.out.ready) return c.out.partial ? null : c.out.count; } return res && !res.stopped ? res.rows : null; }
+
+  /* ---- drawing ---- */
+  function markRunning(k, on) { const el = document.querySelector('.cell[data-id="' + (cells[k] && cells[k].id) + '"]'); if (el) el.classList.toggle('running', on); }
+  function adder(k, lastOne) { return '<div class="adder' + (lastOne ? ' last' : '') + '" data-at="' + k + '"><button type="button" class="addbtn" data-act="menu" aria-haspopup="true" aria-expanded="false">+ Add step</button></div>'; }
+  function renderAll() {
+    const box = $('cells');
+    if (!D) { box.innerHTML = ''; return; }
+    box.innerHTML = cells.map((c, k) => adder(k) + cellHtml(c, k)).join('') + adder(cells.length, true);
+    cells.forEach(c => { if (c.type === 'about' && c.out) fillHistory(c); });
+  }
+  function cellHtml(c, k) {
+    return '<section class="cell ' + c.type + (c.fold ? ' folded' : '') + (c.err ? ' err' : '') + '" data-id="' + c.id + '" aria-label="Step ' + (k + 1) + ': ' + esc(T[c.type].label) + '">'
+      + '<div class="cell-gut"><button type="button" class="runbtn" data-act="run" aria-label="Run this step" title="Run this step"></button><span class="cno">' + (k + 1) + '</span></div>'
+      + '<div class="cell-main"><div class="cell-head"><button type="button" class="cell-title" data-act="fold" aria-expanded="' + !c.fold + '">' + esc(T[c.type].label) + '</button><span class="cell-sum">' + heads(c).map(h => '<span title="' + esc(h) + '">' + esc(h) + '</span>').join('') + '</span>'
+      + '<span class="cell-tools">' + (c.type === 'note' ? '<button type="button" data-act="edit" aria-label="Edit the note" title="Edit">✎</button>' : '') + '<button type="button" data-act="up" aria-label="Move up" title="Move up"' + (k ? '' : ' disabled') + '>↑</button><button type="button" data-act="down" aria-label="Move down" title="Move down"' + (k < cells.length - 1 ? '' : ' disabled') + '>↓</button><button type="button" data-act="del" aria-label="Remove this step" title="Remove">×</button></span></div>'
+      + '<div class="cell-form">' + formHtml(c, k) + '</div><div class="cell-out" aria-live="polite">' + outHtml(c, k) + '</div></div></section>';
+  }
+  const colOpts = (cols, sel, none) => (none ? '<option value="">' + esc(none) + '</option>' : '') + cols.map(x => '<option' + (x.name === sel ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + (sel && !cols.some(x => x.name === sel) ? '<option selected>' + esc(sel) + '</option>' : '');
+  const chipList = (cols, picked, kind) => '<div class="chips">' + cols.map(x => '<button type="button" class="chip" data-chip="' + kind + '" data-name="' + esc(x.name) + '" aria-pressed="' + (picked.indexOf(x.name) >= 0) + '">' + esc(x.name) + '</button>').join('') + picked.filter(n => !cols.some(x => x.name === n)).map(n => '<button type="button" class="chip" data-chip="' + kind + '" data-name="' + esc(n) + '" aria-pressed="true" title="Not in this file">' + esc(n) + ' ?</button>').join('') + '</div>';
+  function formHtml(c, k) {
+    const cols = colsAt(k);
+    switch (c.type) {
+      case 'rows': return '<div class="line">Show <input type="number" min="1" max="10000" step="1" data-f="n" value="' + c.n + '" aria-label="How many rows"> rows, starting at row <input type="number" min="1" step="1" data-f="from" value="' + c.from + '" aria-label="First row"></div>';
+      case 'filter': return '<div class="line">Keep rows that match <select data-f="join" aria-label="All or any"><option value="all"' + (c.join === 'all' ? ' selected' : '') + '>all</option><option value="any"' + (c.join === 'any' ? ' selected' : '') + '>any</option></select> of these:</div>'
+        + c.conds.map((q, i) => '<div class="line" data-i="' + i + '"><select data-f="col" aria-label="Column">' + colOpts(cols, q.col, 'Choose a column') + '</select><select data-f="op" aria-label="How">' + OPS.map(o => '<option value="' + o[0] + '"' + (o[0] === q.op ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select>'
+          + (NOVAL.indexOf(q.op) >= 0 ? '' : '<input type="text" data-f="val" value="' + esc(q.val) + '" spellcheck="false" autocomplete="off" aria-label="Value" placeholder="value">') + (c.conds.length > 1 ? '<button type="button" class="x" data-act="cdel" aria-label="Remove this condition">×</button>' : '') + '</div>').join('')
+        + '<div><button type="button" class="linkbtn" data-act="cadd">+ Add a condition</button></div>';
+      case 'cols': return '<span class="lbl">Columns to keep (none picked keeps them all)</span>' + chipList(cols, c.keep, 'keep');
+      case 'check': return '';
+      case 'sum': return '<span class="lbl">Group by (none: one line for all the rows)</span>' + chipList(cols, c.group, 'group')
+        + '<span class="lbl">Work out</span>' + c.m.map((m, i) => '<div class="line" data-i="' + i + '"><select data-f="fn" aria-label="What to work out">' + F.MEASURES.map(x => '<option value="' + x[0] + '"' + (x[0] === m.fn ? ' selected' : '') + '>' + esc(x[1]) + '</option>').join('') + '</select>'
+          + (m.fn === 'count' ? '' : '<span class="lbl">of</span><select data-f="mcol" aria-label="Column">' + colOpts(cols, m.col, 'Choose a column') + '</select>') + (c.m.length > 1 ? '<button type="button" class="x" data-act="mdel" aria-label="Remove">×</button>' : '') + '</div>').join('')
+        + '<div><button type="button" class="linkbtn" data-act="madd">+ Add another</button></div>';
+      case 'key': return '<span class="lbl">The column or columns that should be different on every row</span>' + chipList(cols, c.cols, 'key');
+      case 'note': return c.edit ? '<textarea data-f="text" aria-label="Note" placeholder="What these steps show">' + esc(c.text) + '</textarea><div><button type="button" class="btn" data-act="done">Done</button></div>' : '';
+      default: return '';
     }
   }
+  function outHtml(c, k) {
+    if (c.err) return S.msg('err', esc(c.err));
+    if (c.type === 'note') return c.edit ? '' : '<div class="notetext">' + esc(c.text) + '</div>';
+    if (!c.out) return '<span class="pending">' + (busy ? 'Waiting for the file…' : 'Not run yet. Select ▶ to run it.') + '</span>';
+    const part = c.out.partial ? S.msg('warn', 'Stopped early: this covers only the rows read before Stop.') : '';
+    switch (c.type) {
+      case 'rows': return part + rowsOut(c, k);
+      case 'filter': return part + (c.out.ready ? '<p class="count"><b>' + num(c.out.count) + '</b> of ' + plural(c.out.before, 'row') + ' match. The steps below use these rows.</p>' : '<p class="pending">Choose a column and a value to filter on.</p>');
+      case 'cols': return '<p class="count">The steps below see <b>' + num(c.out.keep) + '</b> of ' + plural(c.out.of, 'column') + '.</p>';
+      case 'check': return part + checkOut(c);
+      case 'sum': return part + sumOut(c);
+      case 'key': return part + keyOut(c);
+      case 'about': return aboutOut(c);
+      default: return '';
+    }
+  }
+  function renderOuts() {
+    cells.forEach((c, k) => {
+      const el = document.querySelector('.cell[data-id="' + c.id + '"]'); if (!el) return;
+      el.querySelector('.cell-out').innerHTML = outHtml(c, k); el.classList.toggle('err', !!c.err);
+      if (c.type === 'about' && c.out) fillHistory(c);
+    });
+  }
+  function renderHead(c) { const el = document.querySelector('.cell[data-id="' + c.id + '"] .cell-sum'); if (el) el.innerHTML = heads(c).map(h => '<span title="' + esc(h) + '">' + esc(h) + '</span>').join(''); }
+  function renderForm(c) { const k = cells.indexOf(c), el = document.querySelector('.cell[data-id="' + c.id + '"] .cell-form'); if (el) el.innerHTML = formHtml(c, k); }
 
-  /* ---- render ---- */
-  const KL = k => F.KIND_LABEL[k] || k;
-  function cell(v, kind) {
+  /* values in a grid */
+  function td(v, kind) {
     if (v === null || v === undefined) return '<td><span class="nullv">null</span></td>';
     if (v === '') return '<td><span class="nullv">empty</span></td>';
     const s = typeof v === 'string' ? v : String(v), cut = s.length > 300 ? s.slice(0, 300) + '…' : s;
     const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(cut);
     const body = (m[1] ? '<span class="sp">' + esc(m[1]) + '</span>' : '') + esc(m[2]) + (m[3] ? '<span class="sp">' + esc(m[3]) + '</span>' : '');
-    const isNum = kind === 'integer' || kind === 'number' || kind === 'decimal';
-    return '<td' + (isNum ? ' class="num"' : '') + (s.length > 40 ? ' title="' + esc(s.slice(0, 2000)) + '"' : '') + '>' + body + '</td>';
+    return '<td' + (ISNUM(kind) ? ' class="num"' : '') + (s.length > 40 ? ' title="' + esc(s.slice(0, 2000)) + '"' : '') + '>' + body + '</td>';
   }
-  function render() {
-    ['secRows', 'secCheck', 'secSum', 'secKey', 'secAbout'].forEach(id => { $(id).hidden = false; });
-    const msgs = [];
-    if (res.stopped) msgs.push(S.msg('warn', 'Stopped after ' + num(res.rows) + ' rows. Everything below is about those rows only.'));
-    else if (res.limited) msgs.push(S.msg('warn', 'Only the first ' + num(res.rows) + ' rows were checked (Rows to check). Choose All rows to check the whole file.'));
-    if (D.kind === 'delta' && D.deleted) msgs.push(S.msg('ok', num(D.deleted) + ' deleted row' + (D.deleted > 1 ? 's' : '') + ' (marked in deletion vectors) left out, as Databricks does.'));
-    $('status').innerHTML = msgs.join('');
-    const st2 = [['File', D.name], ['Type', D.what + (D.kind === 'delta' ? ', version ' + D.version : '')], ['Size', fmtBytes(D.size)], ['Rows', num(res.rows)], ['Columns', num(res.cols.length)], ['Exact duplicate rows', num(res.dupRows)], ['Read in', (res.ms / 1000).toFixed(1) + ' s']];
-    $('fileStats').innerHTML = st2.map(x => '<span class="stat">' + esc(x[0]) + ' <b>' + esc(x[1]) + '</b></span>').join('');
-    $('fCol').innerHTML = '<option value="">(no filter)</option>' + res.cols.map((c, i) => '<option value="' + i + '">' + esc(c.name) + '</option>').join('');
-    $('fVal').value = ''; gridRows = null;
-    showRows(); renderFinds(); renderCols(); renderSum(); renderKey(); renderAbout();
+  const KL = k => (F.KIND_LABEL[k] || k).toLowerCase();
+  function kindOf(name, kind) { if (!D.typed && res) { const r = res.cols[base.names.indexOf(name)]; if (r) return r.suggest.toLowerCase(); } return KL(kind); }
+  function rowsOut(c, k) {
+    const o = c.out, total = rowsAt(k);
+    const note = o.rows.length ? (o.rows.length < (total || Infinity) || c.from > 1 ? 'Rows ' + num(o.rows[0].n) + ' to ' + num(o.rows[o.rows.length - 1].n) + (total != null ? ' of ' + plural(total, 'row') + (shapedAbove(k) ? ' that reach this step' : '') : '') : plural(o.rows.length, 'row')) + '. Row numbers are as in the file.' : 'No rows' + (c.from > 1 ? ' from row ' + num(c.from) : '') + '.';
+    return '<div class="outbar"><span class="muted small">' + esc(note) + '</span><span class="dl"><span class="muted small">Download ' + (total != null ? (total === 1 ? 'the row' : 'all ' + num(total) + ' rows') : 'the rows') + '</span><button type="button" class="btn" data-act="dlrows" data-fmt="csv">.csv</button><button type="button" class="btn" data-act="dlrows" data-fmt="xlsx">.xlsx</button></span></div>'
+      + (o.rows.length ? '<div class="tablewrap gridwrap"><table class="grid"><thead><tr><th class="rn">#</th>' + o.names.map((n, i) => '<th>' + esc(n) + '<small>' + esc(kindOf(n, o.kinds[i])) + '</small></th>').join('') + '</tr></thead><tbody>'
+        + o.rows.map(r => '<tr' + (o.hit && r.n === o.hit ? ' class="hit"' : '') + '><td class="rn">' + num(r.n) + '</td>' + r.v.map((v, i) => td(v, o.kinds[i])).join('') + '</tr>').join('') + '</tbody></table></div>' : '');
   }
-  function head() {
-    return '<thead><tr><th class="rn">#</th>' + res.cols.map(c => '<th>' + esc(c.name) + '<small>' + esc(c.kind === 'text' && D.kind === 'csv' ? c.suggest.toLowerCase() : KL(c.kind).toLowerCase()) + '</small></th>').join('') + '</tr></thead>';
-  }
-  function drawGrid(rows, note, hit) {
-    $('grid').innerHTML = head() + '<tbody>' + rows.map(r => '<tr' + (hit && r.n === hit ? ' class="hit" id="hitRow"' : '') + '><td class="rn">' + num(r.n) + '</td>' + r.v.map((v, i) => cell(v, res.cols[i].kind)).join('') + '</tr>').join('') + '</tbody>';
-    $('rowNote').textContent = note || '';
-  }
-  function showRows() {
-    if (!res) return;
-    const n = cfg.show, ci = $('fCol').value, op = $('fOp').value;
-    if (ci === '') { const rows = res.preview.slice(0, n).map((v, i) => ({ n: i + 1, v })); drawGrid(rows, rows.length < res.rows ? 'Showing ' + num(rows.length) + ' of ' + num(res.rows) + ' rows.' : ''); return; }
-    filterRows(+ci, op, $('fVal').value);
-  }
-  /* filters and "go to row" read the file again, so they cover every row, not just the first ones */
-  let scanId = 0;
-  async function scan(match, max, note, hit) {
-    const id = ++scanId; if (busy) { stopReq = true; await new Promise(r => setTimeout(r, 150)); }
-    const out = []; let n = 0; busyOn(true, 'Searching…');
-    try {
-      await pass(() => { }, b => { if (id !== scanId) { stopReq = true; return; } for (let i = 0; i < b.n; i++) { n++; const row = b.cols.map(c => c[i]); if (match(row, n) && out.length < max) out.push({ n, v: row }); } if (out.length >= max && !hit) stopReq = true; if (hit && n > hit + 3) stopReq = true; }, +cfg.limit || null);
-    } catch (e) { $('status').innerHTML = S.msg('err', esc(e.message)); }
-    busyOn(false); if (id !== scanId) return;
-    drawGrid(out, typeof note === 'function' ? note(out) : note, hit);
-    if (hit) { const el = $('hitRow'); if (el) el.scrollIntoView({ block: 'center' }); }
-  }
-  /* the Step 2 filter as a test on a row, or null when there is none (or it has no text yet) */
-  function filterFn() {
-    const cs = $('fCol').value, op = $('fOp').value, val = $('fVal').value; if (cs === '') return null;
-    const ci = +cs, t = filterTest(op, val); if (!t) return null;
-    return { test: r => t(r[ci]), text: res.cols[ci].name + ' ' + $('fOp').selectedOptions[0].textContent + (op === 'has' || op === 'eq' ? ' "' + val + '"' : '') };
-  }
-  function filterTest(op, val) {
-    if ((op === 'has' || op === 'eq') && !val) return null;
-    const v = val.toLowerCase();
-    return {
-      has: x => x != null && String(x).toLowerCase().indexOf(v) >= 0,
-      eq: x => x != null && String(x) === val,
-      empty: x => x == null || String(x).trim() === '',
-      filled: x => x != null && String(x).trim() !== '',
-      spaces: x => typeof x === 'string' && x !== x.trim() && x.trim() !== ''
-    }[op];
-  }
-  function filterRows(ci, op, val) {
-    if (!res || !D) return;
-    const v = val.toLowerCase(), test = {
-      has: x => x != null && String(x).toLowerCase().indexOf(v) >= 0,
-      eq: x => x != null && String(x) === val,
-      empty: x => x == null || String(x).trim() === '',
-      filled: x => x != null && String(x).trim() !== '',
-      spaces: x => typeof x === 'string' && x !== x.trim() && x.trim() !== ''
-    }[op];
-    if ((op === 'has' || op === 'eq') && !val) { drawGrid(res.preview.slice(0, cfg.show).map((r, i) => ({ n: i + 1, v: r })), 'Type something to look for.'); return; }
-    scan(r => test(r[ci]), cfg.show, out => (out.length ? num(out.length) + (out.length >= cfg.show ? '+' : '') + ' matching row' + (out.length === 1 ? '' : 's') + '.' : 'No rows match.'));
-  }
-  function goRow(n) {
-    if (!res || !D) return;
-    $('fCol').value = ''; $('secRows').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if (n <= res.preview.length) { const s = Math.max(0, n - 6); drawGrid(res.preview.slice(s, s + 12).map((v, i) => ({ n: s + i + 1, v })), 'Row ' + num(n) + ' and the rows around it. Choose Show the first … rows to go back.', n); const el = $('hitRow'); if (el) setTimeout(() => el.scrollIntoView({ block: 'center' }), 300); return; }
-    scan((r, i) => i >= n - 5 && i <= n + 5, 11, 'Row ' + num(n) + ' and the rows around it.', n);
-  }
-  let fTimer = null;
-  ['fCol', 'fOp'].forEach(id => $(id).addEventListener('change', () => { $('fVal').hidden = ['empty', 'filled', 'spaces'].indexOf($('fOp').value) >= 0; showRows(); }));
-  $('fVal').addEventListener('input', () => { clearTimeout(fTimer); fTimer = setTimeout(showRows, 450); });
-
-  const exBtns = ex => (ex && ex.length ? '<div class="exs">' + ex.map(e => '<button type="button" data-row="' + e.row + '" title="Show row ' + e.row + '">row ' + num(e.row) + ': ' + esc(typeof e.v === 'string' ? (e.v.length > 60 ? JSON.stringify(e.v.slice(0, 60)) + '…' : JSON.stringify(e.v)) : String(e.v)) + '</button>').join('') + '</div>' : '');
+  const exBtns = ex => (ex && ex.length ? '<div class="exs">' + ex.map(e => '<button type="button" data-row="' + e.row + '" title="Show row ' + e.row + '">row ' + num(e.row) + (e.v === '' && e.v !== 0 ? '' : ': ' + esc(typeof e.v === 'string' ? (e.v.length > 60 ? JSON.stringify(e.v.slice(0, 60)) + '…' : JSON.stringify(e.v)) : String(e.v))) + '</button>').join('') + '</div>' : '');
+  const FEW = 6;
   const LV = { high: ['high', 'High'], medium: ['medium', 'Medium'], info: ['low', 'Info'] };
-  function renderFinds() {
-    const on = Array.from(document.querySelectorAll('#levelFilter input')).filter(x => x.checked).map(x => x.value);
-    const list = res.findings.filter(f => on.indexOf(f.level) >= 0);
-    $('finds').innerHTML = list.map(f => '<li><div class="h"><span class="pill ' + LV[f.level][0] + '">' + LV[f.level][1] + '</span>' + (f.col ? '<span class="col">' + esc(f.col) + '</span>' : '') + '<b>' + esc(f.title) + '</b></div><p>' + esc(f.detail) + '</p>' + exBtns(f.ex) + '</li>').join('');
-    const cnt = { high: 0, medium: 0, info: 0 }; res.findings.forEach(f => cnt[f.level]++);
-    document.querySelectorAll('#levelFilter input').forEach(x => { x.nextElementSibling.textContent = LV[x.value][1] + ' ' + cnt[x.value]; });
-    if (!res.findings.length) $('finds').innerHTML = '<li>Nothing stood out. Still look at the columns below: the page can’t know what the values should be.</li>';
-  }
-  document.addEventListener('click', e => { const b = e.target.closest('[data-row]'); if (b) goRow(+b.dataset.row); });
-  $('levelFilter').addEventListener('change', renderFinds);
-
+  const findLi = (f, withCol) => '<li><div class="h"><span class="pill ' + LV[f.level][0] + '">' + LV[f.level][1] + '</span>' + (withCol && f.col ? '<span class="col">' + esc(f.col) + '</span>' : '') + '<b>' + esc(f.title) + '</b></div><p>' + esc(f.detail) + '</p>' + exBtns(f.ex) + '</li>';
   function range(c) {
     if (c.dmin) return esc(c.dmin) + ' to ' + esc(c.dmax);
     if (c.min != null) return esc(F.fmt(c.min)) + ' to ' + esc(F.fmt(c.max));
@@ -2596,163 +3085,80 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
     if (c.lmin != null) return 'length ' + c.lmin + (c.lmax !== c.lmin ? ' to ' + num(c.lmax) : '');
     return '';
   }
-  function renderCols() {
-    $('colTable').innerHTML = '<thead><tr><th>Column</th><th>Type</th><th>Missing</th><th>Distinct</th><th>Range</th><th>Findings</th></tr></thead><tbody>' + res.cols.map(c => {
-      const miss = c.rows ? c.missing / c.rows : 0, fl = c.findings, worst = fl.some(f => f.level === 'high') ? 'high' : fl.some(f => f.level === 'medium') ? 'medium' : 'low';
-      const type = c.kind === 'text' && D.kind === 'csv' ? esc(c.suggest) : esc(KL(c.kind)) + (c.kind === 'text' && c.suggest !== 'Text' && !/empty/.test(c.suggest) ? '<br><span class="muted small">looks like ' + esc(c.suggest.toLowerCase()) + '</span>' : '');
-      return '<tr class="c" tabindex="0" data-col="' + c.i + '" aria-expanded="false"><td class="nm">' + esc(c.name) + '</td><td>' + type + '</td><td class="mini">' + F.pct(miss) + '<span class="mbar"><i style="width:' + Math.round(miss * 100) + '%"></i></span></td><td>' + (c.capped ? 'over ' : '') + num(c.distinct) + (c.unique ? ' <span class="pill ok">unique</span>' : '') + '</td><td>' + range(c) + '</td><td>' + (fl.length ? '<span class="pill ' + worst + '">' + fl.length + '</span>' : '') + '</td></tr>';
-    }).join('') + '</tbody>';
+  function checkOut(c) {
+    const r = c.out.r, cnt = { high: 0, medium: 0, info: 0 }; r.findings.forEach(f => cnt[f.level]++);
+    const list = r.findings.filter(f => c.lv.indexOf(f.level) >= 0);
+    const typeOf = x => (x.kind === 'text' && !D.typed ? esc(x.suggest) : esc(F.KIND_LABEL[x.kind] || x.kind) + (x.kind === 'text' && x.suggest !== 'Text' && !/empty/.test(x.suggest) ? '<br><span class="muted small">looks like ' + esc(x.suggest.toLowerCase()) + '</span>' : ''));
+    return '<div class="outbar"><span class="muted small">' + plural(r.rows, 'row') + ', ' + plural(r.cols.length, 'column') + ', ' + plural(r.dupRows, 'exact duplicate row') + '. Select a column for its most common values, numbers, lengths and dates.</span><span class="btns"><button type="button" class="btn" data-act="copysum">Copy summary</button><button type="button" class="btn" data-act="dlcols">Download column checks (.csv)</button></span></div>'
+      + '<div class="tablewrap"><table class="coltable"><thead><tr><th>Column</th><th>Type</th><th>Missing</th><th>Distinct</th><th>Range</th><th>Findings</th></tr></thead><tbody>' + r.cols.map(x => {
+        const miss = x.rows ? x.missing / x.rows : 0, fl = x.findings, worst = fl.some(f => f.level === 'high') ? 'high' : fl.some(f => f.level === 'medium') ? 'medium' : 'low';
+        return '<tr class="c" tabindex="0" data-col="' + x.i + '" aria-expanded="false"><td class="nm">' + esc(x.name) + '</td><td>' + typeOf(x) + '</td><td class="mini">' + F.pct(miss) + '<span class="mbar"><i style="width:' + Math.round(miss * 100) + '%"></i></span></td><td>' + (x.capped ? 'over ' : '') + num(x.distinct) + (x.unique ? ' <span class="pill ok">unique</span>' : '') + '</td><td>' + range(x) + '</td><td>' + (fl.length ? '<span class="pill ' + worst + '">' + fl.length + '</span>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table></div>'
+      + '<div class="outbar"><h3>Findings</h3><span class="filters" role="group" aria-label="Show findings">'
+      + ['high', 'medium', 'info'].map(l => '<label class="chk"><input type="checkbox" data-lv="' + l + '"' + (c.lv.indexOf(l) >= 0 ? ' checked' : '') + '> <span class="pill ' + LV[l][0] + '">' + LV[l][1] + ' ' + cnt[l] + '</span></label>').join('') + '</span></div>'
+      + '<ul class="finds compact">' + (r.findings.length ? list.slice(0, c.allf ? list.length : FEW).map(f => findLi(f, true)).join('') : '<li>Nothing stood out. Still look at the columns above: the page can’t know what the values should be.</li>') + '</ul>'
+      + (list.length > FEW ? '<div><button type="button" class="linkbtn" data-act="allf">' + (c.allf ? 'Show fewer' : 'Show all ' + list.length + ' findings') + '</button></div>' : '');
   }
-  function detail(c) {
-    const box = [], shown = c.rows - c.nulls;
+  function detail(x) {
+    const box = [], shown = x.rows - x.nulls;
     const vb = (rows, total) => '<ul class="vbars">' + rows.map(([v, n]) => '<li><span class="v" title="' + esc(String(v).slice(0, 500)) + '">' + (v === '' ? '<span class="nullv">empty</span>' : esc(String(v).length > 80 ? String(v).slice(0, 80) + '…' : String(v))) + '</span><span class="n">' + num(n) + ' · ' + F.pct(total ? n / total : 0) + '</span><span class="mbar"><i style="width:' + Math.round((total ? n / total : 0) * 100) + '%"></i></span></li>').join('') + '</ul>';
-    if (c.top.length) box.push('<div><h4>Most common values</h4>' + vb(c.top, shown) + (c.capped ? '<p class="note">More than ' + num(F.DISTINCT_MAX) + ' distinct values: counts are for values seen before that.</p>' : '') + '</div>');
+    if (x.top.length) box.push('<div><h4>Most common values</h4>' + vb(x.top, shown) + (x.capped ? '<p class="note">More than ' + num(F.DISTINCT_MAX) + ' distinct values: counts are for values seen before that.</p>' : '') + '</div>');
     const kv = []; const k = (a, b) => kv.push('<dt>' + esc(a) + '</dt><dd>' + b + '</dd>');
-    k('Rows', num(c.rows)); k('Null', num(c.nulls)); if (c.kind === 'text' || c.empty) { k('Empty text', num(c.empty)); k('Only spaces', num(c.blank)); } if (c.ph) k('NULL, N/A and the like', num(c.ph));
-    k('Distinct', (c.capped ? 'over ' : '') + num(c.distinct));
-    if (c.lmin != null) k('Length', c.lmin + ' to ' + num(c.lmax) + ' (average ' + c.lavg.toFixed(1) + ')');
+    k('Rows', num(x.rows)); k('Null', num(x.nulls)); if (x.kind === 'text' || x.empty) { k('Empty text', num(x.empty)); k('Only spaces', num(x.blank)); } if (x.ph) k('NULL, N/A and the like', num(x.ph));
+    k('Distinct', (x.capped ? 'over ' : '') + num(x.distinct));
+    if (x.lmin != null) k('Length', x.lmin + ' to ' + num(x.lmax) + ' (average ' + x.lavg.toFixed(1) + ')');
     box.push('<div><h4>Values</h4><dl class="kv">' + kv.join('') + '</dl></div>');
-    if (c.kind === 'text' && Object.keys(c.kinds).length) {
+    if (x.kind === 'text' && Object.keys(x.kinds).length) {
       const names = { int: 'Whole numbers', dec: 'Decimal numbers', sym: 'Numbers with symbols ($ , % brackets)', date: 'Dates', datetime: 'Dates with a time', time: 'Times', bool: 'True / false, yes / no', text: 'Other text' };
-      const tot = Object.values(c.kinds).reduce((a, b) => a + b, 0);
-      box.push('<div><h4>What the text looks like</h4>' + vb(Object.entries(c.kinds).sort((a, b) => b[1] - a[1]).map(([kk, n]) => [names[kk] || kk, n]), tot) + (Object.keys(c.fmts).length ? '<p class="note">Date formats: ' + Object.entries(c.fmts).map(([f, n]) => esc(f.replace(/\?/g, 'd or m')) + ' (' + num(n) + ')').join(', ') + '</p>' : '') + '</div>');
+      const tot = Object.values(x.kinds).reduce((a, b) => a + b, 0);
+      box.push('<div><h4>What the text looks like</h4>' + vb(Object.entries(x.kinds).sort((a, b) => b[1] - a[1]).map(([kk, n]) => [names[kk] || kk, n]), tot) + (Object.keys(x.fmts).length ? '<p class="note">Date formats: ' + Object.entries(x.fmts).map(([f, n]) => esc(f.replace(/\?/g, 'd or m')) + ' (' + num(n) + ')').join(', ') + '</p>' : '') + '</div>');
     }
-    if (c.numN) {
+    if (x.numN) {
       const nk = []; const q = (a, b) => nk.push('<dt>' + a + '</dt><dd>' + esc(F.fmt(b)) + '</dd>');
-      q('Smallest', c.min); q('1st percentile', c.p[0]); q('Lower quartile', c.p[1]); q('Median', c.p[2]); q('Upper quartile', c.p[3]); q('99th percentile', c.p[4]); q('Largest', c.max); q('Mean', c.mean); q('Std deviation', c.sd);
-      nk.push('<dt>Zeros</dt><dd>' + num(c.zeros) + '</dd><dt>Negative</dt><dd>' + num(c.neg) + '</dd>'); if (c.dp) nk.push('<dt>Most decimals</dt><dd>' + c.dp + '</dd>');
-      box.push('<div><h4>Numbers' + (c.kind === 'text' ? ' (the ' + num(c.numN) + ' that are numbers)' : '') + '</h4><dl class="kv">' + nk.join('') + '</dl>' + (c.numN > F.SAMPLE ? '<p class="note">Percentiles from a random sample of ' + num(F.SAMPLE) + '.</p>' : '') + '</div>');
+      q('Smallest', x.min); q('1st percentile', x.p[0]); q('Lower quartile', x.p[1]); q('Median', x.p[2]); q('Upper quartile', x.p[3]); q('99th percentile', x.p[4]); q('Largest', x.max); q('Mean', x.mean); q('Std deviation', x.sd);
+      nk.push('<dt>Zeros</dt><dd>' + num(x.zeros) + '</dd><dt>Negative</dt><dd>' + num(x.neg) + '</dd>'); if (x.dp) nk.push('<dt>Most decimals</dt><dd>' + x.dp + '</dd>');
+      box.push('<div><h4>Numbers' + (x.kind === 'text' ? ' (the ' + num(x.numN) + ' that are numbers)' : '') + '</h4><dl class="kv">' + nk.join('') + '</dl>' + (x.numN > F.SAMPLE ? '<p class="note">Percentiles from a random sample of ' + num(F.SAMPLE) + '.</p>' : '') + '</div>');
     }
-    if (c.dmin) box.push('<div><h4>Dates</h4><dl class="kv"><dt>Earliest</dt><dd>' + esc(c.dmin) + '</dd><dt>Latest</dt><dd>' + esc(c.dmax) + '</dd></dl></div>');
-    if (c.findings.length) box.push('<div style="grid-column:1/-1"><h4>Findings</h4><ul class="finds">' + c.findings.map(f => '<li><div class="h"><span class="pill ' + LV[f.level][0] + '">' + LV[f.level][1] + '</span><b>' + esc(f.title) + '</b></div><p>' + esc(f.detail) + '</p>' + exBtns(f.ex) + '</li>').join('') + '</ul></div>');
+    if (x.dmin) box.push('<div><h4>Dates</h4><dl class="kv"><dt>Earliest</dt><dd>' + esc(x.dmin) + '</dd><dt>Latest</dt><dd>' + esc(x.dmax) + '</dd></dl></div>');
+    if (x.findings.length) box.push('<div style="grid-column:1/-1"><h4>Findings</h4><ul class="finds">' + x.findings.map(f => findLi(f, false)).join('') + '</ul></div>');
     return '<div class="cdetail">' + box.join('') + '</div>';
   }
-  function toggleCol(tr) {
-    const open = tr.getAttribute('aria-expanded') === 'true', nx = tr.nextElementSibling;
-    if (nx && nx.classList.contains('d')) nx.remove();
-    tr.setAttribute('aria-expanded', open ? 'false' : 'true');
-    if (!open) { const d = document.createElement('tr'); d.className = 'd'; d.innerHTML = '<td colspan="6">' + detail(res.cols[+tr.dataset.col]) + '</td>'; tr.after(d); }
-  }
-  $('colTable').addEventListener('click', e => { if (e.target.closest('[data-row]')) return; const tr = e.target.closest('tr.c'); if (tr) toggleCol(tr); });
-  $('colTable').addEventListener('keydown', e => { const tr = e.target.closest('tr.c'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggleCol(tr); } });
-
-  /* ---- key check ---- */
-  function renderKey() {
-    keySel = keySel.filter(i => i < res.cols.length);
-    if (!keySel.length) { const u = res.cols.find(c => c.unique) || res.cols.find(c => /(^|[^a-z])(id|key|no|number|code)$/i.test(c.name)); if (u) keySel = [u.i]; }
-    $('keyChips').innerHTML = res.cols.map(c => '<button type="button" class="chip" data-key="' + c.i + '" aria-pressed="' + (keySel.indexOf(c.i) >= 0) + '">' + esc(c.name) + '</button>').join('');
-    $('keyOut').innerHTML = ''; $('keyWrap').hidden = true;
-  }
-  $('keyChips').addEventListener('click', e => { const b = e.target.closest('[data-key]'); if (!b) return; const i = +b.dataset.key, k = keySel.indexOf(i); if (k >= 0) keySel.splice(k, 1); else keySel.push(i); b.setAttribute('aria-pressed', k < 0); });
-  $('keyRun').addEventListener('click', async () => {
-    if (!res || !D || busy) return;
-    if (!keySel.length) { $('keyOut').innerHTML = S.msg('warn', 'Pick at least one column.'); return; }
-    const kc = F.keyCheck(keySel.slice()); busyOn(true, 'Checking the key…');
-    try { await pass(() => { }, b => kc.add(b), +cfg.limit || null); } catch (e) { busyOn(false); $('keyOut').innerHTML = S.msg('err', esc(e.message)); return; }
-    busyOn(false); const r = kc.finish(), names = keySel.map(i => res.cols[i].name);
-    const m = [];
-    m.push(S.msg(r.dupKeys ? 'warn' : 'ok', (r.dupKeys ? '<b>' + num(r.dupKeys) + ' key' + (r.dupKeys > 1 ? 's are' : ' is') + ' used more than once</b>, on ' + num(r.dupRows) + ' rows.' : '<b>Every key is used once.</b>') + ' ' + esc(names.join(' + ')) + ': ' + num(r.keys) + ' distinct in ' + num(r.rows) + ' rows.'));
-    if (r.nullKeys) m.push(S.msg('warn', num(r.nullKeys) + ' row' + (r.nullKeys > 1 ? 's have' : ' has') + ' an empty or null part of the key.' + exBtns(r.nullEx.map(n => ({ row: n, v: 'empty key' })))));
-    $('keyOut').innerHTML = m.join('');
-    $('keyWrap').hidden = !r.top.length;
-    $('keyTable').innerHTML = '<thead><tr>' + names.map(n => '<th>' + esc(n) + '</th>').join('') + '<th>Times</th><th>Rows</th></tr></thead><tbody>' + r.top.map(d => '<tr>' + d.key.map(v => '<td class="mono">' + (v === null ? '<span class="nullv">null</span>' : v === '' ? '<span class="nullv">empty</span>' : esc(v)) + '</td>').join('') + '<td>' + num(d.c) + '</td><td>' + exBtns(d.rows.map(n => ({ row: n, v: '' }))).replace(/: ""/g, '') + '</td></tr>').join('') + '</tbody>';
-    if (r.dupKeys > r.top.length) $('keyOut').insertAdjacentHTML('beforeend', '<p class="note">The ' + r.top.length + ' keys used most are listed.</p>');
-  });
-
-  /* ---- download rows: every matching row, written as CSV in the browser ---- */
-  const saveBlob = (name, parts) => S.saveBlob(name, new Blob(parts, { type: 'text/csv;charset=utf-8' }));
-  const baseName = () => (D.name.replace(/\.[^.]+$/, '').replace(/ \(.*\)$/, '').replace(/[^\w.-]+/g, '_') || 'file');
-  $('rowsDown').addEventListener('click', async () => {
-    if (!res || !D || busy) return;
-    const f = filterFn(), parts = ['\uFEFF' + F.csvLine(res.cols.map(c => c.name))]; let n = 0;
-    busyOn(true, 'Writing the rows…');
-    try {
-      await pass(() => { }, b => {
-        let chunk = '';
-        for (let i = 0; i < b.n; i++) { const row = b.cols.map(c => c[i]); if (f && !f.test(row)) continue; chunk += F.csvLine(row.map(v => (typeof v === 'boolean' ? (v ? 'true' : 'false') : v))); n++; }
-        if (chunk) parts.push(chunk);
-      }, +cfg.limit || null);
-    } catch (e) { busyOn(false); $('status').innerHTML = S.msg('err', esc(e.message)); return; }
-    const stopped = stopReq; busyOn(false);
-    saveBlob(baseName() + (f ? '_filtered' : '_rows') + '.csv', parts);
-    $('rowNote').textContent = 'Downloaded ' + num(n) + ' row' + (n === 1 ? '' : 's') + (f ? ' where ' + f.text : '') + (stopped ? ' (stopped early)' : '') + '.';
-  });
-
-  /* ---- summarize ---- */
-  const isNumCol = c => ['integer', 'number', 'decimal'].indexOf(c.kind) >= 0 || /number/i.test(c.suggest);
-  function renderSum() {
-    sumG = sumG.filter(i => i < res.cols.length); sumM = sumM.filter(m => m.col == null || m.col < res.cols.length);
-    if (!sumM.length) sumM = [{ fn: 'count', col: null }];
-    if (sumM.length === 1 && sumM[0].fn === 'count' && !sumG.length) {   // a first guess: group by a short text column, sum a number column
-      const g = res.cols.find(c => !c.capped && c.distinct > 1 && c.distinct <= 50 && !isNumCol(c) && c.kind !== 'date' && c.kind !== 'datetime'), m = res.cols.find(c => isNumCol(c) && !c.unique && !/(^|[^a-z])(id|key|code|no|number)$/i.test(c.name));
-      if (g) sumG = [g.i]; if (m) sumM.push({ fn: 'sum', col: m.i });
-    }
-    $('sumGroup').innerHTML = res.cols.map(c => '<button type="button" class="chip" data-g="' + c.i + '" aria-pressed="' + (sumG.indexOf(c.i) >= 0) + '">' + esc(c.name) + '</button>').join('');
-    drawMeasures(); $('sumOut').innerHTML = ''; $('sumWrap').hidden = true; $('sumHead').hidden = true; sumRes = null;
-  }
-  function drawMeasures() {
-    $('sumMeasures').innerHTML = sumM.map((m, k) => '<div class="sumrow" data-m="' + k + '"><select data-mf aria-label="What to work out">' + F.MEASURES.map(x => '<option value="' + x[0] + '"' + (x[0] === m.fn ? ' selected' : '') + '>' + esc(x[1]) + '</option>').join('') + '</select>'
-      + (m.fn === 'count' ? '' : '<span class="muted small">of</span><select data-mc aria-label="Column">' + res.cols.map(c => '<option value="' + c.i + '"' + (c.i === m.col ? ' selected' : '') + '>' + esc(c.name) + '</option>').join('') + '</select>')
-      + (sumM.length > 1 ? '<button type="button" class="x" data-mx aria-label="Remove">×</button>' : '') + '</div>').join('');
-  }
-  $('sumGroup').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; const i = +b.dataset.g, k = sumG.indexOf(i); if (k >= 0) sumG.splice(k, 1); else sumG.push(i); b.setAttribute('aria-pressed', k < 0); });
-  $('sumMeasures').addEventListener('change', e => {
-    const row = e.target.closest('[data-m]'); if (!row || !res) return; const m = sumM[+row.dataset.m];
-    if (e.target.matches('[data-mf]')) { m.fn = e.target.value; if (m.fn === 'count') m.col = null; else if (m.col == null) { const c = (['sum', 'avg'].indexOf(m.fn) >= 0 && res.cols.find(isNumCol)) || res.cols[0]; m.col = c ? c.i : 0; } drawMeasures(); }
-    else if (e.target.matches('[data-mc]')) m.col = +e.target.value;
-  });
-  $('sumMeasures').addEventListener('click', e => { const b = e.target.closest('[data-mx]'); if (!b || !res) return; sumM.splice(+b.closest('[data-m]').dataset.m, 1); drawMeasures(); });
-  $('sumAdd').addEventListener('click', () => { if (!res) return; const c = res.cols.find(isNumCol) || res.cols[0]; sumM.push({ fn: c && isNumCol(c) ? 'sum' : 'filled', col: c ? c.i : 0 }); drawMeasures(); });
-  const mLabel = m => (F.MEASURES.find(x => x[0] === m.fn) || [0, m.fn])[1] + (m.col == null ? '' : ' of ' + res.cols[m.col].name);
-  let sumSort = { k: null, asc: false };
-  $('sumRun').addEventListener('click', async () => {
-    if (!res || !D || busy) return;
-    const f = $('sumFilter').checked ? filterFn() : null;
-    if ($('sumFilter').checked && !f) { $('sumOut').innerHTML = S.msg('warn', 'There is no filter in Step 2 yet. Set one there, or untick the box.'); return; }
-    const sm = F.summarize(sumG.slice(), sumM.map(m => Object.assign({}, m))); busyOn(true, 'Summarizing…');
-    try { await pass(() => { }, b => { if (!f) { sm.add(b); return; } const keep = []; for (let i = 0; i < b.n; i++) if (f.test(b.cols.map(c => c[i]))) keep.push(i); if (keep.length) sm.add({ n: keep.length, cols: b.cols.map(c => keep.map(i => c[i])) }); }, +cfg.limit || null); }
-    catch (e) { busyOn(false); $('sumOut').innerHTML = S.msg('err', esc(e.message)); return; }
-    const stopped = stopReq; busyOn(false);
-    const r = sm.finish(); sumRes = { r, heads: sumG.map(i => res.cols[i].name).concat(sumM.map(mLabel)), kinds: sumG.map(i => res.cols[i].kind).concat(sumM.map(m => (['count', 'filled', 'distinct', 'sum', 'avg'].indexOf(m.fn) >= 0 ? 'number' : m.col == null ? 'text' : res.cols[m.col].kind))), ng: sumG.length };
-    sumSort = { k: sumG.length < sumRes.heads.length ? sumG.length : 0, asc: false };
-    const m = [];
-    if (stopped) m.push(S.msg('warn', 'Stopped early: the totals cover only the rows read so far.'));
-    if (r.capped) m.push(S.msg('warn', 'More than ' + num(F.GROUP_MAX) + ' groups: ' + num(r.skipped) + ' rows in further groups were left out. Group by fewer columns.'));
-    if (r.notNum) m.push(S.msg('warn', num(r.notNum) + ' value' + (r.notNum > 1 ? 's' : '') + ' in a Sum or Average column ' + (r.notNum > 1 ? 'aren’t numbers and were' : 'isn’t a number and was') + ' left out (see Step 3).'));
-    $('sumOut').innerHTML = m.join('');
-    $('sumNote').textContent = num(r.groups.length) + ' group' + (r.groups.length === 1 ? '' : 's') + ' from ' + num(r.rows) + ' row' + (r.rows === 1 ? '' : 's') + (f ? ' where ' + f.text : '') + '.';
-    drawSum();
-  });
-  function sortedSum() {
-    const k = sumSort.k, g = sumRes.r.groups.slice(), val = x => (k < sumRes.ng ? x.key[k] : x.vals[k - sumRes.ng]);
-    g.sort((a, b) => { const x = val(a), y = val(b); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; const r2 = less(x, y) ? -1 : less(y, x) ? 1 : 0; return sumSort.asc ? r2 : -r2; });
+  const less = (a, b) => { const x = F.toNum(a), y = F.toNum(b); return x !== null && y !== null ? x < y : String(a) < String(b); };
+  function sortedSum(o) {
+    const k = o.sort.k, g = o.r.groups.slice(), val = x => (k < o.ng ? x.key[k] : x.vals[k - o.ng]);
+    g.sort((a, b) => { const x = val(a), y = val(b); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; const r2 = less(x, y) ? -1 : less(y, x) ? 1 : 0; return o.sort.asc ? r2 : -r2; });
     return g;
   }
-  const less = (a, b) => { const x = F.toNum(a), y = F.toNum(b); return x !== null && y !== null ? x < y : String(a) < String(b); };
   const showVal = (v, kind) => (v == null ? null : typeof v === 'number' && kind === 'number' && !Number.isInteger(v) ? Math.round(v * 1e6) / 1e6 : v);
-  function drawSum() {
-    const rows = sortedSum(), shown = rows.slice(0, 1000);
-    $('sumTable').innerHTML = '<thead><tr>' + sumRes.heads.map((h, k) => '<th data-sk="' + k + '"' + (k === sumSort.k ? ' aria-sort="' + (sumSort.asc ? 'ascending' : 'descending') + '"' : '') + '>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>'
-      + shown.map(g => '<tr>' + g.key.concat(g.vals).map((v, k) => cell(showVal(v, sumRes.kinds[k]), sumRes.kinds[k])).join('') + '</tr>').join('') + '</tbody>';
-    $('sumWrap').hidden = false; $('sumHead').hidden = false;
-    if (rows.length > shown.length) $('sumNote').textContent += ' The first ' + num(shown.length) + ' are shown; the download has them all.';
+  function sumOut(c) {
+    const o = c.out, r = o.r, rows = sortedSum(o), shown = rows.slice(0, 1000), m = [];
+    if (r.capped) m.push(S.msg('warn', 'More than ' + num(F.GROUP_MAX) + ' groups: ' + num(r.skipped) + ' rows in further groups were left out. Group by fewer columns.'));
+    if (r.notNum) m.push(S.msg('warn', num(r.notNum) + ' value' + (r.notNum > 1 ? 's' : '') + ' in a Sum or Average column ' + (r.notNum > 1 ? 'aren’t numbers and were' : 'isn’t a number and was') + ' left out.'));
+    return m.join('') + '<div class="outbar"><span class="muted small">' + plural(r.groups.length, 'group') + ' from ' + plural(r.rows, 'row') + '.' + (rows.length > shown.length ? ' The first ' + num(shown.length) + ' are shown; the download has them all.' : '') + ' Select a heading to sort.</span><span class="dl"><span class="muted small">Download</span><button type="button" class="btn" data-act="dlsum" data-fmt="csv">.csv</button><button type="button" class="btn" data-act="dlsum" data-fmt="xlsx">.xlsx</button></span></div>'
+      + '<div class="tablewrap gridwrap"><table class="grid sumtable"><thead><tr>' + o.heads.map((h, k) => '<th data-sk="' + k + '"' + (k === o.sort.k ? ' aria-sort="' + (o.sort.asc ? 'ascending' : 'descending') + '"' : '') + '>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>'
+      + shown.map(g => '<tr>' + g.key.concat(g.vals).map((v, k) => td(showVal(v, o.kinds[k]), o.kinds[k])).join('') + '</tr>').join('') + '</tbody></table></div>';
   }
-  $('sumTable').addEventListener('click', e => { const th = e.target.closest('[data-sk]'); if (!th || !sumRes) return; const k = +th.dataset.sk; sumSort = { k, asc: sumSort.k === k ? !sumSort.asc : k < sumRes.ng }; drawSum(); });
-
-  /* ---- about the file ---- */
+  function keyOut(c) {
+    const r = c.out.r, names = c.out.names, m = [];
+    m.push(S.msg(r.dupKeys ? 'warn' : 'ok', (r.dupKeys ? '<b>' + num(r.dupKeys) + ' key' + (r.dupKeys > 1 ? 's are' : ' is') + ' used more than once</b>, on ' + num(r.dupRows) + ' rows.' : '<b>Every key is used once.</b>') + ' ' + esc(names.join(' + ')) + ': ' + num(r.keys) + ' distinct in ' + plural(r.rows, 'row') + '.'));
+    if (r.nullKeys) m.push(S.msg('warn', num(r.nullKeys) + ' row' + (r.nullKeys > 1 ? 's have' : ' has') + ' an empty or null part of the key.' + exBtns(r.nullEx.map(n => ({ row: n, v: '' })))));
+    if (!r.top.length) return m.join('');
+    return m.join('') + '<div class="tablewrap"><table><thead><tr>' + names.map(n => '<th>' + esc(n) + '</th>').join('') + '<th>Times</th><th>Rows</th></tr></thead><tbody>' + r.top.map(d => '<tr>' + d.key.map(v => '<td class="mono">' + (v === null ? '<span class="nullv">null</span>' : v === '' ? '<span class="nullv">empty</span>' : esc(v)) + '</td>').join('') + '<td>' + num(d.c) + '</td><td class="finds">' + exBtns(d.rows.map(n => ({ row: n, v: '' }))) + '</td></tr>').join('') + '</tbody></table></div>'
+      + (r.dupKeys > r.top.length ? '<p class="note">The ' + r.top.length + ' keys used most are listed.</p>' : '');
+  }
   const table = (headRow, rows) => '<div class="tablewrap"><table><thead><tr>' + headRow.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map(v => '<td class="mono">' + v + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
   const dl = pairs => '<dl class="kv">' + pairs.filter(p => p[1] !== '' && p[1] != null).map(p => '<dt>' + esc(p[0]) + '</dt><dd>' + p[1] + '</dd>').join('') + '</dl>';
-  async function renderAbout() {
+  function aboutOut(c) {
     const box = [];
     if (D.kind === 'csv') {
       const I = D.csv || {};
-      $('aboutLede').textContent = 'How the page read this text file. If the columns look wrong in Step 2, change the separator or encoding in Step 1.';
+      box.push('<p class="note">How the page read this text file. If the columns look wrong, change the separator or encoding in Read options.</p>');
       box.push(dl([['Encoding', esc(I.encoding)], ['Byte order mark', I.bom ? 'yes' : 'no'], ['Separator', esc(({ ',': 'comma', ';': 'semicolon', '\t': 'tab', '|': 'pipe' })[I.sep] || I.sep)], ['Line endings', esc(I.lineEnd)], ['Lines', num(I.lines || 0)], ['Rows (without the header)', num(I.rows || 0)], ['Rows with the wrong number of fields', num(I.raggedCount || 0)], ['Values over more than one line', num(I.multiline || 0)], ['Blank lines skipped', num(I.blankLines || 0)]]));
     } else if (D.kind === 'parquet' || D.kind === 'pqfolder') {
       const m = D.kind === 'parquet' ? D.meta : D.metas && D.metas[0];
-      $('aboutLede').textContent = D.kind === 'parquet' ? 'What the file says about itself, from its footer.' : 'Read from the first of ' + D.files.length + ' files; every file is checked above.';
+      box.push('<p class="note">' + (D.kind === 'parquet' ? 'What the file says about itself, from its footer.' : 'Read from the first of ' + D.files.length + ' files.') + '</p>');
       if (m) {
-        const codecs = new Set(), encs = new Set(); m.rowGroups.forEach(g => g.cols.forEach(c => { codecs.add(window.DFR_ZIP.CODECS[c.codec] || c.codec); c.encodings.forEach(x => encs.add(R.ENCODINGS[x] || x)); }));
+        const codecs = new Set(), encs = new Set(); m.rowGroups.forEach(g => g.cols.forEach(x => { codecs.add(window.DFR_ZIP.CODECS[x.codec] || x.codec); x.encodings.forEach(e => encs.add(R.ENCODINGS[e] || e)); }));
         box.push(dl([['Written by', esc(m.createdBy)], ['Format version', esc(m.version)], ['Rows', num(m.rows)], ['Row groups', num(m.rowGroups.length)], ['Compression', esc(Array.from(codecs).join(', '))], ['Encodings', esc(Array.from(encs).join(', '))], ['Footer size', fmtBytes(m.footer)]].concat(D.kind === 'pqfolder' ? [['Files', esc(D.files.length + ' (' + fmtBytes(D.size) + ')')]] : [])));
         box.push('<h3>Columns as stored</h3>' + table(['Column', 'Stored as', 'Logical type', 'Nullable', 'Compressed', 'Uncompressed'], m.leaves.map(l => {
           const cs = m.rowGroups.reduce((a, g) => a + ((g.cols[l.index] || {}).csize || 0), 0), us = m.rowGroups.reduce((a, g) => a + ((g.cols[l.index] || {}).usize || 0), 0), L = l.logical;
@@ -2762,77 +3168,230 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
         const kv = m.kv.filter(x => x[0] !== 'ARROW:schema');
         if (kv.length) box.push('<details class="extra"><summary>Key-value metadata (' + kv.length + ')</summary><div class="extra-body">' + dl(kv.map(x => [x[0], esc(x[1].length > 3000 ? x[1].slice(0, 3000) + '…' : x[1])])) + '</div></details>');
       }
-    } else if (D.kind === 'delta') {
-      const s = D.snap, d = D.delta;
-      $('aboutLede').textContent = 'What the Delta log says: the table at the version chosen in Step 1, and its history.';
-      const conf = Object.entries(s.config || {});
+    } else if (D.kind === 'xlsx') {
+      const I = D.xl || {}, b = D.book;
+      box.push('<p class="note">How the page read this workbook. Values are read as Excel saved them: dates and times become text (yyyy-mm-dd), and number formats such as % or currency aren’t applied.</p>');
+      box.push(dl([['Sheet read', esc(I.sheet || '')], ['Used range', esc(I.dimension || 'not given')], ['Column names', cfg.header ? (I.headerRow ? 'row ' + num(I.headerRow) : 'none found') : 'none (columns named A, B, C…)'], ['Rows with values above them', num(I.aboveHeader || 0)], ['Rows (without the header)', num(I.rows || 0)], ['Blank rows skipped', num(I.blankRows || 0)], ['Cells read as dates or times', num(I.dateCells || 0)], ['Formulas', num(I.formulas || 0) + (I.noValue ? ' (' + num(I.noValue) + ' with no saved result)' : '')], ['Merged areas', num(I.merged || 0)], ['Date system', b.d1904 ? '1904 (older Mac workbooks)' : '1900']]));
+      box.push('<h3>Sheets</h3>' + table(['#', 'Name', 'Kind', 'Shown'], b.sheets.map((x, i) => [i + 1 + (i === D.sheet ? ' ◀' : ''), esc(x.name), esc(x.type === 'chartsheet' ? 'chart' : x.type && x.type !== 'worksheet' ? x.type : 'worksheet'), x.state === 'visible' ? 'yes' : esc(x.state)])));
+    } else if (D.kind === 'delta' && D.snap) {
+      const s = D.snap, d = D.delta, conf = Object.entries(s.config || {});
+      box.push('<p class="note">What the Delta log says: the table at the version chosen in Read options, and its history.</p>');
       box.push(dl([['Version shown', esc(s.version + (s.version === d.latest ? ' (latest)' : ' of ' + d.latest))], ['Data files', num(s.adds.length) + ' (' + fmtBytes(s.adds.reduce((a, x) => a + (+x.size || 0), 0)) + ')'], ['Partitioned by', esc((s.partitionColumns || []).join(', ') || 'not partitioned')], ['Column mapping', esc((s.config || {})['delta.columnMapping.mode'] || 'none')], ['Deletion vectors', num(s.adds.filter(a => a.deletionVector).length) + ' file(s), ' + num(D.deleted || 0) + ' rows deleted'], ['Reader version', esc((s.protocol.minReaderVersion || '') + (s.protocol.readerFeatures && s.protocol.readerFeatures.length ? ' (' + s.protocol.readerFeatures.join(', ') + ')' : ''))], ['Read from', s.fromCheckpoint != null ? 'checkpoint ' + s.fromCheckpoint + ' and the log after it' : 'the log from version 0']]));
-      const known = ['columnMapping', 'deletionVectors', 'timestampNtz', 'typeWidening', 'typeWidening-preview', 'vacuumProtocolCheck', 'v2Checkpoint', 'variantType', 'variantType-preview'];
-      const unk = (s.protocol.readerFeatures || []).filter(f => known.indexOf(f) < 0 || f === 'v2Checkpoint' || /^variant/.test(f));
+      const known = ['columnMapping', 'deletionVectors', 'timestampNtz', 'typeWidening', 'typeWidening-preview', 'vacuumProtocolCheck'];
+      const unk = (s.protocol.readerFeatures || []).filter(f => known.indexOf(f) < 0);
       if (unk.length) box.push(S.msg('warn', 'This table uses ' + esc(unk.join(', ')) + ', which the page doesn’t fully understand. Compare the row count with Databricks before relying on it.'));
       if (conf.length) box.push('<details class="extra"><summary>Table properties (' + conf.length + ')</summary><div class="extra-body">' + dl(conf.map(([k2, v]) => [k2, esc(v)])) + '</div></details>');
-      box.push('<h3>History</h3><div id="hist" class="muted small">Reading the log…</div>');
-      $('about').innerHTML = '<div class="about-grid">' + box.join('') + '</div>';
-      try {
-        const h = await R.deltaHistory(d, 100);
-        const mt = x => Object.entries(x).filter(([k2]) => /^num(Output|Deleted|Updated|Copied|Inserted|Removed|Added|Target)|Rows$/.test(k2)).slice(0, 4).map(([k2, v]) => k2.replace(/^num/, '').replace(/([A-Z])/g, ' $1').trim().toLowerCase() + ' ' + num(v)).join(', ');
-        if ($('hist')) $('hist').outerHTML = table(['Version', 'When (UTC)', 'Operation', 'Rows'], h.map(x => [x.version + (x.version === s.version ? ' ◀' : ''), esc(x.when), esc(x.operation), esc(mt(x.metrics))])) + (d.logs.size > 100 ? '<p class="note">The latest 100 versions.</p>' : '');
-      } catch (e) { if ($('hist')) $('hist').textContent = 'The history couldn’t be read: ' + e.message; }
-      return;
+      box.push('<h3>History</h3><div class="hist muted small" data-hist="' + c.id + '">Reading the log…</div>');
     }
-    $('about').innerHTML = '<div class="about-grid">' + box.join('') + '</div>';
+    return '<div class="about-grid">' + box.join('') + '</div>';
+  }
+  async function fillHistory(c) {
+    const el = document.querySelector('[data-hist="' + c.id + '"]'); if (!el || D.kind !== 'delta') return;
+    const s = D.snap, d = D.delta;
+    try {
+      const h = c.hist && c.hist.v === s.version ? c.hist.h : await R.deltaHistory(d, 100); c.hist = { v: s.version, h };
+      const mt = x => Object.entries(x).filter(([k2]) => /^num(Output|Deleted|Updated|Copied|Inserted|Removed|Added|Target)|Rows$/.test(k2)).slice(0, 4).map(([k2, v]) => k2.replace(/^num/, '').replace(/([A-Z])/g, ' $1').trim().toLowerCase() + ' ' + num(v)).join(', ');
+      const now = document.querySelector('[data-hist="' + c.id + '"]');
+      if (now) now.outerHTML = table(['Version', 'When (UTC)', 'Operation', 'Rows'], h.map(x => [x.version + (x.version === s.version ? ' ◀' : ''), esc(x.when), esc(x.operation), esc(mt(x.metrics))])) + (d.logs.size > 100 ? '<p class="note">The latest 100 versions.</p>' : '');
+    } catch (e) { el.textContent = 'The history couldn’t be read: ' + e.message; }
   }
 
-  /* ---- copy and download ---- */
-  S.wireCopy({
-    summary: () => (res ? F.summaryText(res, { name: D.name, what: D.what }) : ''),
-    sumcsv: () => (sumRes ? { name: baseName() + '_summary.csv', text: '\uFEFF' + F.csvLine(sumRes.heads) + sortedSum().map(g => F.csvLine(g.key.concat(g.vals))).join('') } : null),
-    colcsv: () => (res ? { name: (D.name.replace(/\.[^.]+$/, '').replace(/[^\w.-]+/g, '_') || 'file') + '_column_checks.csv', text: F.columnsCsv(res) } : null)
+  /* ---- editing ---- */
+  const cellOf = el => { const s = el.closest('.cell'); if (!s) return null; const id = +s.dataset.id; const k = cells.findIndex(c => c.id === id); return k < 0 ? null : { c: cells[k], k, el: s }; };
+  function edited(k, ms) { touched = true; stale(k); renderHead(cells[k]); for (let j = k; j < cells.length; j++) if (!cells[j].out) { const el = document.querySelector('.cell[data-id="' + cells[j].id + '"] .cell-out'); if (el) el.innerHTML = outHtml(cells[j], j); } runSoon(ms); }
+  $('cells').addEventListener('input', e => {
+    const x = cellOf(e.target), f = e.target.dataset.f; if (!x || !f) return; const c = x.c;
+    if (f === 'n' || f === 'from') { let n = parseInt(e.target.value, 10); if (!(n >= 1)) return; c[f] = f === 'n' ? Math.min(10000, n) : n; delete c.hit; edited(x.k, 500); }
+    else if (f === 'val') { c.conds[+e.target.closest('[data-i]').dataset.i].val = e.target.value; edited(x.k, 500); }
+    else if (f === 'text') { c.text = e.target.value; touched = true; }
   });
+  $('cells').addEventListener('change', e => {
+    const x = cellOf(e.target), f = e.target.dataset.f; if (!x) return; const c = x.c;
+    if (e.target.dataset.lv) { const l = e.target.dataset.lv, i = c.lv.indexOf(l); if (e.target.checked && i < 0) c.lv.push(l); if (!e.target.checked && i >= 0) c.lv.splice(i, 1); x.el.querySelector('.cell-out').innerHTML = outHtml(c, x.k); return; }
+    if (!f || f === 'n' || f === 'from' || f === 'val' || f === 'text') return;
+    const row = e.target.closest('[data-i]'), i = row ? +row.dataset.i : -1;
+    if (f === 'join') c.join = e.target.value;
+    else if (f === 'col') c.conds[i].col = e.target.value;
+    else if (f === 'op') { c.conds[i].op = e.target.value; renderForm(c); }
+    else if (f === 'fn') { const m = c.m[i]; m.fn = e.target.value; if (m.fn === 'count') m.col = ''; else if (!m.col) { const cols = colsAt(x.k), pick = (['sum', 'avg'].indexOf(m.fn) >= 0 && cols.find(cc => isNumCol(cc.name))) || cols[0]; m.col = pick ? pick.name : ''; } renderForm(c); }
+    else if (f === 'mcol') c.m[i].col = e.target.value;
+    edited(x.k, 150);
+  });
+  function move(k, to) {   // what reaches each step from the lower of the two places down may change
+    const c = cells.splice(k, 1)[0]; cells.splice(to, 0, c);
+    for (let j = Math.min(k, to); j < cells.length; j++) { cells[j].out = null; cells[j].err = null; }
+  }
+  function closeMenus() { document.querySelectorAll('.addmenu').forEach(m => m.remove()); document.querySelectorAll('.addbtn[aria-expanded=true]').forEach(b => b.setAttribute('aria-expanded', 'false')); }
+  function insert(k, type, o) {
+    const c = newCell(type, o);
+    if (type === 'sum' && res) {   // a first guess: a short text column to group by, a number column to add up
+      const cols = colsAt(k), g = cols.find(x => { const r = res.cols[x.i]; return r && !r.capped && r.distinct > 1 && r.distinct <= 50 && !isNumCol(x.name) && x.kind !== 'date' && x.kind !== 'datetime'; });
+      const m = cols.find(x => isNumCol(x.name) && !(res.cols[x.i] || {}).unique && !/(^|[^a-z])(id|key|code|no|number)$/i.test(x.name));
+      if (g) c.group = [g.name]; if (m) c.m.push({ fn: 'sum', col: m.name });
+    }
+    if (type === 'key' && res) { const cols = colsAt(k), u = cols.find(x => (res.cols[x.i] || {}).unique) || cols.find(x => /(^|[^a-z])(id|key|no|number|code)$/i.test(x.name)); if (u) c.cols = [u.name]; }
+    if (type === 'filter') { const cols = colsAt(k); if (cols.length) c.conds[0].col = cols[0].name; }
+    cells.splice(k, 0, c); touched = true;
+    if (T[type].shapes) for (let j = k + 1; j < cells.length; j++) { cells[j].out = null; cells[j].err = null; }
+    renderAll(); runSoon(type === 'filter' || type === 'note' ? 400 : 0);
+    const el = document.querySelector('.cell[data-id="' + c.id + '"]');
+    if (el) { el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); const f = el.querySelector('textarea, input[type=text], select, .chip, input'); if (f) f.focus({ preventScroll: true }); }
+    return c;
+  }
+  /* a row number clicked in a result: show that row and its neighbours in a step right below */
+  function goRow(k, n) {
+    const nx = cells[k + 1], from = Math.max(1, n - 5);
+    if (nx && nx.type === 'rows' && nx.auto) { nx.from = from; nx.n = 11; nx.hit = n; nx.out = null; renderForm(nx); renderHead(nx); runSoon(0); }
+    else insert(k + 1, 'rows', { n: 11, from, hit: n, auto: true });
+    const id = cells[k + 1].id; setTimeout(() => { const el = document.querySelector('.cell[data-id="' + id + '"]'); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
+  }
+  $('cells').addEventListener('click', e => {
+    const t = e.target;
+    const add = t.closest('[data-add]');
+    if (add) { const at = +add.closest('.adder').dataset.at; closeMenus(); insert(at, add.dataset.add); return; }
+    const menuBtn = t.closest('[data-act=menu]');
+    if (menuBtn) {
+      const open = menuBtn.getAttribute('aria-expanded') === 'true'; closeMenus(); if (open) return;
+      menuBtn.setAttribute('aria-expanded', 'true');
+      const m = document.createElement('div'); m.className = 'addmenu'; m.setAttribute('role', 'menu');
+      m.innerHTML = ORDER.map(ty => '<button type="button" role="menuitem" data-add="' + ty + '"><b>' + esc(T[ty].label) + '</b><span>' + esc(T[ty].hint) + '</span></button>').join('');
+      menuBtn.after(m); m.querySelector('button').focus(); return;
+    }
+    const rowBtn = t.closest('[data-row]');
+    if (rowBtn) { const x = cellOf(rowBtn); if (x) goRow(x.k, +rowBtn.dataset.row); return; }
+    const x = cellOf(t); if (!x) return; const c = x.c, k = x.k;
+    const chip = t.closest('[data-chip]');
+    if (chip) { const list = { keep: c.keep, group: c.group, key: c.cols }[chip.dataset.chip], n = chip.dataset.name, i = list.indexOf(n); if (i >= 0) list.splice(i, 1); else list.push(n); chip.setAttribute('aria-pressed', String(i < 0)); if (i >= 0 && chip.title) chip.remove(); if (c.type === 'cols') renderAll(); edited(k, 400); return; }
+    const th = t.closest('[data-sk]');
+    if (th && c.out && c.out.sort) { const kk = +th.dataset.sk, o = c.out; o.sort = { k: kk, asc: o.sort.k === kk ? !o.sort.asc : kk < o.ng }; x.el.querySelector('.cell-out').innerHTML = outHtml(c, k); return; }
+    const tr = t.closest('tr.c');
+    if (tr && c.out && c.out.r) { toggleCol(tr, c.out.r); return; }
+    const b = t.closest('[data-act]'); if (!b) return;
+    switch (b.dataset.act) {
+      case 'run': stale(k); renderOuts(); runSoon(0); break;
+      case 'fold': c.fold = !c.fold; x.el.classList.toggle('folded', c.fold); b.setAttribute('aria-expanded', String(!c.fold)); break;
+      case 'up': if (k) { move(k, k - 1); touched = true; renderAll(); runSoon(0); } break;
+      case 'down': if (k < cells.length - 1) { move(k, k + 1); touched = true; renderAll(); runSoon(0); } break;
+      case 'del': { cells.splice(k, 1); touched = true; for (let j = k; j < cells.length; j++) if (T[c.type].shapes) { cells[j].out = null; cells[j].err = null; } renderAll(); runSoon(0); const nb = document.querySelector('.adder[data-at="' + k + '"] .addbtn'); if (nb) nb.focus({ preventScroll: true }); break; }
+      case 'edit': c.edit = true; renderForm(c); x.el.querySelector('.cell-out').innerHTML = ''; { const ta = x.el.querySelector('textarea'); if (ta) ta.focus(); } break;
+      case 'done': c.edit = false; renderForm(c); x.el.querySelector('.cell-out').innerHTML = outHtml(c, k); break;
+      case 'cadd': c.conds.push({ col: (colsAt(k)[0] || {}).name || '', op: 'has', val: '' }); renderForm(c); renderHead(c); break;
+      case 'cdel': c.conds.splice(+b.closest('[data-i]').dataset.i, 1); renderForm(c); edited(k, 150); break;
+      case 'madd': { const cols = colsAt(k), m = cols.find(cc => isNumCol(cc.name)) || cols[0]; c.m.push({ fn: m && isNumCol(m.name) ? 'sum' : 'filled', col: m ? m.name : '' }); renderForm(c); edited(k, 150); break; }
+      case 'mdel': c.m.splice(+b.closest('[data-i]').dataset.i, 1); renderForm(c); edited(k, 150); break;
+      case 'dlrows': download(k, b.dataset.fmt); break;
+      case 'dlsum': if (c.out && c.out.r) saveSum(c, b.dataset.fmt); break;
+      case 'dlcols': if (c.out && c.out.r) S.saveBlob(fileBase() + '_column_checks.csv', new Blob([F.columnsCsv(c.out.r)], { type: 'text/csv;charset=utf-8' })); break;
+      case 'allf': c.allf = !c.allf; x.el.querySelector('.cell-out').innerHTML = outHtml(c, k); break;
+      case 'copysum': if (c.out && c.out.r) S.copyText(F.summaryText(c.out.r, { name: D.name, what: D.what }), b); break;
+    }
+  });
+  $('cells').addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.querySelector('.addmenu')) { const b = document.querySelector('.addbtn[aria-expanded=true]'); closeMenus(); if (b) b.focus(); return; }
+    const tr = e.target.closest('tr.c'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); const x = cellOf(tr); if (x && x.c.out) toggleCol(tr, x.c.out.r); }
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.adder')) closeMenus(); });
+  function toggleCol(tr, r) {
+    const open = tr.getAttribute('aria-expanded') === 'true', nx = tr.nextElementSibling;
+    if (nx && nx.classList.contains('d')) nx.remove();
+    tr.setAttribute('aria-expanded', open ? 'false' : 'true');
+    if (!open) { const d = document.createElement('tr'); d.className = 'd'; d.innerHTML = '<td colspan="6">' + detail(r.cols[+tr.dataset.col]) + '</td>'; tr.after(d); }
+  }
 
-  /* ---- picking, dropping ---- */
-  $('pickFile').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) openFile(f); });
+  async function saveSum(c, fmt) {
+    const rows = sortedSum(c.out).map(g => g.key.concat(g.vals));
+    if (fmt !== 'xlsx') { S.saveBlob(fileBase() + '_summary.csv', new Blob(['\uFEFF' + F.csvLine(c.out.heads) + rows.map(F.csvLine).join('')], { type: 'text/csv;charset=utf-8' })); return; }
+    const w = XL.writer(c.out.heads, 'Summary'); rows.forEach(r => w.add(r.map(v => (typeof v === 'number' && !isFinite(v) ? null : v))));
+    S.saveBlob(fileBase() + '_summary.xlsx', await w.finish());
+  }
+  /* ---- download: every row that reaches a step, written as CSV or .xlsx in the browser ---- */
+  const fileBase = () => (D.name.replace(/\.[^.]+$/, '').replace(/ \(.*\)$/, '').replace(/[^\w.-]+/g, '_') || 'file');
+  async function download(k, fmt) {
+    if (!D || busy) return;
+    let tests = [], cidx = null, names;
+    try {
+      for (let j = 0; j < k; j++) { const c = cells[j]; if (c.type === 'filter') { const t = compileFilter(c, colsAt(j)); if (t) tests.push(t); } }
+      const cols = colsAt(k); names = cols.map(x => x.name); cidx = cols.map(x => x.i);
+    } catch (e) { $('status').innerHTML = S.msg('err', esc(e.message)); return; }
+    const xl = fmt === 'xlsx' ? XL.writer(names, 'Rows') : null, parts = xl ? null : ['\uFEFF' + F.csvLine(names)]; let n = 0, last = Date.now(), seen = 0;
+    stopReq = false; busyOn(true, 'Writing the rows…'); markRunning(k, true);
+    try {
+      await D.read({
+        limit: +cfg.limit || null, progress: () => { }, onHeader: () => { },
+        onBatch: async b => {
+          let chunk = ''; seen += b.n;
+          for (let i = 0; i < b.n; i++) {
+            if (tests.some(t => !t(b.cols, i))) continue;
+            if (xl) { if (xl.add(cidx.map(ci => b.cols[ci][i]))) n++; continue; }
+            chunk += F.csvLine(cidx.map(ci => { const v = b.cols[ci][i]; return typeof v === 'boolean' ? (v ? 'true' : 'false') : v; })); n++;
+          }
+          if (chunk) parts.push(chunk);
+          if (Date.now() - last > 80) { last = Date.now(); $('progText').textContent = 'Read ' + num(seen) + ' rows…'; await new Promise(r => setTimeout(r, 0)); }
+          if (stopReq) return 'stop';
+        }
+      });
+    } catch (e) { busyOn(false); markRunning(k, false); $('status').innerHTML = S.msg('err', esc(e.message)); return; }
+    const stopped = stopReq; let blob;
+    if (xl) { $('progText').textContent = 'Packing the workbook…'; try { blob = await xl.finish(); } catch (e) { busyOn(false); markRunning(k, false); $('status').innerHTML = S.msg('err', esc(e.message)); return; } }
+    else blob = new Blob(parts, { type: 'text/csv;charset=utf-8' });
+    busyOn(false); markRunning(k, false);
+    S.saveBlob(fileBase() + (tests.length ? '_filtered' : '_rows') + (xl ? '.xlsx' : '.csv'), blob);
+    const more = [];
+    if (xl && xl.dropped) more.push(num(xl.dropped) + ' more rows didn’t fit: an Excel sheet holds 1,048,576 rows. Download a CSV for all of them');
+    if (xl && xl.wide) more.push('only the first 16,384 columns fit in Excel');
+    if (xl && xl.cut) more.push(plural(xl.cut, 'value') + ' cut to Excel’s 32,767 characters');
+    $('status').innerHTML = S.msg(stopped || more.length ? 'warn' : 'ok', 'Downloaded ' + plural(n, 'row') + (stopped ? ' (stopped early)' : '') + '.' + (more.length ? ' ' + esc(more.join('; ')) + '.' : ''));
+  }
+
+  /* ---- opening: buttons, the whole page as a drop target ---- */
+  $('runAll').addEventListener('click', () => { cells.forEach(c => { c.out = null; c.err = null; }); res = null; renderAll(); runSoon(0); });
+  $('stopBtn').addEventListener('click', () => { stopReq = true; });
+  const pickOne = e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) openFile(f); };
+  $('pickFile').addEventListener('change', pickOne);
+  document.querySelectorAll('.pickAlt').forEach(el => el.addEventListener('change', pickOne));
   $('pickFolder').addEventListener('change', e => {
     const list = Array.from(e.target.files || []); e.target.value = ''; if (!list.length) return;
     const top = (list[0].webkitRelativePath || '').split('/')[0];
     openFolder(list.map(f => ({ path: top ? (f.webkitRelativePath || f.name).split('/').slice(1).join('/') : f.name, file: f })), top);
   });
-  const drop = $('drop');
-  ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
-  ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('over')));
-  drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('pickFile').click(); } });
   function walkEntry(entry, path, out) {
-    return new Promise(res2 => {
-      if (entry.isFile) entry.file(f => { out.push({ path: path + f.name, file: f }); res2(); }, () => res2());
+    return new Promise(done => {
+      if (entry.isFile) entry.file(f => { out.push({ path: path + f.name, file: f }); done(); }, () => done());
       else if (entry.isDirectory) {
         const rd = entry.createReader(), all = [];
-        const more = () => rd.readEntries(async ents => { if (!ents.length) { for (const en of all) await walkEntry(en, path + entry.name + '/', out); res2(); } else { all.push(...ents); more(); } }, () => res2());
+        const more = () => rd.readEntries(async ents => { if (!ents.length) { for (const en of all) await walkEntry(en, path + entry.name + '/', out); done(); } else { all.push(...ents); more(); } }, () => done());
         more();
-      } else res2();
+      } else done();
     });
   }
-  drop.addEventListener('drop', async e => {
-    e.preventDefault();
+  let dragN = 0;
+  const hasFiles = e => e.dataTransfer && Array.from(e.dataTransfer.types || []).indexOf('Files') >= 0;
+  document.addEventListener('dragenter', e => { if (!hasFiles(e)) return; e.preventDefault(); dragN++; $('dropVeil').hidden = false; });
+  document.addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
+  document.addEventListener('dragleave', () => { dragN = Math.max(0, dragN - 1); if (!dragN) $('dropVeil').hidden = true; });
+  document.addEventListener('drop', async e => {
+    if (!hasFiles(e)) return; e.preventDefault(); dragN = 0; $('dropVeil').hidden = true;
     const items = Array.from(e.dataTransfer.items || []).map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);
     if (items.length === 1 && items[0].isDirectory) {
       busyOn(true, 'Listing the folder…'); const out = []; await walkEntry(items[0], '', out); busyOn(false);
       const pre = items[0].name + '/'; openFolder(out.map(x => ({ path: x.path.indexOf(pre) === 0 ? x.path.slice(pre.length) : x.path, file: x.file })), items[0].name);
     } else { const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) openFile(f); }
   });
-  $('stopBtn').addEventListener('click', () => { stopReq = true; });
 
   /* ---- example, clear ---- */
-  function example() { const bytes = new TextEncoder().encode(window.DFR_EXAMPLE()); const d = csvData(bytesSrc('orders_example.csv', bytes)); d.example = true; setData(d); }
+  function example() { const d = csvData(bytesSrc('orders_example.csv', new TextEncoder().encode(window.DFR_EXAMPLE()))); d.example = true; touched = false; setData(d); }
+  $('loadExample').addEventListener('click', () => { store.del('blank'); example(); });
   function blank() {
-    D = null; res = null; sumRes = null; st.example = false; $('exampleBanner').hidden = true; $('status').innerHTML = '';
-    ['secRows', 'secCheck', 'secSum', 'secKey', 'secAbout'].forEach(id => { $(id).hidden = true; });
-    document.querySelectorAll('[data-only="delta"],[data-only="tables"]').forEach(el => { el.hidden = true; });
+    if (busy) { interrupt = true; stopReq = true; }
+    D = null; res = null; base = null; cells = []; touched = false; $('status').innerHTML = '';
+    document.querySelectorAll('[data-only="delta"],[data-only="tables"]').forEach(el => { el.hidden = true; }); $('deltaOpts').hidden = true;
+    document.querySelectorAll('[data-only]').forEach(el => { const k = el.dataset.only.split(' '); if (k[0] !== 'delta' && k[0] !== 'tables') el.hidden = k.indexOf('csv') < 0; });
+    drawCard(); renderAll();
   }
-  $('startOwn').addEventListener('click', () => { blank(); store.set('blank', true); $('pickFile').click(); });
-  S.clearSetup({ onClear() { if (busy) stopReq = true; cfg = Object.assign({}, BLANK); store.clear(); store.set('blank', true); fill(); blank(); } });
+  S.clearSetup({ onClear() { cfg = Object.assign({}, BLANK); store.clear(); store.set('blank', true); fill(); blank(); } });
 
-  load(); fill(); S.nav();
-  if (st.example) example(); else document.querySelectorAll('[data-only="csv"]').forEach(el => { el.hidden = false; });
+  const showExample = load(); fill(); S.nav();
+  if (showExample) example(); else blank();
 })();
 
 </script>

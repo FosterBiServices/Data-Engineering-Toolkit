@@ -1,4 +1,4 @@
-/* Data File Explorer: readers for CSV, Parquet and Delta tables, written for this page. No DOM, so Node can test it.
+/* File reader for the Data Notebook: readers for CSV, Parquet and Delta tables, written for this page. No DOM, so Node can test it.
    A source is { name, size, read(start, end) -> Promise<Uint8Array> }. Rows come out in column-major batches:
    { n, cols: [values per column] }. Nothing leaves the browser. */
 (function (root) {

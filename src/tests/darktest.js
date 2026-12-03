@@ -1,7 +1,7 @@
 // Dark mode: text whose colour is too close to the background behind it, on every tab of every page.
 const { open } = require('./lib');
 (async () => {
-  for (const pg of ['adf-pipeline-generator.html', 'python-notebook-generator.html', 'python-script-generator.html', 'data-file-explorer.html', 'index.html']) {
+  for (const pg of ['adf-pipeline-generator.html', 'python-notebook-generator.html', 'python-script-generator.html', 'data-notebook.html', 'index.html']) {
     const { browser, page } = await open(pg);
     await page.emulateMedia({ colorScheme: 'dark' });
     const tabs = await page.$$eval('#modeBar [data-tab]', b => b.map(x => x.dataset.tab)).catch(() => []);

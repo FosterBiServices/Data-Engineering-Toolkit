@@ -1,4 +1,4 @@
-"""Test files for the Data File Explorer: Parquet in every compression, encoding and type, and Delta tables
+"""Test files for the Data Notebook's reader: Parquet in every compression, encoding and type, and Delta tables
 (plain, column mapping, checkpoint with deletion vectors). Generic sales data only. Needs pyarrow.
 Usage: python fr_make.py <folder>"""
 import pyarrow as pa, pyarrow.parquet as pq, datetime as dt, decimal, json, sys, os, random, struct, uuid, shutil

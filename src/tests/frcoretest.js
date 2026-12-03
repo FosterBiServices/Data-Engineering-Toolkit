@@ -1,4 +1,4 @@
-// Data File Explorer, no browser: Zstandard against Node's own zstd, CSV edge cases, what text looks like, the example's
+// The Data Notebook's file reader, no browser: Zstandard against Node's own zstd, CSV edge cases, what text looks like, the example's
 // findings, and (when Python with pyarrow is found: set PYTHON to choose one) every Parquet case and the Delta tables
 // from fr_make.py, value by value against pyarrow.
 const fs = require('fs'), path = require('path'), os = require('os'), zlib = require('zlib'), cp = require('child_process'), crypto = require('crypto');

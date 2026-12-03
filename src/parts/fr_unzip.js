@@ -1,4 +1,4 @@
-/* Data File Explorer: decompression written for this page (no packages, nothing downloaded).
+/* File reader for the Data Notebook: decompression written for this page (no packages, nothing downloaded).
    Snappy, LZ4 (raw and Hadoop framing), Zstandard (RFC 8878) and gzip (the browser's own DecompressionStream). */
 (function (root) {
   'use strict';
