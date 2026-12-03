@@ -365,7 +365,7 @@
   });
 
   /* ---- download rows: every matching row, written as CSV in the browser ---- */
-  const saveBlob = (name, parts) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(parts, { type: 'text/csv;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
+  const saveBlob = (name, parts) => S.saveBlob(name, new Blob(parts, { type: 'text/csv;charset=utf-8' }));
   const baseName = () => (D.name.replace(/\.[^.]+$/, '').replace(/ \(.*\)$/, '').replace(/[^\w.-]+/g, '_') || 'file');
   $('rowsDown').addEventListener('click', async () => {
     if (!res || !D || busy) return;

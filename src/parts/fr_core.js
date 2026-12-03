@@ -19,8 +19,8 @@
     dmy: /^(\d{1,2})([-/.])(\d{1,2})\2(\d{2}|\d{4})(?:([ T])(\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?\s*(?:[AaPp][Mm])?)?$/,
     named: new RegExp('^(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\\.?,?\\s+)?(?:(\\d{1,2})[ -](' + MONTHS + ')\\.?[ ,-]*(\\d{4})|(' + MONTHS + ')\\.?[ -](\\d{1,2}),?[ -](\\d{4}))(?:[ T](\\d{1,2}):(\\d{2})(?::(\\d{2}))?\\s*(?:[AaPp][Mm])?)?$', 'i'),
     time: /^\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?\s*(?:[AaPp][Mm])?$/,
-    ctrl: /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F​﻿]/,
-    bad: /�|Ã[\u0080-¿]|â€|Â[ -¿]/,
+    ctrl: /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B\uFEFF]/,
+    bad: /\uFFFD|\u00C3[\u0080-\u00BF]|\u00E2\u20AC|\u00C2[\u00A0-\u00BF]/,
     placeholder: /^(?:null|n\/a|na|none|nil|nan|-|--|\?|#n\/a|undefined|missing|blank|empty|\\n)$/i,
     lead0: /^0\d+$/
   };
@@ -198,7 +198,7 @@
       if (c.kind === 'text' && c.nulls && c.empty && info.typed) A('info', 'Empty text and missing values both', c.empty.toLocaleString('en-US') + ' empty text and ' + c.nulls.toLocaleString('en-US') + ' missing (null). A filter for one misses the other.', c.ex.empty);
       if (c.blank) A('medium', 'Values that are only spaces', c.blank.toLocaleString('en-US') + ' value' + (c.blank > 1 ? 's look' : ' looks') + ' empty but hold spaces.', c.ex.blank);
       if (c.spaces) A('medium', 'Spaces before or after the value', c.spaces.toLocaleString('en-US') + ' value' + (c.spaces > 1 ? 's' : '') + ' (' + fmtPct(c.spaces / c.n) + '). Joins and filters on this column can miss them.', c.ex.spaces);
-      if (c.badch) A('high', 'Characters that look garbled', c.badch.toLocaleString('en-US') + ' value' + (c.badch > 1 ? 's hold' : ' holds') + ' characters like ' + '�' + ' or Ã© , usually a file saved in one encoding and read in another.', c.ex.badch);
+      if (c.badch) A('high', 'Characters that look garbled', c.badch.toLocaleString('en-US') + ' value' + (c.badch > 1 ? 's hold' : ' holds') + ' characters like ' + '\uFFFD' + ' or Ã© , usually a file saved in one encoding and read in another.', c.ex.badch);
       if (c.ctrl) A('medium', 'Hidden control characters', c.ctrl.toLocaleString('en-US') + ' value' + (c.ctrl > 1 ? 's hold' : ' holds') + ' invisible characters (zero-width space, byte order mark or a control code).', c.ex.ctrl);
       if (c.kind === 'text' && real > 0) {
         const k = c.kinds, nums = (k.int || 0) + (k.dec || 0), dates = (k.date || 0) + (k.datetime || 0), other = real - nums;

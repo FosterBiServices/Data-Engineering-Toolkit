@@ -1396,12 +1396,19 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
     };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
   };
-  S.saveText = function (name, text) {
+  /* A page opened as a Claude artifact can't start downloads itself; there the viewer's own save is used (it asks the
+     viewer first). Anywhere else, the usual link click. */
+  S.saveBlob = async function (name, blob) {
+    if (window.claude && typeof window.claude.use === 'function') {
+      let d = null; try { d = await window.claude.use('downloads'); } catch (e) { d = null; }
+      if (d) { try { await d.save({ filename: name, data: blob }); } catch (e) { } return; }
+    }
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    a.href = URL.createObjectURL(blob);
     a.download = name; document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   };
+  S.saveText = function (name, text) { return S.saveBlob(name, new Blob([text], { type: 'text/plain;charset=utf-8' })); };
   /* buttons: data-copy="key" / data-save="key" read the text from getters[key]() */
   S.wireCopy = function (getters) {
     document.addEventListener('click', e => {

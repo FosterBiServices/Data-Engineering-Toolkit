@@ -888,12 +888,19 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
     };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
   };
-  S.saveText = function (name, text) {
+  /* A page opened as a Claude artifact can't start downloads itself; there the viewer's own save is used (it asks the
+     viewer first). Anywhere else, the usual link click. */
+  S.saveBlob = async function (name, blob) {
+    if (window.claude && typeof window.claude.use === 'function') {
+      let d = null; try { d = await window.claude.use('downloads'); } catch (e) { d = null; }
+      if (d) { try { await d.save({ filename: name, data: blob }); } catch (e) { } return; }
+    }
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    a.href = URL.createObjectURL(blob);
     a.download = name; document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   };
+  S.saveText = function (name, text) { return S.saveBlob(name, new Blob([text], { type: 'text/plain;charset=utf-8' })); };
   /* buttons: data-copy="key" / data-save="key" read the text from getters[key]() */
   S.wireCopy = function (getters) {
     document.addEventListener('click', e => {
@@ -1913,8 +1920,8 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
     dmy: /^(\d{1,2})([-/.])(\d{1,2})\2(\d{2}|\d{4})(?:([ T])(\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?\s*(?:[AaPp][Mm])?)?$/,
     named: new RegExp('^(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\\.?,?\\s+)?(?:(\\d{1,2})[ -](' + MONTHS + ')\\.?[ ,-]*(\\d{4})|(' + MONTHS + ')\\.?[ -](\\d{1,2}),?[ -](\\d{4}))(?:[ T](\\d{1,2}):(\\d{2})(?::(\\d{2}))?\\s*(?:[AaPp][Mm])?)?$', 'i'),
     time: /^\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?\s*(?:[AaPp][Mm])?$/,
-    ctrl: /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F​﻿]/,
-    bad: /�|Ã[\u0080-¿]|â€|Â[ -¿]/,
+    ctrl: /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B\uFEFF]/,
+    bad: /\uFFFD|\u00C3[\u0080-\u00BF]|\u00E2\u20AC|\u00C2[\u00A0-\u00BF]/,
     placeholder: /^(?:null|n\/a|na|none|nil|nan|-|--|\?|#n\/a|undefined|missing|blank|empty|\\n)$/i,
     lead0: /^0\d+$/
   };
@@ -2092,7 +2099,7 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
       if (c.kind === 'text' && c.nulls && c.empty && info.typed) A('info', 'Empty text and missing values both', c.empty.toLocaleString('en-US') + ' empty text and ' + c.nulls.toLocaleString('en-US') + ' missing (null). A filter for one misses the other.', c.ex.empty);
       if (c.blank) A('medium', 'Values that are only spaces', c.blank.toLocaleString('en-US') + ' value' + (c.blank > 1 ? 's look' : ' looks') + ' empty but hold spaces.', c.ex.blank);
       if (c.spaces) A('medium', 'Spaces before or after the value', c.spaces.toLocaleString('en-US') + ' value' + (c.spaces > 1 ? 's' : '') + ' (' + fmtPct(c.spaces / c.n) + '). Joins and filters on this column can miss them.', c.ex.spaces);
-      if (c.badch) A('high', 'Characters that look garbled', c.badch.toLocaleString('en-US') + ' value' + (c.badch > 1 ? 's hold' : ' holds') + ' characters like ' + '�' + ' or Ã© , usually a file saved in one encoding and read in another.', c.ex.badch);
+      if (c.badch) A('high', 'Characters that look garbled', c.badch.toLocaleString('en-US') + ' value' + (c.badch > 1 ? 's hold' : ' holds') + ' characters like ' + '\uFFFD' + ' or Ã© , usually a file saved in one encoding and read in another.', c.ex.badch);
       if (c.ctrl) A('medium', 'Hidden control characters', c.ctrl.toLocaleString('en-US') + ' value' + (c.ctrl > 1 ? 's hold' : ' holds') + ' invisible characters (zero-width space, byte order mark or a control code).', c.ex.ctrl);
       if (c.kind === 'text' && real > 0) {
         const k = c.kinds, nums = (k.int || 0) + (k.dec || 0), dates = (k.date || 0) + (k.datetime || 0), other = real - nums;
@@ -2653,7 +2660,7 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
   });
 
   /* ---- download rows: every matching row, written as CSV in the browser ---- */
-  const saveBlob = (name, parts) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(parts, { type: 'text/csv;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
+  const saveBlob = (name, parts) => S.saveBlob(name, new Blob(parts, { type: 'text/csv;charset=utf-8' }));
   const baseName = () => (D.name.replace(/\.[^.]+$/, '').replace(/ \(.*\)$/, '').replace(/[^\w.-]+/g, '_') || 'file');
   $('rowsDown').addEventListener('click', async () => {
     if (!res || !D || busy) return;
