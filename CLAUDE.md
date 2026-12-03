@@ -37,7 +37,7 @@ described in plain words, and the page checks its reply before using it.
 ```
 src/parts/   base.css, extra.css, suite.js (shared), home_*, adf_* (adf_med.js: medallion; adf_change*.js: change a pipeline), py_* and ps_* (body.html, core.js, ex.js, ui.js; ps_tasks.js: Common tasks),
              fr_* (file reader used by the Data Notebook: fr_unzip.js, fr_read.js, fr_xlsx.js, fr_core.js, fr_ex.js)
-             nb_* (Data Notebook: nb_body.html, nb_ui.js)
+             nb_* (Data Notebook: nb_body.html, nb_steps.js (the steps that change the data), nb_ui.js)
 src/brand/   logo files: the F waffle icon on tool pages and as favicon; the home page shows the owner's "foster BI services" white lockup PNG, as the Power BI toolkit does
 src/build.py builds every page into the repo root:  python src/build.py   (Python 3, no packages)
 src/tests/   node run.js  (needs Playwright and Chrome); adfcoretest, pycoretest and pscoretest need only Node and
@@ -382,24 +382,46 @@ pandas, loaded from another server. So it is a notebook with no code over the `f
   A folder picked or dropped is a Delta table (the folder holding `_delta_log`; a parent with several tables offers a
   choice) or else a folder of Parquet files (`key=value` folders become columns).
 - Steps one under another, each with ▶ run, its number, a fold, move up/down, remove, and "+ Add step" between steps.
-  Kinds: Show rows (n, from a file row), Filter rows (conditions joined by all / any: contains, is, is not, starts with,
-  more / less than, at least / most (numbers when both are numbers, else text), empty, has a value, spaces at the ends),
-  Choose columns, Check columns, Summarize (`F.summarize`), Check a key (`F.keyCheck`), About the file, Note.
-- Each step gets the rows and columns the Filter rows and Choose columns steps above it leave. Columns are referenced
-  by name; a missing one is an error on that step, and a filter that can't run blocks the steps below it.
-- One read of the file feeds every step that needs running (`runStale`): stale steps only; an edit makes the step stale,
-  and a shaping step makes every step below it stale too. Show rows can stop the read early. An edit during a read
-  interrupts it and starts again. Check columns with nothing shaping above it reuses the whole-file profile.
-- Row numbers stay the file's: a filtered batch carries `rowNos`, which `F.profiler` and `F.keyCheck` use for examples.
+  The menu is grouped. Steps that look (here in nb_ui.js): Show rows, Check columns, Summarize (`F.summarize`), Check a
+  key (`F.keyCheck`), About the file, Note. Steps that change the data (owner, Dec 2026: "fix them directly on this page",
+  "common steps like in the python script generator", "I selected columns, but I have no way to view just those
+  columns"), in `nb_steps.js` (`DNB_STEPS`, no DOM): rows (Filter rows, Remove duplicate rows (exact or by key, first
+  kept), Columns to rows), columns (Choose columns (in the order picked), Rename columns (keyed `<position>:<name>`, Tidy
+  every name / only what Parquet refuses), Split a column, Combine columns, Add a column (text, copy, a sum of two
+  columns or a number, row number, file name), Look up from another file (CSV, Excel or Parquet read whole into memory,
+  up to 2,000,000 rows; trimmed text keys, capitals ignored by default, first of a repeated key, misses counted)), and
+  clean values (Trim spaces, Clean text (hidden characters, garbled UTF-8 read as cp1252 repaired, double spaces,
+  capitals), Missing values (placeholders and stand-in dates to empty, then fill), Replace values (old => new lines;
+  whole or part), Same spelling, Make numbers (`N.toNumber`: $ , % brackets, trailing minus, decimal comma), Make dates
+  (`N.toDate`: every format `F.classify` knows, Excel day numbers, day or month first for 03/04, keep the time or not),
+  Fill down). `N.make(c, cols, ctx)` -> { cols, apply(batch), finish() }; `N.schema` / `N.through` give the columns
+  after each step, so every form lists the columns that exist at that point. Each change step shows what it did (counts,
+  up to 6 examples "row | column | was | now", values that couldn't convert) and its first 5 rows. Check:
+  `nbstepstest.js`.
+- Same spelling needs the whole column first: its first run only counts spellings (`learned`), the page stores the
+  most used one per key in `c.map` and runs again. Anything above it changing clears the map.
+- Result (always last, not a step): the data after every step, row and column count, first 20 rows, Download .csv /
+  .xlsx (all rows through every change step, `exportResult`), and "Check the result" (adds Check columns at the end).
+  Show rows has no download any more; Summarize keeps its own.
+- Fix (Check columns): each finding `N.fixFor` knows has "Fix: <what>", plus "Fix all N shown". The fix goes right below
+  the check, into a step of the same kind already there or a new one; a fixed finding says "✓ step N". No Make numbers
+  for id-like names or leading zeros (`fixFits`). Renaming a column renames it in every step below (`followRename`),
+  so a Summarize below keeps working.
+- Columns are referenced by name; a missing one is an error on that step, and a change step that can't run blocks the
+  steps below it and the result.
+- One read of the file feeds every step that needs running (`runStale`, `plan`): stale steps only; change steps always
+  pass the batch on, changed; an edit makes the step stale, and a change step makes every step below it (and the result)
+  stale too. Show rows can stop the read early when nothing below needs the whole file. An edit during a read
+  interrupts it and starts again. Check columns with no change above it reuses the whole-file profile.
+- Row numbers stay the file's: every batch carries `rowNos`, which `F.profiler` and `F.keyCheck` use for examples.
   A row clicked in a result opens a Show rows step (11 rows around it) right below that step.
-- Downloads, built in the browser: Show rows has .csv (with a BOM) and .xlsx for every row reaching that step (the filters
-  above it, the chosen columns); Summarize has both for the totals (all groups, in the shown order). Past 1,048,576 rows
-  the .xlsx stops and says to take the CSV.
+- The What next link to the script generator can't take the open file with it (pages can't pass a file); it reads
+  "Clean every new file like this with a pandas script".
 - Example: a note, Show rows, Check columns, Summarize by Sales Region. Own file: Show rows and Check columns. Steps the
   user changed stay when another file opens; untouched ones go back to the defaults. Only `dnb.cfg` (read options) is
   saved, never the steps (they hold filter values). No saved-work bar (nothing to save; the exception to `S.jobs`).
-  Check: `nbpagetest.js` (with Python: Parquet, Delta, and the Excel workbooks from `xlsx_make.py`, downloads read by
-  openpyxl).
+  Check: `nbpagetest.js` (Fix all, the Result and its downloads, a lookup; with Python: Parquet, Delta, and the Excel
+  workbooks from `xlsx_make.py`, downloads read by openpyxl).
 
 ## Not yet run in a real factory or workspace
 
