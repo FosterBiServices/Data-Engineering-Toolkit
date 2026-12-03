@@ -1,0 +1,115 @@
+<div class="wrap">
+
+  <header class="top">
+    <div class="brandbar">
+      <img src="@@ICON@@" alt="Foster BI Services">
+      <div class="txt">
+        <span class="eyebrow">Data engineering toolkit</span>
+        <h1>Data File Explorer</h1>
+        <p class="lede">Open a CSV, a Parquet file or a Delta table and look at it here: the first rows, every column&rsquo;s values and the things worth a closer look. Nothing to install, and nothing leaves your computer.</p>
+      </div>
+      <button type="button" class="clear-btn" id="clearEntries" aria-controls="clearConfirm" aria-expanded="false">Clear entries</button>
+    </div>
+    <div class="clear-confirm" id="clearConfirm" role="alertdialog" aria-labelledby="clearMsg" hidden>
+      <span id="clearMsg"><b>Clear the page?</b> This closes the file and puts the settings back to how they started. Your file itself isn&rsquo;t touched.</span>
+      <span class="btns"><button type="button" class="btn danger" id="clearYes">Clear entries</button><button type="button" class="btn" id="clearAllPages">Clear all pages</button><button type="button" class="btn" id="clearNo">Cancel</button></span>
+    </div>
+    <div class="clear-done msg ok" id="clearDone" role="status" hidden>Cleared. Open a file in Step 1.</div>
+    <div class="banner" id="exampleBanner" hidden>
+      <span><strong>Example data loaded.</strong> A small orders file with a few problems in it, to show what the page finds. Open your own file to replace it.</span>
+      <span class="btns"><button class="btn" id="startOwn" type="button">Start with my own</button></span>
+    </div>
+  </header>
+
+  <section class="step" aria-labelledby="s1">
+    <div class="step-num">Step<b>1</b></div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2 id="s1">Open a file</h2>
+        <p>The page reads the file inside your browser. It isn&rsquo;t uploaded or copied anywhere, nothing is installed, and when you close the tab it&rsquo;s gone.</p>
+      </div>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-describedby="dropHint">
+        <b>Drop a file or a Delta table folder here</b>
+        <span id="dropHint">CSV or text (.csv .txt .tsv), Parquet (.parquet), a Delta table folder (the one holding <span class="mono">_delta_log</span>), or a folder of Parquet files</span>
+        <span class="btns">
+          <label class="btn primary filebtn">Choose a file<input type="file" id="pickFile" accept=".csv,.txt,.tsv,.tab,.dat,.psv,.parquet,.pq,text/csv,text/plain"></label>
+          <label class="btn filebtn">Choose a folder<input type="file" id="pickFolder" webkitdirectory directory multiple></label>
+        </span>
+      </div>
+      <p class="note" id="folderNote">A folder: choose the table&rsquo;s own folder (the one with <span class="mono">_delta_log</span> inside). The browser may ask you to confirm it can read the folder. It only reads; it can&rsquo;t change anything.</p>
+      <div class="qgrid" id="opts">
+        <label class="lab">Rows to check<select data-k="limit"><option value="0">All rows</option><option value="100000">The first 100,000</option><option value="1000000">The first 1,000,000</option><option value="10000000">The first 10,000,000</option></select></label>
+        <label class="lab" data-only="csv">Separator<select data-k="sep"><option value="">Find it</option><option value=",">Comma</option><option value=";">Semicolon</option><option value="tab">Tab</option><option value="|">Pipe |</option></select></label>
+        <label class="lab" data-only="csv">Encoding<select data-k="encoding"><option value="">Find it</option><option value="utf-8">UTF-8</option><option value="windows-1252">Windows (cp1252)</option><option value="utf-16le">UTF-16</option></select></label>
+        <label class="chk" data-only="csv"><input type="checkbox" data-k="header"> The first row holds the column names</label>
+        <label class="lab" data-only="delta" hidden>Version of the table<select id="deltaVersion"></select></label>
+        <label class="lab" data-only="tables" hidden>Table in this folder<select id="deltaTable"></select></label>
+      </div>
+      <div id="status" class="msgs" aria-live="polite"></div>
+      <div class="readbar" id="progress" hidden><div class="bar"><span id="progBar"></span></div><span id="progText"></span><button type="button" class="btn" id="stopBtn">Stop</button></div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2" id="secRows" hidden>
+    <div class="step-num">Step<b>2</b></div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2 id="s2">Look at the rows</h2>
+        <p>The rows as they are in the file. <span class="nullv">null</span> means no value at all, <span class="nullv">empty</span> means empty text, and <span class="sp">dotted</span> marks spaces at the start or end of a value.</p>
+      </div>
+      <div class="stats" id="fileStats"></div>
+      <div class="rowbar">
+        <label class="lab inl">Show the first <input type="number" id="showN" min="1" max="10000" step="1" data-k="show"> rows</label>
+        <label class="lab inl">Only rows where <select id="fCol" aria-label="Column to filter on"></select><select id="fOp" aria-label="How to filter"><option value="has">contains</option><option value="eq">is exactly</option><option value="empty">is empty or null</option><option value="filled">has a value</option><option value="spaces">has spaces at the ends</option></select><input type="text" id="fVal" class="plain" spellcheck="false" autocomplete="off" aria-label="Text to look for" placeholder="text"></label>
+        <span class="muted small" id="rowNote"></span>
+      </div>
+      <div class="tablewrap gridwrap" id="gridWrap"><table class="grid" id="grid"></table></div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3" id="secCheck" hidden>
+    <div class="step-num">Step<b>3</b></div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2 id="s3">What to look at</h2>
+        <p>Checks on every value in every column. A finding is a lead, not always a fault: some files are meant to be that way.</p>
+      </div>
+      <div class="filters" id="levelFilter" role="group" aria-label="Show findings">
+        <label class="chk"><input type="checkbox" value="high" checked> <span class="pill high">High</span></label>
+        <label class="chk"><input type="checkbox" value="medium" checked> <span class="pill medium">Medium</span></label>
+        <label class="chk"><input type="checkbox" value="info" checked> <span class="pill low">Info</span></label>
+      </div>
+      <ul class="finds" id="finds"></ul>
+      <div class="out-head"><h3>Columns</h3><span class="r"><button type="button" class="btn" data-copy="summary">Copy summary</button><button type="button" class="btn" data-save="colcsv">Download column checks (.csv)</button></span></div>
+      <p class="note">Select a column for its most common values, numbers, lengths and dates.</p>
+      <div class="tablewrap"><table class="coltable" id="colTable"></table></div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s4" id="secKey" hidden>
+    <div class="step-num">Step<b>4</b></div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2 id="s4">Check a key</h2>
+        <p>Pick the column or columns that should identify a row (an order id, or customer and date). The page reads the file again and lists every key used more than once.</p>
+      </div>
+      <div class="chips" id="keyChips"></div>
+      <div><button type="button" class="btn primary" id="keyRun">Check this key</button></div>
+      <div id="keyOut" class="msgs"></div>
+      <div class="tablewrap" id="keyWrap" hidden><table id="keyTable"></table></div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s5" id="secAbout" hidden>
+    <div class="step-num">Step<b>5</b></div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2 id="s5">About the file</h2>
+        <p id="aboutLede">How the file is built.</p>
+      </div>
+      <div id="about"></div>
+    </div>
+  </section>
+
+  <footer>Everything runs in this page. The file is read in your browser and never sent anywhere; only the settings above are kept in this browser. Check what you find before you act on it.</footer>
+</div>

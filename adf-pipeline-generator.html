@@ -502,6 +502,63 @@ pre.stepcode{margin:0;padding:8px 10px;max-height:260px;overflow:auto;background
 .taskbody textarea { min-height: 64px; font-family: var(--mono); font-size: 13px; width: 100%; }
 @media (max-width: 560px) { .taskfold { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: center; } .taskfold .tsum { grid-column: 2; white-space: normal; } .taskfold .tlab { min-width: 0; } }
 .taskbody .picker-head h3 { font-size: 13px; } .taskbody .picker-head .hint { font-size: 12px; color: var(--muted); font-weight: 400; }
+/* Data File Explorer */
+.drop{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:2px dashed var(--line);border-radius:12px;padding:22px 16px;background:var(--surface);color:var(--ink)}
+.drop.over{border-color:var(--gold);background:var(--accent-soft)}
+.drop:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.drop>span:not(.btns){font-size:13.5px;color:var(--muted);max-width:70ch}
+.drop .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}
+.readbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13.5px}
+.readbar .bar{flex:1 1 180px;height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.readbar .bar span{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.rowbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+label.lab.inl{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;font-weight:400;font-size:14px}
+label.lab.inl input[type=number]{width:90px;font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:5px 7px}
+label.lab.inl input[type=text]{width:150px;max-width:100%;font-size:14px;padding:5px 7px}
+label.lab.inl select{max-width:200px;padding:5px 6px}
+.gridwrap{max-height:70vh;overflow:auto}
+table.grid{width:auto;min-width:100%;font-size:13px}
+table.grid th{position:sticky;top:0;background:var(--surface-2);z-index:1;white-space:nowrap}
+table.grid th small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+table.grid td{white-space:pre;max-width:360px;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono);font-size:12.5px;padding:5px 9px}
+table.grid td.num{text-align:right}
+table.grid td.rn,table.grid th.rn{color:var(--muted);text-align:right;position:sticky;left:0;background:var(--surface-2);z-index:1}
+table.grid th.rn{z-index:2}
+table.grid tr.hit td{background:var(--warn-soft)}
+.nullv{font-family:var(--sans);font-style:italic;font-size:12px;color:var(--muted)}
+.sp{text-decoration:underline dotted var(--warn) 2px;text-underline-offset:3px;background:var(--warn-soft)}
+.finds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.finds li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:14px;min-width:0}
+.finds li .h{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.finds li .h b{font-weight:600}
+.finds li .col{font-family:var(--mono);font-size:13px;color:var(--accent);overflow-wrap:anywhere}
+.finds li p{margin:4px 0 0;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.finds .exs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.finds .exs button,.coltable .exs button{font:12px var(--mono);border:1px solid var(--line);border-radius:6px;background:var(--code-bg);color:var(--ink);padding:2px 7px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:pre;text-align:left}
+.finds .exs button:hover,.coltable .exs button:hover{border-color:var(--gold)}
+.finds:empty::after{content:'Nothing to show.';font-size:14px;color:var(--muted)}
+table.coltable td{vertical-align:middle}
+table.coltable tr.c{cursor:pointer}
+table.coltable tr.c:hover td,table.coltable tr.c[aria-expanded="true"] td{background:var(--surface-2)}
+table.coltable td.nm{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere;min-width:110px}
+table.coltable td.mini{min-width:90px}
+.mbar{display:block;height:5px;border-radius:3px;background:var(--surface-2);margin-top:3px;overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--warn)}
+table.coltable tr.d td{background:var(--surface);padding:12px 14px}
+.cdetail{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.cdetail h4{font-size:13px;margin:0 0 6px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.vbars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.vbars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px}
+.vbars .v{font-family:var(--mono);font-size:12.5px;white-space:pre;overflow:hidden;text-overflow:ellipsis}
+.vbars .n{color:var(--muted);font-variant-numeric:tabular-nums}
+.vbars .mbar{grid-column:1/-1;margin-top:0}
+.vbars .mbar i{background:var(--accent)}
+dl.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0;font-size:13px}
+dl.kv dt{color:var(--muted)}
+dl.kv dd{margin:0;font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
+.about-grid{display:flex;flex-direction:column;gap:14px}
+.about-grid table td,.about-grid table th{font-size:13px}
+.about-grid td.mono{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -1157,13 +1214,15 @@ pre.stepcode{margin:0;padding:8px 10px;max-height:260px;overflow:auto;background
   S.TOOLS = [
     { file: 'adf-pipeline-generator.html', name: 'ADF Pipeline Generator', prefix: 'dea.' },
     { file: 'python-notebook-generator.html', name: 'Python Notebook Generator (Databricks)', prefix: 'dep.' },
-    { file: 'python-script-generator.html', name: 'Python Script Generator (pandas)', prefix: 'des.' }
+    { file: 'python-script-generator.html', name: 'Python Script Generator (pandas)', prefix: 'des.' },
+    { file: 'data-file-explorer.html', name: 'Data File Explorer (CSV, Parquet, Delta)', prefix: 'dex.' }
   ];
   S.PREFIXES = S.TOOLS.map(t => t.prefix);
   S.NEXT = {
     'adf-pipeline-generator.html': [['python-notebook-generator.html', 'Write the Databricks notebooks this pipeline runs']],
     'python-notebook-generator.html': [['adf-pipeline-generator.html', 'Build the ADF pipeline that runs this notebook'], ['python-script-generator.html', 'Prepare a file with pandas, outside Databricks']],
-    'python-script-generator.html': [['python-notebook-generator.html', 'Do this at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the cleaned data on a schedule with Azure Data Factory']]
+    'data-file-explorer.html': [['python-script-generator.html', 'Fix what you found with a pandas script'], ['python-notebook-generator.html', 'Clean it at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the file on a schedule with Azure Data Factory']],
+    'python-script-generator.html': [['data-file-explorer.html', 'Look inside the file first: rows, column checks and keys'], ['python-notebook-generator.html', 'Do this at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the cleaned data on a schedule with Azure Data Factory']]
   };
   S.END = '=== END OF PROMPT ===';
   S.READ_RULE = '\n\nHOW TO READ THIS PROMPT\n'

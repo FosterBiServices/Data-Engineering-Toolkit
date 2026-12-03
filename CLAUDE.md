@@ -35,7 +35,8 @@ described in plain words, and the page checks its reply before using it.
 ## Build
 
 ```
-src/parts/   base.css, extra.css, suite.js (shared), home_*, adf_* (adf_med.js: medallion; adf_change*.js: change a pipeline), py_* and ps_* (body.html, core.js, ex.js, ui.js; ps_tasks.js: Common tasks)
+src/parts/   base.css, extra.css, suite.js (shared), home_*, adf_* (adf_med.js: medallion; adf_change*.js: change a pipeline), py_* and ps_* (body.html, core.js, ex.js, ui.js; ps_tasks.js: Common tasks),
+             fr_* (Data File Explorer: fr_unzip.js, fr_read.js, fr_core.js, fr_ex.js, fr_ui.js)
 src/brand/   logo files: the F waffle icon on tool pages and as favicon; the home page shows the owner's "foster BI services" white lockup PNG, as the Power BI toolkit does
 src/build.py builds every page into the repo root:  python src/build.py   (Python 3, no packages)
 src/tests/   node run.js  (needs Playwright and Chrome); adfcoretest, pycoretest and pscoretest need only Node and
@@ -49,6 +50,7 @@ src/tests/   node run.js  (needs Playwright and Chrome); adfcoretest, pycoretest
 | adf-pipeline-generator | `dea.` | optional |
 | python-notebook-generator | `dep.` | optional |
 | python-script-generator | `des.` | optional |
+| data-file-explorer | `dex.` | none |
 
 Adding a tool: parts in `src/parts/`, an entry in `PAGES` in build.py, `S.TOOLS` and `S.NEXT` in suite.js, a card in
 home_ui.js, a row in README.md, checks in `src/tests/` (run it through storagetest.js too).
@@ -322,6 +324,39 @@ pandas script per file, modelled on the owner's own snippet notebooks (read, cle
   Check: `pscrosstest.js` (runs the scripts). Also fixed: the saved "Rows that fail a check" choice was never restored (it
   sat inside a comment), and long source column names made the column table push the page sideways at 390px.
 - Not checked: pandas 1.x / 2.x, opening the `.ipynb` in Jupyter itself, real Copilot replies.
+
+## Data File Explorer (`fr_*`)
+
+Added Dec 2026 (owner: "a tool that reads csv, parquet and delta... our security team locks down the packages I need...
+view the top X rows, and data / column quality information for researching data issues"; "I don't want this to generate
+scripts"). The page reads the file itself: no packages, no downloads, no server. The owner pointed at "a parquet explorer
+app" for guidance; none was found on his PC or in his artifacts, so it follows the usual shape (schema and row groups,
+grid, column stats).
+
+- `fr_unzip.js` (`DFR_ZIP`): Snappy, LZ4 (raw and Hadoop frames), Zstandard (RFC 8878, written here) and gzip through
+  the browser's DecompressionStream. Brotli and LZO are refused with a message. The ML default distribution has 7
+  entries of -1 (one wrong entry broke every small block; found by round trips against Node's zlib zstd).
+- `fr_read.js` (`DFR_READ`): a source is `{name, size, read(start, end)}` (a File slice), rows stream in column-major
+  batches. Parquet: thrift compact footer, PLAIN / dictionary / RLE / DELTA_BINARY_PACKED / DELTA_LENGTH_BYTE_ARRAY /
+  DELTA_BYTE_ARRAY / BYTE_STREAM_SPLIT, data pages v1 and v2, every logical type (decimal as exact text, dates and
+  timestamps as text in UTC, INT96, unsigned, UUID, float16). Structs flatten to `a.b` columns; anything with lists or
+  maps is one JSON-text column. CSV: separator and encoding found from the start of the file (BOM, strict UTF-8, else
+  cp1252), quotes, `""`, line breaks inside quotes, and it counts ragged rows, stray quotes, unclosed quotes, blank lines.
+  Delta: `_delta_log` JSON replay from the newest checkpoint (classic parquet checkpoints, multi-part too), any version
+  whose logs are still there, column mapping (physical names), partition values, deletion vectors (inline and file,
+  RoaringBitmapArray), history from commitInfo. V2 checkpoints / sidecars are not read (said on the page).
+- `fr_core.js` (`DFR`): `F.profiler` looks at each value once (distinct values exact up to 100,000, a 5,000-number
+  reservoir for percentiles and outliers, 53-bit row hashes for exact duplicate rows), `F.classify` says what text
+  looks like (numbers, numbers with symbols, dates by format incl. weekday names, times, booleans), findings carry up to
+  5 examples with row numbers. `F.keyCheck` for Step 4.
+- The page keeps only settings (`dex.cfg`: rows to check, separator, encoding, header, rows to show); never values.
+  No saved-work bar (there is no work to save; the exception to `S.jobs`). Filters and "go to row" read the file
+  again, so they cover every row. A folder picked or dropped is a Delta table (the folder holding `_delta_log`; a
+  parent with several tables offers a choice) or else a folder of Parquet files (`key=value` folders become columns).
+- Checks: `frcoretest.js` (no browser: zstd round trips, CSV cases, classify, the example's findings, and with Python +
+  pyarrow every case `fr_make.py` writes, value by value against pyarrow, plus three Delta tables) and `frpagetest.js`
+  (the pickers, versions, filters, clear, 390px). Read correctly on the owner's AdventureWorks Parquet files (same rows
+  and values as pyarrow). Not yet tried: a real Databricks Delta table, files over ~1 GB (memory), Safari.
 
 ## Not yet run in a real factory or workspace
 
