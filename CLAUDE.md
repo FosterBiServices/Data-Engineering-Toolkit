@@ -35,7 +35,9 @@ described in plain words, and the page checks its reply before using it.
 ## Build
 
 ```
-src/parts/   base.css, extra.css, suite.js (shared), home_*, adf_* (adf_med.js: medallion; adf_change*.js: change a pipeline), py_* and ps_* (body.html, core.js, ex.js, ui.js; ps_tasks.js: Common tasks)
+src/parts/   base.css, extra.css, suite.js (shared), home_*, adf_* (adf_med.js: medallion; adf_change*.js: change a pipeline), py_* and ps_* (body.html, core.js, ex.js, ui.js; ps_tasks.js: Common tasks),
+             fr_* (file reader used by the Data Notebook: fr_unzip.js, fr_read.js, fr_xlsx.js, fr_core.js, fr_ex.js)
+             nb_* (Data Notebook: nb_body.html, nb_ui.js)
 src/brand/   logo files: the F waffle icon on tool pages and as favicon; the home page shows the owner's "foster BI services" white lockup PNG, as the Power BI toolkit does
 src/build.py builds every page into the repo root:  python src/build.py   (Python 3, no packages)
 src/tests/   node run.js  (needs Playwright and Chrome); adfcoretest, pycoretest and pscoretest need only Node and
@@ -49,6 +51,7 @@ src/tests/   node run.js  (needs Playwright and Chrome); adfcoretest, pycoretest
 | adf-pipeline-generator | `dea.` | optional |
 | python-notebook-generator | `dep.` | optional |
 | python-script-generator | `des.` | optional |
+| data-notebook | `dnb.` | none |
 
 Adding a tool: parts in `src/parts/`, an entry in `PAGES` in build.py, `S.TOOLS` and `S.NEXT` in suite.js, a card in
 home_ui.js, a row in README.md, checks in `src/tests/` (run it through storagetest.js too).
@@ -322,6 +325,81 @@ pandas script per file, modelled on the owner's own snippet notebooks (read, cle
   Check: `pscrosstest.js` (runs the scripts). Also fixed: the saved "Rows that fail a check" choice was never restored (it
   sat inside a comment), and long source column names made the column table push the page sideways at 390px.
 - Not checked: pandas 1.x / 2.x, opening the `.ipynb` in Jupyter itself, real Copilot replies.
+
+## File reader (`fr_*`, used by the Data Notebook)
+
+Built Dec 2026 for the Data File Explorer page, which the Data Notebook replaced before it was published (owner, Dec 2026:
+"swap it in"; the explorer was never on main). The request (owner: "a tool that reads csv, parquet and delta... our security team locks down the packages I need...
+view the top X rows, and data / column quality information for researching data issues"; "I don't want this to generate
+scripts"). The page reads the file itself: no packages, no downloads, no server. The owner pointed at "a parquet explorer
+app" for guidance; none was found on his PC or in his artifacts, so it follows the usual shape (schema and row groups,
+grid, column stats).
+
+- `fr_unzip.js` (`DFR_ZIP`): Snappy, LZ4 (raw and Hadoop frames), Zstandard (RFC 8878, written here) and gzip through
+  the browser's DecompressionStream. Brotli and LZO are refused with a message. The ML default distribution has 7
+  entries of -1 (one wrong entry broke every small block; found by round trips against Node's zlib zstd).
+- `fr_read.js` (`DFR_READ`): a source is `{name, size, read(start, end)}` (a File slice), rows stream in column-major
+  batches. Parquet: thrift compact footer, PLAIN / dictionary / RLE / DELTA_BINARY_PACKED / DELTA_LENGTH_BYTE_ARRAY /
+  DELTA_BYTE_ARRAY / BYTE_STREAM_SPLIT, data pages v1 and v2, every logical type (decimal as exact text, dates and
+  timestamps as text in UTC, INT96, unsigned, UUID, float16). Structs flatten to `a.b` columns; anything with lists or
+  maps is one JSON-text column. CSV: separator and encoding found from the start of the file (BOM, strict UTF-8, else
+  cp1252), quotes, `""`, line breaks inside quotes, and it counts ragged rows, stray quotes, unclosed quotes, blank lines.
+  Delta: `_delta_log` JSON replay from the newest checkpoint (classic parquet checkpoints, multi-part too), any version
+  whose logs are still there, column mapping (physical names), partition values, deletion vectors (inline and file,
+  RoaringBitmapArray), history from commitInfo. V2 checkpoints / sidecars are not read (said on the page).
+- `fr_core.js` (`DFR`): `F.profiler` looks at each value once (distinct values exact up to 100,000, a 5,000-number
+  reservoir for percentiles and outliers, 53-bit row hashes for exact duplicate rows), `F.classify` says what text
+  looks like (numbers, numbers with symbols, dates by format incl. weekday names, times, booleans), findings carry up to
+  5 examples with row numbers. `F.keyCheck` for Step 4.
+- `fr_xlsx.js` (`DFR_XLSX`; owner, Dec 2026: "make it read an .xlsx file as well", then "export as either csv or .xlsx").
+  Reads .xlsx / .xlsm: the zip is unpacked with DecompressionStream('deflate-raw') (zip64 too), the sheet XML streams in
+  1 MB pieces, row by row. Sheets with state (hidden marked, chart sheets refused), shared and rich strings, booleans as
+  TRUE/FALSE, numbers at 15 significant digits, date styles (built-in ids and format codes, `X.fmtKind`) as text
+  yyyy-mm-dd [hh:mm:ss] or hh:mm:ss, the 1904 system and the 1900 leap-year bug. Header = the first row with a value or
+  the row the user names (`xrow`); the table starts at the first named column; rows above it, blank rows, cells outside
+  the named columns, formulas with no saved result and merged areas are counted (findings and About). .xls / .xlsb are
+  refused. `X.writer(names, sheet)` writes one sheet (inline strings, bold frozen header, plain numbers up to 15 digits
+  as numbers but never with leading zeros, booleans, 1,048,576 rows / 16,384 columns / 32,767 characters, counted when
+  cut) and `X.zip` packs it (CRC32, CompressionStream). A chunk boundary inside `<row` once dropped a row per MB.
+  Check: `xlsxtest.js` (openpyxl writes the workbooks in `xlsx_make.py` and reads back what the page writes).
+- No SQL engine (owner, after an online Parquet viewer built on DuckDB SQL: "I don't need sql, just need to be able to
+  view the results"): DuckDB would load from another server (not allowed) or add 30+ MB to the page. `F.summarize`:
+  measures `F.MEASURES` (rows, rows with a value, distinct, sum, average, smallest, largest); numbers in text count for
+  sum/average, other text is left out and counted; min/max compare as numbers when both are, else as text; at most
+  200,000 groups.
+- Checks: `frcoretest.js` (no browser: zstd round trips, CSV cases, classify, the example's findings, and with Python +
+  pyarrow every case `fr_make.py` writes, value by value against pyarrow, plus three Delta tables). Read correctly on the owner's AdventureWorks Parquet files (same rows
+  and values as pyarrow). Not yet tried: a real Databricks Delta table, files over ~1 GB (memory), Safari.
+
+## Data Notebook (`nb_*`)
+
+Added Dec 2026 (owner, after seeing the Data File Explorer: "something more like Google Colab, Fabric Notebooks, or
+Jupyter Lite... I don't like the look and feel"). Real Python in the browser (Pyodide) was ruled out: 10+ MB, more with
+pandas, loaded from another server. So it is a notebook with no code over the `fr_*` reader. It replaced the explorer.
+
+- A file card at the top (sticky): name, type, rows, columns, Open file / Open folder / Read options / Run all, the Delta
+  version and table choice when a Delta table is open, the sheet choice for a workbook. The whole page is a drop target.
+  A folder picked or dropped is a Delta table (the folder holding `_delta_log`; a parent with several tables offers a
+  choice) or else a folder of Parquet files (`key=value` folders become columns).
+- Steps one under another, each with ▶ run, its number, a fold, move up/down, remove, and "+ Add step" between steps.
+  Kinds: Show rows (n, from a file row), Filter rows (conditions joined by all / any: contains, is, is not, starts with,
+  more / less than, at least / most (numbers when both are numbers, else text), empty, has a value, spaces at the ends),
+  Choose columns, Check columns, Summarize (`F.summarize`), Check a key (`F.keyCheck`), About the file, Note.
+- Each step gets the rows and columns the Filter rows and Choose columns steps above it leave. Columns are referenced
+  by name; a missing one is an error on that step, and a filter that can't run blocks the steps below it.
+- One read of the file feeds every step that needs running (`runStale`): stale steps only; an edit makes the step stale,
+  and a shaping step makes every step below it stale too. Show rows can stop the read early. An edit during a read
+  interrupts it and starts again. Check columns with nothing shaping above it reuses the whole-file profile.
+- Row numbers stay the file's: a filtered batch carries `rowNos`, which `F.profiler` and `F.keyCheck` use for examples.
+  A row clicked in a result opens a Show rows step (11 rows around it) right below that step.
+- Downloads, built in the browser: Show rows has .csv (with a BOM) and .xlsx for every row reaching that step (the filters
+  above it, the chosen columns); Summarize has both for the totals (all groups, in the shown order). Past 1,048,576 rows
+  the .xlsx stops and says to take the CSV.
+- Example: a note, Show rows, Check columns, Summarize by Sales Region. Own file: Show rows and Check columns. Steps the
+  user changed stay when another file opens; untouched ones go back to the defaults. Only `dnb.cfg` (read options) is
+  saved, never the steps (they hold filter values). No saved-work bar (nothing to save; the exception to `S.jobs`).
+  Check: `nbpagetest.js` (with Python: Parquet, Delta, and the Excel workbooks from `xlsx_make.py`, downloads read by
+  openpyxl).
 
 ## Not yet run in a real factory or workspace
 

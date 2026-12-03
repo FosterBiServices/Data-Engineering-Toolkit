@@ -21,6 +21,7 @@ PAGES = {
     'index.html': ('Foster BI Data Engineering Toolkit', 'Tools for building Azure Data Factory pipelines and Databricks notebooks, with or without Copilot.', 'home_body.html', ['suite.js', 'home_ui.js']),
     'adf-pipeline-generator.html': ('ADF Pipeline Generator', 'Describe a load and get an Azure Data Factory pipeline as JSON, with datasets, supporting SQL and build steps.', 'adf_body.html', ['suite.js', 'adf_core.js', 'adf_med.js', 'adf_change.js', 'adf_ex.js', 'adf_ui.js', 'adf_change_ui.js']),
     'python-script-generator.html': ('Python Script Generator', 'A pandas script for cleaning, checking and reshaping a file, as a Jupyter notebook or a .py script.', 'ps_body.html', ['suite.js', 'ps_core.js', 'ps_tasks.js', 'ps_ex.js', 'ps_ui.js']),
+    'data-notebook.html': ('Data Notebook', 'Open a CSV, Excel workbook, Parquet file or Delta table and work through it in steps, like a notebook with no code: show rows, filter, choose columns, check every column, summarize, check a key, download as CSV or Excel. Read in your browser; nothing is uploaded or installed.', 'nb_body.html', ['suite.js', 'fr_unzip.js', 'fr_read.js', 'fr_core.js', 'fr_ex.js', 'fr_xlsx.js', 'nb_ui.js']),
     'python-notebook-generator.html': ('Python Notebook Generator', 'Bronze, silver and gold PySpark notebooks for Databricks, built from your columns and rules and run by Azure Data Factory.', 'py_body.html', ['suite.js', 'py_core.js', 'py_ex.js', 'py_ui.js']),
 }
 def page(name):

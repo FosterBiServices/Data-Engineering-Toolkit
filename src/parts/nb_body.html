@@ -1,0 +1,64 @@
+<div class="wrap nbwrap">
+
+  <header class="top nbhead">
+    <div class="nbbar">
+      <img src="@@ICON@@" alt="Foster BI Services">
+      <div class="txt"><h1>Data Notebook</h1><span>CSV, Excel, Parquet and Delta tables, read in your browser. Nothing is uploaded or installed.</span></div>
+      <button type="button" class="clear-btn" id="clearEntries" aria-controls="clearConfirm" aria-expanded="false">Clear entries</button>
+    </div>
+    <div class="clear-confirm" id="clearConfirm" role="alertdialog" aria-labelledby="clearMsg" hidden>
+      <span id="clearMsg"><b>Clear the page?</b> This closes the file, removes the steps and puts the read options back. Your file itself isn&rsquo;t touched.</span>
+      <span class="btns"><button type="button" class="btn danger" id="clearYes">Clear entries</button><button type="button" class="btn" id="clearAllPages">Clear all pages</button><button type="button" class="btn" id="clearNo">Cancel</button></span>
+    </div>
+    <div class="clear-done msg ok" id="clearDone" role="status" hidden>Cleared. Open a file to start again.</div>
+  </header>
+
+  <section class="filecard" id="fileCard" aria-label="The open file">
+    <div class="fc-row">
+      <span class="fc-icon" aria-hidden="true"></span>
+      <div class="fc-main">
+        <div class="fc-name" id="fcName">No file open</div>
+        <div class="fc-meta" id="fcMeta">Open a CSV, an Excel workbook, a Parquet file or a Delta table folder, or drop one anywhere on the page.</div>
+      </div>
+      <div class="fc-btns">
+        <label class="btn filebtn">Open file<input type="file" id="pickFile" accept=".csv,.txt,.tsv,.tab,.dat,.psv,.xlsx,.xlsm,.parquet,.pq,text/csv,text/plain"></label>
+        <label class="btn filebtn">Open folder<input type="file" id="pickFolder" webkitdirectory directory multiple></label>
+        <button type="button" class="btn" id="optsBtn" aria-expanded="false" aria-controls="opts">Read options</button>
+        <button type="button" class="btn primary" id="runAll" hidden>Run all</button>
+      </div>
+    </div>
+    <div class="fc-delta" id="deltaOpts" hidden>
+      <label class="lab inl" data-only="delta" hidden>Version<select id="deltaVersion"></select></label>
+      <label class="lab inl" data-only="tables" hidden>Table in this folder<select id="deltaTable"></select></label>
+      <label class="lab inl" data-only="xlsx" hidden>Sheet<select id="xlSheet"></select></label>
+    </div>
+    <div class="fc-opts" id="opts" hidden>
+      <label class="lab">Rows to read<select data-k="limit"><option value="0">All rows</option><option value="100000">The first 100,000</option><option value="1000000">The first 1,000,000</option><option value="10000000">The first 10,000,000</option></select></label>
+      <label class="lab" data-only="csv">Separator<select data-k="sep"><option value="">Find it</option><option value=",">Comma</option><option value=";">Semicolon</option><option value="tab">Tab</option><option value="|">Pipe |</option></select></label>
+      <label class="lab" data-only="csv">Encoding<select data-k="encoding"><option value="">Find it</option><option value="utf-8">UTF-8</option><option value="windows-1252">Windows (cp1252)</option><option value="utf-16le">UTF-16</option></select></label>
+      <label class="chk" data-only="csv xlsx"><input type="checkbox" data-k="header"> The first row holds the column names</label>
+      <label class="lab" data-only="xlsx" hidden>Column names in row<input type="number" min="1" step="1" data-k="xrow" placeholder="first with values" aria-describedby="xrowHint"><span class="hint" id="xrowHint">Rows above it (a title) are left out</span></label>
+      <p class="note">A folder: choose the table&rsquo;s own folder (the one with <span class="mono">_delta_log</span> inside), or a folder of Parquet files. The browser may ask you to confirm it can read the folder; it only reads.</p>
+    </div>
+    <div class="readbar" id="progress" hidden><div class="bar"><span id="progBar"></span></div><span id="progText"></span><button type="button" class="btn" id="stopBtn">Stop</button></div>
+    <div id="status" class="msgs" aria-live="polite"></div>
+  </section>
+
+  <div class="banner" id="exampleBanner" hidden>
+    <span><strong>Example file.</strong> A small orders file with a few problems in it. Open your own file to replace it.</span>
+  </div>
+
+  <section class="nbempty" id="empty" hidden>
+    <b>Open a file to start</b>
+    <span>CSV or text, Excel (.xlsx), Parquet, a Delta table folder or a folder of Parquet files. Drop it anywhere on the page, or:</span>
+    <span class="btns">
+      <label class="btn primary filebtn">Open file<input type="file" class="pickAlt" accept=".csv,.txt,.tsv,.tab,.dat,.psv,.xlsx,.xlsm,.parquet,.pq,text/csv,text/plain"></label>
+      <button type="button" class="btn" id="loadExample">Use the example file</button>
+    </span>
+  </section>
+
+  <main class="cells" id="cells" aria-label="Steps"></main>
+
+  <footer>Everything runs in this page. The file is read in your browser and never sent anywhere; only the read options are kept in this browser. The steps last until you close the tab. Check what you find before you act on it.</footer>
+</div>
+<div class="dropveil" id="dropVeil" hidden><span>Drop the file or folder to open it</span></div>

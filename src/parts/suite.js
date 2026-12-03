@@ -6,13 +6,15 @@
   S.TOOLS = [
     { file: 'adf-pipeline-generator.html', name: 'ADF Pipeline Generator', prefix: 'dea.' },
     { file: 'python-notebook-generator.html', name: 'Python Notebook Generator (Databricks)', prefix: 'dep.' },
-    { file: 'python-script-generator.html', name: 'Python Script Generator (pandas)', prefix: 'des.' }
+    { file: 'python-script-generator.html', name: 'Python Script Generator (pandas)', prefix: 'des.' },
+    { file: 'data-notebook.html', name: 'Data Notebook (CSV, Excel, Parquet, Delta)', prefix: 'dnb.' }
   ];
   S.PREFIXES = S.TOOLS.map(t => t.prefix);
   S.NEXT = {
     'adf-pipeline-generator.html': [['python-notebook-generator.html', 'Write the Databricks notebooks this pipeline runs']],
     'python-notebook-generator.html': [['adf-pipeline-generator.html', 'Build the ADF pipeline that runs this notebook'], ['python-script-generator.html', 'Prepare a file with pandas, outside Databricks']],
-    'python-script-generator.html': [['python-notebook-generator.html', 'Do this at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the cleaned data on a schedule with Azure Data Factory']]
+    'data-notebook.html': [['python-script-generator.html', 'Fix what you found with a pandas script'], ['python-notebook-generator.html', 'Clean it at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the file on a schedule with Azure Data Factory']],
+    'python-script-generator.html': [['data-notebook.html', 'Look inside the file first: rows, column checks and keys'], ['python-notebook-generator.html', 'Do this at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the cleaned data on a schedule with Azure Data Factory']]
   };
   S.END = '=== END OF PROMPT ===';
   S.READ_RULE = '\n\nHOW TO READ THIS PROMPT\n'
@@ -179,12 +181,19 @@
     };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
   };
-  S.saveText = function (name, text) {
+  /* A page opened as a Claude artifact can't start downloads itself; there the viewer's own save is used (it asks the
+     viewer first). Anywhere else, the usual link click. */
+  S.saveBlob = async function (name, blob) {
+    if (window.claude && typeof window.claude.use === 'function') {
+      let d = null; try { d = await window.claude.use('downloads'); } catch (e) { d = null; }
+      if (d) { try { await d.save({ filename: name, data: blob }); } catch (e) { } return; }
+    }
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    a.href = URL.createObjectURL(blob);
     a.download = name; document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   };
+  S.saveText = function (name, text) { return S.saveBlob(name, new Blob([text], { type: 'text/plain;charset=utf-8' })); };
   /* buttons: data-copy="key" / data-save="key" read the text from getters[key]() */
   S.wireCopy = function (getters) {
     document.addEventListener('click', e => {
@@ -221,7 +230,10 @@
 
   /* ---- nav, what next, footer ---- */
   S.page = () => (location.pathname.split('/').pop() || 'index.html');
+  /* opened as a Claude artifact, the page is on its own: links to the other pages lead nowhere, so there are none */
+  S.inArtifact = () => !!(window.claude && typeof window.claude.use === 'function') || /claude/i.test(location.hostname);
   S.nav = function () {
+    if (S.inArtifact()) return;
     const top = document.querySelector('header.top'); if (!top || S.$('suiteNav')) return;
     const here = S.page();
     const nav = document.createElement('nav'); nav.id = 'suiteNav'; nav.className = 'suite-nav'; nav.setAttribute('aria-label', 'Toolkit');

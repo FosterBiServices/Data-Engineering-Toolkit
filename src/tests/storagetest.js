@@ -3,7 +3,7 @@ const { open } = require('./lib');
 const JUNK = ['null', '"x"', '[]', '{"layer":5,"silver":{"cols":[1,null,{"src":7}],"rules":"x"},"gold":{"metrics":[{}],"grain":[3]},"src":"x","load":{"keys":"no"},"tgt":null}', '{bad json', '12', '{"example":"yes","done":[1,{}],"check":{"a":1},"mode":3}'];
 const TYPED = ['', '<img src=x onerror="window.__xss=1">', '"\'`;--', '\t\t\n\n', '{"properties":{"activities":[{"name":1,"dependsOn":"x","typeProperties":7},null,"a"]}}', '@@@ COLUMN @@@\nNAME:\nEXPR:', ' |-- <b>x</b>: string', '<b>a</b>,"b\n1,2,3', 'TABLE_SCHEMA\tCOLUMN_NAME\tDATA_TYPE\nx\t<i>y</i>\tint'];
 (async () => {
-  for (const [file, prefix] of [['adf-pipeline-generator.html', 'dea.'], ['python-notebook-generator.html', 'dep.'], ['python-script-generator.html', 'des.'], ['index.html', '']]) {
+  for (const [file, prefix] of [['adf-pipeline-generator.html', 'dea.'], ['python-notebook-generator.html', 'dep.'], ['python-script-generator.html', 'des.'], ['data-notebook.html', 'dnb.'], ['index.html', '']]) {
     const { browser, page, errors } = await open(file);
     if (prefix) for (const j of JUNK) { await page.evaluate(([p, v]) => { ['cfg', 'st', 'std', 'blank'].forEach(k => localStorage.setItem(p + k, v)); }, [prefix, j]); await page.reload(); }
     await page.evaluate(() => localStorage.clear()); await page.reload();
