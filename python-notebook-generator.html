@@ -662,6 +662,19 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
 .fc-delta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
 .cell-out .dl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .cell-out .dl .btn{padding:4px 10px;font-family:var(--mono);font-size:12.5px}
+.addmenu{max-height:min(70vh,560px);overflow-y:auto}
+.addmenu .mgroup{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:8px 10px 2px}
+.addmenu .mgroup:first-child{padding-top:2px}
+.finds .h .fixbtn{margin-left:auto;padding:3px 9px;font-size:12.5px}
+.finds .h .fixed{margin-left:auto;font-size:12.5px;color:var(--ok);font-weight:600;white-space:nowrap}
+.cell-form table.renames td{padding:3px 8px}
+.cell-form table.renames input{width:100%;min-width:120px}
+.cell-form .chk{display:inline-flex;gap:6px;align-items:center;font-size:13.5px}
+.cell-out table.chg td{font-family:var(--mono);font-size:12.5px;vertical-align:top}
+.cell-out ul.plain{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px}
+.cell.resultcell{border-color:var(--accent);border-width:2px}
+.cell.resultcell .cno{font-size:16px;font-weight:700;color:var(--accent)}
+.cell.resultcell .cell-title{cursor:default}
 </style>
 </head>
 <body>
@@ -923,7 +936,7 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
   S.NEXT = {
     'adf-pipeline-generator.html': [['python-notebook-generator.html', 'Write the Databricks notebooks this pipeline runs']],
     'python-notebook-generator.html': [['adf-pipeline-generator.html', 'Build the ADF pipeline that runs this notebook'], ['python-script-generator.html', 'Prepare a file with pandas, outside Databricks']],
-    'data-notebook.html': [['python-script-generator.html', 'Fix what you found with a pandas script'], ['python-notebook-generator.html', 'Clean it at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the file on a schedule with Azure Data Factory']],
+    'data-notebook.html': [['python-script-generator.html', 'Clean every new file like this with a pandas script'], ['python-notebook-generator.html', 'Clean it at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the file on a schedule with Azure Data Factory']],
     'python-script-generator.html': [['data-notebook.html', 'Look inside the file first: rows, column checks and keys'], ['python-notebook-generator.html', 'Do this at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the cleaned data on a schedule with Azure Data Factory']]
   };
   S.END = '=== END OF PROMPT ===';

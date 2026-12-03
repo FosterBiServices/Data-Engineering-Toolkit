@@ -662,6 +662,19 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
 .fc-delta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
 .cell-out .dl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .cell-out .dl .btn{padding:4px 10px;font-family:var(--mono);font-size:12.5px}
+.addmenu{max-height:min(70vh,560px);overflow-y:auto}
+.addmenu .mgroup{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:8px 10px 2px}
+.addmenu .mgroup:first-child{padding-top:2px}
+.finds .h .fixbtn{margin-left:auto;padding:3px 9px;font-size:12.5px}
+.finds .h .fixed{margin-left:auto;font-size:12.5px;color:var(--ok);font-weight:600;white-space:nowrap}
+.cell-form table.renames td{padding:3px 8px}
+.cell-form table.renames input{width:100%;min-width:120px}
+.cell-form .chk{display:inline-flex;gap:6px;align-items:center;font-size:13.5px}
+.cell-out table.chg td{font-family:var(--mono);font-size:12.5px;vertical-align:top}
+.cell-out ul.plain{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px}
+.cell.resultcell{border-color:var(--accent);border-width:2px}
+.cell.resultcell .cno{font-size:16px;font-weight:700;color:var(--accent)}
+.cell.resultcell .cell-title{cursor:default}
 </style>
 </head>
 <body>
@@ -730,7 +743,7 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
   S.NEXT = {
     'adf-pipeline-generator.html': [['python-notebook-generator.html', 'Write the Databricks notebooks this pipeline runs']],
     'python-notebook-generator.html': [['adf-pipeline-generator.html', 'Build the ADF pipeline that runs this notebook'], ['python-script-generator.html', 'Prepare a file with pandas, outside Databricks']],
-    'data-notebook.html': [['python-script-generator.html', 'Fix what you found with a pandas script'], ['python-notebook-generator.html', 'Clean it at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the file on a schedule with Azure Data Factory']],
+    'data-notebook.html': [['python-script-generator.html', 'Clean every new file like this with a pandas script'], ['python-notebook-generator.html', 'Clean it at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the file on a schedule with Azure Data Factory']],
     'python-script-generator.html': [['data-notebook.html', 'Look inside the file first: rows, column checks and keys'], ['python-notebook-generator.html', 'Do this at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the cleaned data on a schedule with Azure Data Factory']]
   };
   S.END = '=== END OF PROMPT ===';
@@ -1008,7 +1021,7 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
     { file: 'adf-pipeline-generator.html', name: 'ADF Pipeline Generator', text: 'Describe a load and get the pipeline JSON, datasets, supporting SQL, trigger and build steps: full, watermark incremental, merge, SCD Type 2 or file landing. Or paste any pipeline’s JSON to get it checked, or to change it and review every change.', tags: [['No AI needed', ''], ['Copilot optional', 'ai']] },
     { file: 'python-notebook-generator.html', name: 'Python Notebook Generator', text: 'For Databricks: bronze, silver and gold PySpark notebooks, from your columns, key, quality rules and metrics, with the ADF activity settings and SQL checks to run afterwards.', tags: [['No AI needed', ''], ['Copilot optional', 'ai']] }
     , { file: 'python-script-generator.html', name: 'Python Script Generator', text: 'A pandas script for one file: read CSV, Excel, Parquet or the tables in a PDF export, rename and type the columns, filter, remove duplicates, look up from a second file, check the values, summarize and write the result. As a Jupyter notebook or a .py script that runs on your own computer.', tags: [['No AI needed', ''], ['Copilot optional', 'ai']] }
-    , { file: 'data-notebook.html', name: 'Data Notebook', text: 'Open a CSV, an Excel workbook, a Parquet file or a Delta table folder and work through it like a notebook with no code: add steps one under another (show rows, filter, choose columns, check every column, summarize, check a key, notes), each with its result below it, and download the rows or totals as CSV or Excel. Nothing to install, and the file never leaves your computer.', tags: [['No AI needed', ''], ['Nothing installed', '']] }
+    , { file: 'data-notebook.html', name: 'Data Notebook', text: 'Open a CSV, an Excel workbook, a Parquet file or a Delta table folder and work through it like a notebook with no code: add steps one under another (show rows, filter, choose columns, check every column, summarize, check a key, notes), each with its result below it. Fix what the checks find on the page (trim, make numbers and dates, remove duplicates, rename, look up from another file and more), then download the result as CSV or Excel. Nothing to install, and the file never leaves your computer.', tags: [['No AI needed', ''], ['Nothing installed', '']] }
   ];
   S.$('tools').innerHTML = TOOLS.map(t => '<a class="card" href="' + t.file + '"><h3>' + S.esc(t.name) + '</h3><p>' + S.esc(t.text) + '</p><span class="tags">' + t.tags.map(g => '<span class="tag ' + g[1] + '">' + S.esc(g[0]) + '</span>').join('') + '</span></a>').join('');
   let armed = false;

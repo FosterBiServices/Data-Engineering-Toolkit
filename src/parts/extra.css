@@ -343,3 +343,16 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
 .fc-delta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
 .cell-out .dl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .cell-out .dl .btn{padding:4px 10px;font-family:var(--mono);font-size:12.5px}
+.addmenu{max-height:min(70vh,560px);overflow-y:auto}
+.addmenu .mgroup{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:8px 10px 2px}
+.addmenu .mgroup:first-child{padding-top:2px}
+.finds .h .fixbtn{margin-left:auto;padding:3px 9px;font-size:12.5px}
+.finds .h .fixed{margin-left:auto;font-size:12.5px;color:var(--ok);font-weight:600;white-space:nowrap}
+.cell-form table.renames td{padding:3px 8px}
+.cell-form table.renames input{width:100%;min-width:120px}
+.cell-form .chk{display:inline-flex;gap:6px;align-items:center;font-size:13.5px}
+.cell-out table.chg td{font-family:var(--mono);font-size:12.5px;vertical-align:top}
+.cell-out ul.plain{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px}
+.cell.resultcell{border-color:var(--accent);border-width:2px}
+.cell.resultcell .cno{font-size:16px;font-weight:700;color:var(--accent)}
+.cell.resultcell .cell-title{cursor:default}
