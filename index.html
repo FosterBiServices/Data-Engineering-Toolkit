@@ -559,6 +559,13 @@ dl.kv dd{margin:0;font-family:var(--mono);font-size:12.5px;overflow-wrap:anywher
 .about-grid{display:flex;flex-direction:column;gap:14px}
 .about-grid table td,.about-grid table th{font-size:13px}
 .about-grid td.mono{overflow-wrap:anywhere}
+.sumrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sumrow select{max-width:100%;min-width:0;padding:5px 6px}
+.sumrow .x{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;padding:2px 6px;border-radius:50%}
+.sumrow .x:hover{color:var(--err)}
+table.sumtable th{cursor:pointer}
+table.sumtable th[aria-sort]::after{content:' ↓';color:var(--muted)}
+table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
 </style>
 </head>
 <body>

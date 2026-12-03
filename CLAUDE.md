@@ -353,6 +353,13 @@ grid, column stats).
   No saved-work bar (there is no work to save; the exception to `S.jobs`). Filters and "go to row" read the file
   again, so they cover every row. A folder picked or dropped is a Delta table (the folder holding `_delta_log`; a
   parent with several tables offers a choice) or else a folder of Parquet files (`key=value` folders become columns).
+- Download and Summarize (owner, Dec 2026, after comparing with an online Parquet viewer built on DuckDB SQL: "I don't need
+  sql, just need to be able to view the results"). Step 2 "Download these rows" writes every row matching the filter (or
+  all rows) as CSV with a BOM, built in the browser. Step 4 Summarize (`F.summarize`): group-by chips and measures
+  (`F.MEASURES`: rows, rows with a value, distinct, sum, average, smallest, largest), optionally only rows matching the
+  Step 2 filter; a sortable table (first 1,000 groups shown) and a CSV download. Numbers in text count for sum/average,
+  other text is left out and counted; min/max compare as numbers when both are, else as text. At most 200,000 groups.
+  No SQL engine: DuckDB would load from another server (not allowed) or add 30+ MB to the page.
 - Checks: `frcoretest.js` (no browser: zstd round trips, CSV cases, classify, the example's findings, and with Python +
   pyarrow every case `fr_make.py` writes, value by value against pyarrow, plus three Delta tables) and `frpagetest.js`
   (the pickers, versions, filters, clear, 390px). Read correctly on the owner's AdventureWorks Parquet files (same rows

@@ -30,6 +30,23 @@ const stat = (page, name) => page.evaluate(n => { const s = Array.from(document.
   ok(titles.some(t => /joined.*Dates in more than one format/.test(t)) && titles.some(t => /name.*Spaces before or after/.test(t)), 'CSV findings');
   await page.selectOption('#fCol', { label: 'joined' }); await page.fill('#fVal', '31/12'); await page.waitForFunction(() => /matching/.test(document.getElementById('rowNote').textContent));
   ok((await page.$$eval('#grid tbody tr', r => r.length)) === 10, 'filter over the whole file finds the 10 rows');
+  // download the filtered rows: every match in the file, not just those shown
+  let dl = page.waitForEvent('download'); await page.click('#rowsDown'); let file = await (await dl).path();
+  let lines = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '').trim().split(/\r\n/);
+  ok(lines.length === 11 && lines[0] === 'customer_id,name,joined' && /31\/12\/2025/.test(lines[1]), 'filtered rows downloaded: ' + lines.length + ' lines');
+  // summarize: rows per joined date, with the filter, then without
+  await page.evaluate(() => { document.querySelectorAll('#sumGroup [aria-pressed=true]').forEach(b => b.click()); document.querySelector('#sumGroup [data-g="2"]').click(); });
+  await page.check('#sumFilter'); await page.click('#sumRun'); await page.waitForSelector('#sumWrap:not([hidden])');
+  let cells = await page.$$eval('#sumTable tbody tr', r => r.map(x => Array.from(x.cells).map(c => c.textContent)));
+  ok(cells.length === 1 && cells[0][0] === '31/12/2025' && cells[0][1] === '10', 'summary with the filter ' + JSON.stringify(cells));
+  await page.uncheck('#sumFilter'); await page.click('#sumAdd');
+  await page.selectOption('#sumMeasures [data-m="1"] [data-mf]', 'max'); await page.selectOption('#sumMeasures [data-m="1"] [data-mc]', { label: 'customer_id' });
+  await page.click('#sumRun'); await page.waitForFunction(() => /groups? from 5,000 rows/.test(document.getElementById('sumNote').textContent));
+  cells = await page.$$eval('#sumTable tbody tr', r => r.map(x => Array.from(x.cells).map(c => c.textContent)));
+  ok(cells.length === 29 && cells.reduce((a, r) => a + +r[1], 0) === 5000 && +cells[0][1] >= +cells[28][1], 'summary of every row: 29 dates, counts add to 5,000, largest first');
+  dl = page.waitForEvent('download'); await page.click('[data-save=sumcsv]'); file = await (await dl).path();
+  lines = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '').trim().split(/\r\n/);
+  ok(lines.length === 30 && lines[0] === 'joined,Number of rows,Largest of customer_id', 'summary downloaded: ' + lines[0]);
   await page.selectOption('#fCol', ''); await page.fill('#showN', '25'); await page.dispatchEvent('#showN', 'change');
   ok((await page.$$eval('#grid tbody tr', r => r.length)) === 25, 'show the first 25 rows');
 
@@ -41,6 +58,12 @@ const stat = (page, name) => page.evaluate(n => { const s = Array.from(document.
     ok(true, 'Brotli refused with a message');
     await page.setInputFiles('#pickFolder', path.join(dir, 'delta', 'orders_plain')); await page.waitForFunction(() => /Delta/.test(document.getElementById('fileStats').textContent)); await waitDone(page);
     ok((await stat(page, 'Rows')) === '162', 'Delta table latest: 162 rows (deletion vectors applied)');
+    await page.evaluate(() => { document.querySelectorAll('#sumGroup [aria-pressed=true]').forEach(b => b.click()); document.querySelector('#sumGroup [data-g="4"]').click(); });
+    await page.evaluate(() => { const s = document.querySelectorAll('#sumMeasures [data-m]'); for (let k = s.length - 1; k > 0; k--) s[k].querySelector('[data-mx]').click(); });
+    await page.click('#sumAdd'); await page.selectOption('#sumMeasures [data-m="1"] [data-mf]', 'sum'); await page.selectOption('#sumMeasures [data-m="1"] [data-mc]', { label: 'amount' });
+    await page.click('#sumRun'); await page.waitForSelector('#sumWrap:not([hidden])');
+    const dc = await page.$$eval('#sumTable tbody tr', r => r.map(x => Array.from(x.cells).map(c => c.textContent)));
+    ok(dc.length === 2 && dc.reduce((a, r) => a + +r[1], 0) === 162 && dc.every(r => +r[2] > 0), 'Delta summary by region (decimal sums) ' + JSON.stringify(dc));
     await page.waitForFunction(() => document.querySelectorAll('#about table').length > 0 && /DELETE/.test(document.getElementById('about').textContent));
     ok(true, 'Delta history listed');
     await page.selectOption('#deltaVersion', '0'); await page.waitForFunction(() => /version 0/.test(document.getElementById('fileStats').textContent)); await waitDone(page);

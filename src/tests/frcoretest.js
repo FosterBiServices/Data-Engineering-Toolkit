@@ -60,6 +60,12 @@ async function csv(text, o) { const rows = []; let names; const info = await R.c
   ok(res.cols.find(c => c.name === 'Order ID').suggest === 'Whole number' && res.preview.length === 50 && res.dupRows === 1, 'example columns');
   const kc = F.keyCheck([0]); await R.csvRead(memSrc('ex.csv', exb), { header: true, onBatch: b => kc.add(b) }); const kr = kc.finish();
   ok(kr.dupKeys === 1 && kr.top[0].c === 2, 'key check ' + JSON.stringify(kr.top[0]));
+  const sm = F.summarize([0], [{ fn: 'count', col: null }, { fn: 'filled', col: 1 }, { fn: 'distinct', col: 1 }, { fn: 'sum', col: 2 }, { fn: 'avg', col: 2 }, { fn: 'min', col: 3 }, { fn: 'max', col: 3 }]);
+  sm.add({ n: 6, cols: [['a', 'a', 'b', null, 'a', 'b'], ['x', '', 'y', 'z', 'x', null], ['1.5', '2', 'n/a', 4, '', 10], ['2026-01-02', '2025-12-31', '9', '10', null, 'b']] });
+  const sr = sm.finish(), grp = k => sr.groups.find(g => g.key[0] === k).vals;
+  ok(JSON.stringify(grp('a')) === '[3,2,1,3.5,1.75,"2025-12-31","2026-01-02"]' && JSON.stringify(grp('b')) === '[2,1,1,10,10,"9","b"]' && JSON.stringify(grp(null)) === '[1,1,1,4,4,"10","10"]' && sr.notNum === 1, 'summarize ' + JSON.stringify(sr.groups));
+  const s0 = F.summarize([], [{ fn: 'count', col: null }]); ok(JSON.stringify(s0.finish().groups) === '[{"key":[],"vals":[0]}]', 'summarize nothing');
+  ok(F.csvLine(['a,b', ' x', 'say "hi"', null, 3]) === '"a,b"," x","say ""hi""",,3\r\n', 'csv line');
   ok(/^column,type,looks_like/.test(F.columnsCsv(res)) && /DATA CHECK/.test(F.summaryText(res, { name: 'ex.csv', what: 'CSV' })), 'exports');
 
   /* Parquet and Delta from pyarrow */

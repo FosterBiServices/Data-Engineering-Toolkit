@@ -286,8 +286,57 @@
     };
   };
 
+  /* ---- summarize: group by columns, measures per group (what most everyday SQL GROUP BY does) ---- */
+  F.MEASURES = [['count', 'Number of rows'], ['filled', 'Rows with a value'], ['distinct', 'Distinct values'], ['sum', 'Sum'], ['avg', 'Average'], ['min', 'Smallest'], ['max', 'Largest']];
+  F.GROUP_MAX = 200000;
+  const NUMERIC = /^\s*[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?\s*$/;
+  F.toNum = v => (typeof v === 'number' ? v : typeof v === 'string' && NUMERIC.test(v) ? Number(v) : typeof v === 'boolean' ? (v ? 1 : 0) : null);
+  const isEmpty = v => v === null || v === undefined || (typeof v === 'string' && v.trim() === '');
+  /* min / max: numbers as numbers when both are, else as text (ISO dates sort as text) */
+  const less = (a, b) => { const x = F.toNum(a), y = F.toNum(b); return x !== null && y !== null ? x < y : String(a) < String(b); };
+  F.summarize = function (groupIdx, measures) {
+    const groups = new Map(); let rows = 0, capped = false, skipped = 0;
+    const blank = () => measures.map(m => (m.fn === 'distinct' ? new Set() : m.fn === 'avg' ? { s: 0, n: 0 } : m.fn === 'sum' ? { s: 0, n: 0, bad: 0 } : m.fn === 'min' || m.fn === 'max' ? { v: null } : { n: 0 }));
+    return {
+      add(batch) {
+        for (let i = 0; i < batch.n; i++) {
+          rows++;
+          let key = ''; const kv = [];
+          for (const c of groupIdx) { const v = batch.cols[c][i]; kv.push(v === undefined ? null : v); key += (v === null || v === undefined ? '\u0000' : typeof v + ':' + String(v)) + '\u0001'; }
+          let g = groups.get(key);
+          if (!g) { if (groups.size >= F.GROUP_MAX) { capped = true; skipped++; continue; } g = { key: kv, acc: blank() }; groups.set(key, g); }
+          for (let k = 0; k < measures.length; k++) {
+            const m = measures[k], a = g.acc[k], v = m.col == null ? null : batch.cols[m.col][i];
+            switch (m.fn) {
+              case 'count': a.n++; break;
+              case 'filled': if (!isEmpty(v)) a.n++; break;
+              case 'distinct': if (!isEmpty(v) && a.size < 100000) a.add(typeof v + ':' + String(v)); break;
+              case 'sum': case 'avg': { if (isEmpty(v)) break; const x = F.toNum(v); if (x === null || !isFinite(x)) { if (a.bad !== undefined) a.bad++; break; } a.s += x; a.n++; break; }
+              case 'min': if (!isEmpty(v) && (a.v === null || less(v, a.v))) a.v = v; break;
+              case 'max': if (!isEmpty(v) && (a.v === null || less(a.v, v))) a.v = v; break;
+            }
+          }
+        }
+      },
+      finish() {
+        let notNum = 0;
+        const out = Array.from(groups.values()).map(g => ({ key: g.key, vals: g.acc.map((a, k) => {
+          const fn = measures[k].fn;
+          if (fn === 'distinct') return a.size;
+          if (fn === 'sum') { notNum += a.bad; return a.n ? Math.round(a.s * 1e9) / 1e9 : null; }
+          if (fn === 'avg') return a.n ? a.s / a.n : null;
+          if (fn === 'min' || fn === 'max') return a.v;
+          return a.n;
+        }) }));
+        if (!groupIdx.length && !out.length) out.push({ key: [], vals: measures.map(m => (m.fn === 'count' || m.fn === 'filled' || m.fn === 'distinct' ? 0 : null)) });
+        return { rows, groups: out, capped, skipped, notNum };
+      }
+    };
+  };
+
   /* ---- exports ---- */
-  const csvCell = v => { const s = v == null ? '' : String(v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csvCell = v => { const s = v == null ? '' : typeof v === 'string' ? v : String(v); return /[",\n\r]/.test(s) || /^\s|\s$/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  F.csvLine = vals => vals.map(csvCell).join(',') + '\r\n';
   F.columnsCsv = function (res) {
     const head = ['column', 'type', 'looks_like', 'rows', 'missing', 'missing_pct', 'distinct', 'unique', 'min', 'max', 'mean', 'min_length', 'max_length', 'top_value', 'top_count', 'findings'];
     const rows = res.cols.map(c => [c.name, F.KIND_LABEL[c.kind] || c.kind, c.suggest, c.rows, c.missing, c.rows ? (c.missing / c.rows * 100).toFixed(1) : '0', c.capped ? '>' + c.distinct : c.distinct, c.unique ? 'yes' : '',

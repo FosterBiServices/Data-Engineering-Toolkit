@@ -5,7 +5,7 @@
   const store = S.store('dex.');
   const BLANK = { limit: '0', sep: '', encoding: '', header: true, show: 100 };
   const PREVIEW_MAX = 10000;
-  let cfg, st, D = null, res = null, busy = false, stopReq = false, gridRows = null, keySel = [];
+  let cfg, st, D = null, res = null, busy = false, stopReq = false, gridRows = null, keySel = [], sumG = [], sumM = [{ fn: 'count', col: null }], sumRes = null;
 
   /* ---- settings ---- */
   function load() {
@@ -172,7 +172,7 @@
     D = d; st.example = d.example === true; $('exampleBanner').hidden = !st.example;
     document.querySelectorAll('[data-only="csv"]').forEach(el => { el.hidden = d.kind !== 'csv'; });
     if (d.kind !== 'delta') { $('deltaVersion').closest('[data-only]').hidden = true; if (d.kind !== 'delta') $('deltaTable').closest('[data-only]').hidden = true; }
-    keySel = []; run();
+    keySel = []; sumG = []; sumM = [{ fn: 'count', col: null }]; sumRes = null; run();
   }
 
   async function run() {
@@ -189,7 +189,7 @@
     } catch (e) {
       busyOn(false);
       $('status').innerHTML = S.msg('err', esc(e && e.message ? e.message : String(e)));
-      ['secRows', 'secCheck', 'secKey', 'secAbout'].forEach(id => { $(id).hidden = true; });
+      ['secRows', 'secCheck', 'secSum', 'secKey', 'secAbout'].forEach(id => { $(id).hidden = true; });
     }
   }
 
@@ -205,7 +205,7 @@
     return '<td' + (isNum ? ' class="num"' : '') + (s.length > 40 ? ' title="' + esc(s.slice(0, 2000)) + '"' : '') + '>' + body + '</td>';
   }
   function render() {
-    ['secRows', 'secCheck', 'secKey', 'secAbout'].forEach(id => { $(id).hidden = false; });
+    ['secRows', 'secCheck', 'secSum', 'secKey', 'secAbout'].forEach(id => { $(id).hidden = false; });
     const msgs = [];
     if (res.stopped) msgs.push(S.msg('warn', 'Stopped after ' + num(res.rows) + ' rows. Everything below is about those rows only.'));
     else if (res.limited) msgs.push(S.msg('warn', 'Only the first ' + num(res.rows) + ' rows were checked (Rows to check). Choose All rows to check the whole file.'));
@@ -215,7 +215,7 @@
     $('fileStats').innerHTML = st2.map(x => '<span class="stat">' + esc(x[0]) + ' <b>' + esc(x[1]) + '</b></span>').join('');
     $('fCol').innerHTML = '<option value="">(no filter)</option>' + res.cols.map((c, i) => '<option value="' + i + '">' + esc(c.name) + '</option>').join('');
     $('fVal').value = ''; gridRows = null;
-    showRows(); renderFinds(); renderCols(); renderKey(); renderAbout();
+    showRows(); renderFinds(); renderCols(); renderSum(); renderKey(); renderAbout();
   }
   function head() {
     return '<thead><tr><th class="rn">#</th>' + res.cols.map(c => '<th>' + esc(c.name) + '<small>' + esc(c.kind === 'text' && D.kind === 'csv' ? c.suggest.toLowerCase() : KL(c.kind).toLowerCase()) + '</small></th>').join('') + '</tr></thead>';
@@ -241,6 +241,23 @@
     busyOn(false); if (id !== scanId) return;
     drawGrid(out, typeof note === 'function' ? note(out) : note, hit);
     if (hit) { const el = $('hitRow'); if (el) el.scrollIntoView({ block: 'center' }); }
+  }
+  /* the Step 2 filter as a test on a row, or null when there is none (or it has no text yet) */
+  function filterFn() {
+    const cs = $('fCol').value, op = $('fOp').value, val = $('fVal').value; if (cs === '') return null;
+    const ci = +cs, t = filterTest(op, val); if (!t) return null;
+    return { test: r => t(r[ci]), text: res.cols[ci].name + ' ' + $('fOp').selectedOptions[0].textContent + (op === 'has' || op === 'eq' ? ' "' + val + '"' : '') };
+  }
+  function filterTest(op, val) {
+    if ((op === 'has' || op === 'eq') && !val) return null;
+    const v = val.toLowerCase();
+    return {
+      has: x => x != null && String(x).toLowerCase().indexOf(v) >= 0,
+      eq: x => x != null && String(x) === val,
+      empty: x => x == null || String(x).trim() === '',
+      filled: x => x != null && String(x).trim() !== '',
+      spaces: x => typeof x === 'string' && x !== x.trim() && x.trim() !== ''
+    }[op];
   }
   function filterRows(ci, op, val) {
     if (!res || !D) return;
@@ -347,6 +364,86 @@
     if (r.dupKeys > r.top.length) $('keyOut').insertAdjacentHTML('beforeend', '<p class="note">The ' + r.top.length + ' keys used most are listed.</p>');
   });
 
+  /* ---- download rows: every matching row, written as CSV in the browser ---- */
+  const saveBlob = (name, parts) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(parts, { type: 'text/csv;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
+  const baseName = () => (D.name.replace(/\.[^.]+$/, '').replace(/ \(.*\)$/, '').replace(/[^\w.-]+/g, '_') || 'file');
+  $('rowsDown').addEventListener('click', async () => {
+    if (!res || !D || busy) return;
+    const f = filterFn(), parts = ['\uFEFF' + F.csvLine(res.cols.map(c => c.name))]; let n = 0;
+    busyOn(true, 'Writing the rows…');
+    try {
+      await pass(() => { }, b => {
+        let chunk = '';
+        for (let i = 0; i < b.n; i++) { const row = b.cols.map(c => c[i]); if (f && !f.test(row)) continue; chunk += F.csvLine(row.map(v => (typeof v === 'boolean' ? (v ? 'true' : 'false') : v))); n++; }
+        if (chunk) parts.push(chunk);
+      }, +cfg.limit || null);
+    } catch (e) { busyOn(false); $('status').innerHTML = S.msg('err', esc(e.message)); return; }
+    const stopped = stopReq; busyOn(false);
+    saveBlob(baseName() + (f ? '_filtered' : '_rows') + '.csv', parts);
+    $('rowNote').textContent = 'Downloaded ' + num(n) + ' row' + (n === 1 ? '' : 's') + (f ? ' where ' + f.text : '') + (stopped ? ' (stopped early)' : '') + '.';
+  });
+
+  /* ---- summarize ---- */
+  const isNumCol = c => ['integer', 'number', 'decimal'].indexOf(c.kind) >= 0 || /number/i.test(c.suggest);
+  function renderSum() {
+    sumG = sumG.filter(i => i < res.cols.length); sumM = sumM.filter(m => m.col == null || m.col < res.cols.length);
+    if (!sumM.length) sumM = [{ fn: 'count', col: null }];
+    if (sumM.length === 1 && sumM[0].fn === 'count' && !sumG.length) {   // a first guess: group by a short text column, sum a number column
+      const g = res.cols.find(c => !c.capped && c.distinct > 1 && c.distinct <= 50 && !isNumCol(c) && c.kind !== 'date' && c.kind !== 'datetime'), m = res.cols.find(c => isNumCol(c) && !c.unique && !/(^|[^a-z])(id|key|code|no|number)$/i.test(c.name));
+      if (g) sumG = [g.i]; if (m) sumM.push({ fn: 'sum', col: m.i });
+    }
+    $('sumGroup').innerHTML = res.cols.map(c => '<button type="button" class="chip" data-g="' + c.i + '" aria-pressed="' + (sumG.indexOf(c.i) >= 0) + '">' + esc(c.name) + '</button>').join('');
+    drawMeasures(); $('sumOut').innerHTML = ''; $('sumWrap').hidden = true; $('sumHead').hidden = true; sumRes = null;
+  }
+  function drawMeasures() {
+    $('sumMeasures').innerHTML = sumM.map((m, k) => '<div class="sumrow" data-m="' + k + '"><select data-mf aria-label="What to work out">' + F.MEASURES.map(x => '<option value="' + x[0] + '"' + (x[0] === m.fn ? ' selected' : '') + '>' + esc(x[1]) + '</option>').join('') + '</select>'
+      + (m.fn === 'count' ? '' : '<span class="muted small">of</span><select data-mc aria-label="Column">' + res.cols.map(c => '<option value="' + c.i + '"' + (c.i === m.col ? ' selected' : '') + '>' + esc(c.name) + '</option>').join('') + '</select>')
+      + (sumM.length > 1 ? '<button type="button" class="x" data-mx aria-label="Remove">×</button>' : '') + '</div>').join('');
+  }
+  $('sumGroup').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; const i = +b.dataset.g, k = sumG.indexOf(i); if (k >= 0) sumG.splice(k, 1); else sumG.push(i); b.setAttribute('aria-pressed', k < 0); });
+  $('sumMeasures').addEventListener('change', e => {
+    const row = e.target.closest('[data-m]'); if (!row || !res) return; const m = sumM[+row.dataset.m];
+    if (e.target.matches('[data-mf]')) { m.fn = e.target.value; if (m.fn === 'count') m.col = null; else if (m.col == null) { const c = (['sum', 'avg'].indexOf(m.fn) >= 0 && res.cols.find(isNumCol)) || res.cols[0]; m.col = c ? c.i : 0; } drawMeasures(); }
+    else if (e.target.matches('[data-mc]')) m.col = +e.target.value;
+  });
+  $('sumMeasures').addEventListener('click', e => { const b = e.target.closest('[data-mx]'); if (!b || !res) return; sumM.splice(+b.closest('[data-m]').dataset.m, 1); drawMeasures(); });
+  $('sumAdd').addEventListener('click', () => { if (!res) return; const c = res.cols.find(isNumCol) || res.cols[0]; sumM.push({ fn: c && isNumCol(c) ? 'sum' : 'filled', col: c ? c.i : 0 }); drawMeasures(); });
+  const mLabel = m => (F.MEASURES.find(x => x[0] === m.fn) || [0, m.fn])[1] + (m.col == null ? '' : ' of ' + res.cols[m.col].name);
+  let sumSort = { k: null, asc: false };
+  $('sumRun').addEventListener('click', async () => {
+    if (!res || !D || busy) return;
+    const f = $('sumFilter').checked ? filterFn() : null;
+    if ($('sumFilter').checked && !f) { $('sumOut').innerHTML = S.msg('warn', 'There is no filter in Step 2 yet. Set one there, or untick the box.'); return; }
+    const sm = F.summarize(sumG.slice(), sumM.map(m => Object.assign({}, m))); busyOn(true, 'Summarizing…');
+    try { await pass(() => { }, b => { if (!f) { sm.add(b); return; } const keep = []; for (let i = 0; i < b.n; i++) if (f.test(b.cols.map(c => c[i]))) keep.push(i); if (keep.length) sm.add({ n: keep.length, cols: b.cols.map(c => keep.map(i => c[i])) }); }, +cfg.limit || null); }
+    catch (e) { busyOn(false); $('sumOut').innerHTML = S.msg('err', esc(e.message)); return; }
+    const stopped = stopReq; busyOn(false);
+    const r = sm.finish(); sumRes = { r, heads: sumG.map(i => res.cols[i].name).concat(sumM.map(mLabel)), kinds: sumG.map(i => res.cols[i].kind).concat(sumM.map(m => (['count', 'filled', 'distinct', 'sum', 'avg'].indexOf(m.fn) >= 0 ? 'number' : m.col == null ? 'text' : res.cols[m.col].kind))), ng: sumG.length };
+    sumSort = { k: sumG.length < sumRes.heads.length ? sumG.length : 0, asc: false };
+    const m = [];
+    if (stopped) m.push(S.msg('warn', 'Stopped early: the totals cover only the rows read so far.'));
+    if (r.capped) m.push(S.msg('warn', 'More than ' + num(F.GROUP_MAX) + ' groups: ' + num(r.skipped) + ' rows in further groups were left out. Group by fewer columns.'));
+    if (r.notNum) m.push(S.msg('warn', num(r.notNum) + ' value' + (r.notNum > 1 ? 's' : '') + ' in a Sum or Average column ' + (r.notNum > 1 ? 'aren’t numbers and were' : 'isn’t a number and was') + ' left out (see Step 3).'));
+    $('sumOut').innerHTML = m.join('');
+    $('sumNote').textContent = num(r.groups.length) + ' group' + (r.groups.length === 1 ? '' : 's') + ' from ' + num(r.rows) + ' row' + (r.rows === 1 ? '' : 's') + (f ? ' where ' + f.text : '') + '.';
+    drawSum();
+  });
+  function sortedSum() {
+    const k = sumSort.k, g = sumRes.r.groups.slice(), val = x => (k < sumRes.ng ? x.key[k] : x.vals[k - sumRes.ng]);
+    g.sort((a, b) => { const x = val(a), y = val(b); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; const r2 = less(x, y) ? -1 : less(y, x) ? 1 : 0; return sumSort.asc ? r2 : -r2; });
+    return g;
+  }
+  const less = (a, b) => { const x = F.toNum(a), y = F.toNum(b); return x !== null && y !== null ? x < y : String(a) < String(b); };
+  const showVal = (v, kind) => (v == null ? null : typeof v === 'number' && kind === 'number' && !Number.isInteger(v) ? Math.round(v * 1e6) / 1e6 : v);
+  function drawSum() {
+    const rows = sortedSum(), shown = rows.slice(0, 1000);
+    $('sumTable').innerHTML = '<thead><tr>' + sumRes.heads.map((h, k) => '<th data-sk="' + k + '"' + (k === sumSort.k ? ' aria-sort="' + (sumSort.asc ? 'ascending' : 'descending') + '"' : '') + '>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>'
+      + shown.map(g => '<tr>' + g.key.concat(g.vals).map((v, k) => cell(showVal(v, sumRes.kinds[k]), sumRes.kinds[k])).join('') + '</tr>').join('') + '</tbody>';
+    $('sumWrap').hidden = false; $('sumHead').hidden = false;
+    if (rows.length > shown.length) $('sumNote').textContent += ' The first ' + num(shown.length) + ' are shown; the download has them all.';
+  }
+  $('sumTable').addEventListener('click', e => { const th = e.target.closest('[data-sk]'); if (!th || !sumRes) return; const k = +th.dataset.sk; sumSort = { k, asc: sumSort.k === k ? !sumSort.asc : k < sumRes.ng }; drawSum(); });
+
   /* ---- about the file ---- */
   const table = (headRow, rows) => '<div class="tablewrap"><table><thead><tr>' + headRow.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map(v => '<td class="mono">' + v + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
   const dl = pairs => '<dl class="kv">' + pairs.filter(p => p[1] !== '' && p[1] != null).map(p => '<dt>' + esc(p[0]) + '</dt><dd>' + p[1] + '</dd>').join('') + '</dl>';
@@ -394,6 +491,7 @@
   /* ---- copy and download ---- */
   S.wireCopy({
     summary: () => (res ? F.summaryText(res, { name: D.name, what: D.what }) : ''),
+    sumcsv: () => (sumRes ? { name: baseName() + '_summary.csv', text: '\uFEFF' + F.csvLine(sumRes.heads) + sortedSum().map(g => F.csvLine(g.key.concat(g.vals))).join('') } : null),
     colcsv: () => (res ? { name: (D.name.replace(/\.[^.]+$/, '').replace(/[^\w.-]+/g, '_') || 'file') + '_column_checks.csv', text: F.columnsCsv(res) } : null)
   });
 
@@ -431,8 +529,8 @@
   /* ---- example, clear ---- */
   function example() { const bytes = new TextEncoder().encode(window.DFR_EXAMPLE()); const d = csvData(bytesSrc('orders_example.csv', bytes)); d.example = true; setData(d); }
   function blank() {
-    D = null; res = null; st.example = false; $('exampleBanner').hidden = true; $('status').innerHTML = '';
-    ['secRows', 'secCheck', 'secKey', 'secAbout'].forEach(id => { $(id).hidden = true; });
+    D = null; res = null; sumRes = null; st.example = false; $('exampleBanner').hidden = true; $('status').innerHTML = '';
+    ['secRows', 'secCheck', 'secSum', 'secKey', 'secAbout'].forEach(id => { $(id).hidden = true; });
     document.querySelectorAll('[data-only="delta"],[data-only="tables"]').forEach(el => { el.hidden = true; });
   }
   $('startOwn').addEventListener('click', () => { blank(); store.set('blank', true); $('pickFile').click(); });

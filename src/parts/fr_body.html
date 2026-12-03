@@ -62,7 +62,9 @@
         <label class="lab inl">Show the first <input type="number" id="showN" min="1" max="10000" step="1" data-k="show"> rows</label>
         <label class="lab inl">Only rows where <select id="fCol" aria-label="Column to filter on"></select><select id="fOp" aria-label="How to filter"><option value="has">contains</option><option value="eq">is exactly</option><option value="empty">is empty or null</option><option value="filled">has a value</option><option value="spaces">has spaces at the ends</option></select><input type="text" id="fVal" class="plain" spellcheck="false" autocomplete="off" aria-label="Text to look for" placeholder="text"></label>
         <span class="muted small" id="rowNote"></span>
+        <button type="button" class="btn" id="rowsDown">Download these rows (.csv)</button>
       </div>
+      <p class="note" id="downNote">Download writes every row that matches the filter (or every row, with no filter), not only the ones shown. Rows to check in Step 1 still applies.</p>
       <div class="tablewrap gridwrap" id="gridWrap"><table class="grid" id="grid"></table></div>
     </div>
   </section>
@@ -86,11 +88,28 @@
     </div>
   </section>
 
-  <section class="step" aria-labelledby="s4" id="secKey" hidden>
+  <section class="step" aria-labelledby="s4" id="secSum" hidden>
     <div class="step-num">Step<b>4</b></div>
     <div class="step-body">
       <div class="step-head">
-        <h2 id="s4">Check a key</h2>
+        <h2 id="s4">Summarize</h2>
+        <p>Totals by group, worked out from every row, shown as a table you can sort and download. Pick the columns to group by (none gives one line for the whole file), then what to work out.</p>
+      </div>
+      <div><b class="small">Group by</b><div class="chips" id="sumGroup"></div></div>
+      <div><b class="small">Work out</b><div class="rowlist" id="sumMeasures"></div><button type="button" class="linkbtn" id="sumAdd">+ Add another</button></div>
+      <label class="chk"><input type="checkbox" id="sumFilter"> Only rows that match the filter in Step 2</label>
+      <div><button type="button" class="btn primary" id="sumRun">Summarize</button></div>
+      <div id="sumOut" class="msgs"></div>
+      <div class="out-head" id="sumHead" hidden><span class="muted small" id="sumNote"></span><span class="r"><button type="button" class="btn" data-save="sumcsv">Download the summary (.csv)</button></span></div>
+      <div class="tablewrap gridwrap" id="sumWrap" hidden><table class="grid sumtable" id="sumTable"></table></div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s5" id="secKey" hidden>
+    <div class="step-num">Step<b>5</b></div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2 id="s5">Check a key</h2>
         <p>Pick the column or columns that should identify a row (an order id, or customer and date). The page reads the file again and lists every key used more than once.</p>
       </div>
       <div class="chips" id="keyChips"></div>
@@ -100,11 +119,11 @@
     </div>
   </section>
 
-  <section class="step" aria-labelledby="s5" id="secAbout" hidden>
-    <div class="step-num">Step<b>5</b></div>
+  <section class="step" aria-labelledby="s6" id="secAbout" hidden>
+    <div class="step-num">Step<b>6</b></div>
     <div class="step-body">
       <div class="step-head">
-        <h2 id="s5">About the file</h2>
+        <h2 id="s6">About the file</h2>
         <p id="aboutLede">How the file is built.</p>
       </div>
       <div id="about"></div>
