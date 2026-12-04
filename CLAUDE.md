@@ -411,7 +411,9 @@ pandas, loaded from another server. So it is a notebook with no code over the `f
   `nbstepstest.js`.
 - Same spelling needs the whole column first: its first run only counts spellings (`learned`), the page stores the
   most used one per key in `c.map` and runs again. Anything above it changing clears the map.
-- Result (always last, not a step): the data after every step, row and column count, first 20 rows, Download .csv /
+- Result (last, not a step; owner, Dec 2026: "I only need a result if something is done... The results are the read
+  file"): shown only once a step changes the data (`shapedAbove(cells.length)`; before that `#resultCell` is an empty
+  hidden section and the read has no result consumer). The data after every step, row and column count, first 20 rows, Download .csv /
   .xlsx (all rows through every change step, `exportResult`), and "Check the result" (adds Check columns at the end).
   Show rows has no download any more; Summarize keeps its own.
 - Fix (Check columns): each finding `N.fixFor` knows has "Fix: <what>", plus "Fix all N shown". The fix goes right below
@@ -428,8 +430,11 @@ pandas, loaded from another server. So it is a notebook with no code over the `f
   A row clicked in a result opens a Show rows step (11 rows around it) right below that step.
 - The What next link to the script generator can't take the open file with it (pages can't pass a file); it reads
   "Clean every new file like this with a pandas script".
-- Example: a note, Show rows, Check columns, Summarize by Sales Region. Own file: Show rows and Check columns. Steps the
-  user changed stay when another file opens; untouched ones go back to the defaults. Only `dnb.cfg` (read options) is
+- Example: a note, Show rows, Summarize by Sales Region. Own file: Show rows. No Check columns by default (owner, Dec 2026:
+  the side panel's Profiles cover it); Profiles has "Check columns and fix what it finds", which adds the step (before
+  any change step). A new file (or another Delta table in the folder) starts clean: every step, fix and change goes
+  (owner: "when I load a new file, previous entries/fixes/changes should be auto cleared"); another sheet or Delta
+  version of the same file keeps the steps (`reopen`). Only `dnb.cfg` (read options) is
   saved (and the side panel's tab and hidden state), never the steps (they hold filter values). No saved-work bar (nothing to save; the exception to `S.jobs`).
   Check: `nbpagetest.js` (the side panel at wide and narrow sizes, Fix all, the Result and its downloads, a lookup; with Python: Parquet, Delta, and the Excel
   workbooks from `xlsx_make.py`, downloads read by openpyxl).
