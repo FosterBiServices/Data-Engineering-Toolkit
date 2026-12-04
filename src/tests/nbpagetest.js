@@ -22,10 +22,13 @@ let fails = 0, cells0; const ok = (c, m) => { if (!c) { fails++; console.log('FA
   const add = async (at, type) => { await page.click('.adder[data-at="' + at + '"] .addbtn'); await page.click('.adder[data-at="' + at + '"] [data-add="' + type + '"]'); await idle(); };
   await idle();
 
-  ok(JSON.stringify(await titles()) === '["Note","Show rows","Check columns","Summarize"]', 'example opens with its four steps');
+  ok(JSON.stringify(await titles()) === '["Note","Show rows","Summarize"]', 'example opens with its three steps, no Check columns');
   ok((await cell(1).locator('tbody tr').count()) === 10, 'Show rows: 10 rows');
-  ok(/High 2/.test(await outText(2)) && /Show all 19 findings/.test(await outText(2)), 'Check columns: findings, the first few shown');
-  ok(/13 groups from 242 rows/.test(await outText(3)), 'Summarize: 13 regions');
+  ok(/13 groups from 242 rows/.test(await outText(2)), 'Summarize: 13 regions');
+  ok(!(await page.isVisible('#resultCell')), 'no Result while nothing changes the data');
+  await page.click('#tab-prof'); await page.click('#sidePane [data-act=checkstep]'); await idle();
+  ok(JSON.stringify(await titles()) === '["Note","Show rows","Summarize","Check columns"]' && !(await page.isVisible('#resultCell')), 'Profiles: Check columns added at the end, still no Result');
+  await cell(3).locator('[data-act=del]').click(); await page.click('#tab-schema');
 
   // the side panel beside the steps on a wide screen: schema, profiles, the file
   ok(await page.isVisible('#side') && !(await page.isVisible('#sideBtn')), 'side panel shown on a wide screen');
@@ -49,6 +52,9 @@ let fails = 0, cells0; const ok = (c, m) => { if (!c) { fails++; console.log('FA
   await page.click('#sideBtn'); ok(await page.$eval('#side', e => e.classList.contains('drawer') && getComputedStyle(e).position === 'fixed'), 'narrow screen: a drawer over the page');
   await page.mouse.click(880, 400); ok(!(await page.isVisible('#side')), 'a click beside the drawer closes it');
   await page.setViewportSize({ width: 1200, height: 900 }); await page.waitForTimeout(100);
+
+  await add(2, 'check');
+  ok(/High 2/.test(await outText(2)) && /Show all 19 findings/.test(await outText(2)), 'Check columns: findings, the first few shown');
 
   // a row in a finding opens it in a Show rows step right below
   await cell(2).locator('[data-row="183"]').first().click(); await idle();
@@ -120,12 +126,12 @@ let fails = 0, cells0; const ok = (c, m) => { if (!c) { fails++; console.log('FA
   await idle();
   ok(JSON.stringify(await titles()) === '["Note","Show rows","Check columns","Check a key","Summarize"]', 'fix steps removed');
 
-  // another file keeps steps that were changed, and says what doesn't fit
+  // another file starts clean: the steps, fixes and changes made for this one go
   await add(1, 'filter');
   await cell(1).locator('select[data-f=col]').selectOption('Status'); await cell(1).locator('input[data-f=val]').fill('Open'); await idle();
   await page.setInputFiles('#pickFile', csvFile); await idle();
   ok(/customers\.csv/.test(await page.textContent('#fcName')) && /5,000 rows/.test(await page.textContent('#fcMeta')), 'CSV opened: 5,000 rows');
-  ok(/no column “Status”/.test(await outText(1)) && /can’t run yet/.test(await outText(2)), 'kept steps: the filter names the missing column, the steps below wait');
+  ok(JSON.stringify(await titles()) === '["Show rows"]' && !(await page.isVisible('#resultCell')), 'a new file starts clean: just Show rows, no Result');
 
   // clear, then a CSV from nothing gets the plain steps
   await page.click('#clearEntries'); await page.click('#clearYes');
@@ -133,7 +139,9 @@ let fails = 0, cells0; const ok = (c, m) => { if (!c) { fails++; console.log('FA
   await page.reload(); await page.waitForTimeout(300);
   ok(await page.isVisible('#empty'), 'after clearing, a reload stays empty');
   await page.setInputFiles('#pickFile', csvFile); await idle();
-  ok(JSON.stringify(await titles()) === '["Show rows","Check columns"]' && /joined.*Dates in more than one format/.test(await outText(1)), 'own CSV: Show rows and Check columns');
+  ok(JSON.stringify(await titles()) === '["Show rows"]' && !(await page.isVisible('#resultCell')), 'own CSV: just Show rows, no Result');
+  await add(1, 'check');
+  ok(/joined.*Dates in more than one format/.test(await outText(1)), 'Check columns on the CSV');
   await add(2, 'sum'); await cell(2).locator('[data-chip=group][data-name="joined"]').click(); await idle();
   ok(/groups? from 5,000 rows/.test(await outText(2)), 'Summarize on the CSV');
 
@@ -153,7 +161,7 @@ let fails = 0, cells0; const ok = (c, m) => { if (!c) { fails++; console.log('FA
     await page.click('#clearEntries'); await page.click('#clearYes');
     await page.setInputFiles('#pickFolder', path.join(dir, 'delta', 'orders_plain')); await idle();
     ok(/Delta table, version \d+.*162 rows/.test(await page.textContent('#fcMeta')), 'Delta latest: 162 rows');
-    await add(2, 'about'); await page.waitForFunction(() => /DELETE/.test(document.querySelector('#cells').textContent));
+    await add(1, 'about'); await page.waitForFunction(() => /DELETE/.test(document.querySelector('#cells').textContent));
     ok(true, 'About the file: Delta history');
     await page.selectOption('#deltaVersion', '0'); await idle();
     ok(/version 0.*150 rows/.test(await page.textContent('#fcMeta')), 'Delta version 0: 150 rows');
@@ -165,6 +173,7 @@ let fails = 0, cells0; const ok = (c, m) => { if (!c) { fails++; console.log('FA
     await page.setInputFiles('#pickFile', path.join(xdir, 'orders.xlsx')); await idle();
     ok(/Orders.*43 rows · 10 columns/.test(await page.textContent('#fcMeta')), 'xlsx opened on its first sheet: ' + await page.textContent('#fcMeta'));
     ok(await page.isVisible('#xlSheet') && /Old \(hidden\)/.test(await page.textContent('#xlSheet')), 'sheet list, hidden sheet marked');
+    await add(1, 'check');
     ok(/Values outside the named columns/.test(await outText(1)) && /Formulas with no saved result/.test(await outText(1)), 'xlsx findings');
     ok(/Avery Stone/.test(await outText(0)) && /2026-01-02/.test(await outText(0)), 'xlsx rows, dates as text');
     await page.selectOption('#xlSheet', '1'); await idle();

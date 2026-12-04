@@ -3316,7 +3316,7 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
     document.querySelectorAll('[data-only]').forEach(el => { const k = el.dataset.only.split(' '); if (k[0] !== 'delta' && k[0] !== 'tables') el.hidden = k.indexOf(d.kind) < 0; });
     if (d.kind !== 'delta') { $('deltaVersion').closest('[data-only]').hidden = true; $('deltaTable').closest('[data-only]').hidden = true; }
     $('deltaOpts').hidden = d.kind !== 'delta' && d.kind !== 'xlsx';
-    if (!touched || !cells.length) cells = defaults(!!d.example);
+    cells = defaults(!!d.example); touched = false;   // a new file starts clean (owner, Dec 2026); another sheet or Delta version keeps the steps (reopen)
     clearFrom(0);
     drawCard(); renderAll(); runSoon(0);
   }
@@ -3341,11 +3341,11 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
   const newCell = (type, o) => Object.assign({ id: ++seq, type, out: null, err: null, fold: false }, DEF(type).blank(), o || {});
   function defaults(example) {
     if (example) return [
-      newCell('note', { text: 'An example orders file with a few problems put in it. Each step works on what the steps above it leave; change one and it runs again. Select Fix on a finding to add a step that fixes it, and add more with + Add step. The Result at the bottom is the data after every step, ready to download.', edit: false }),
-      newCell('rows', { n: 10 }), newCell('check'),
+      newCell('note', { text: 'An example orders file with a few problems put in it. The side panel has its schema and a profile of every column. Each step works on what the steps above it leave; change one and it runs again. Add steps with + Add step: Check columns finds problems and fixes them, and once a step changes the data the Result at the bottom shows it, ready to download.', edit: false }),
+      newCell('rows', { n: 10 }),
       newCell('sum', { group: ['Sales Region'], m: [{ fn: 'count', col: '' }, { fn: 'sum', col: 'Amount' }] })
     ];
-    return [newCell('rows'), newCell('check')];
+    return [newCell('rows')];
   }
   /* the columns a step sees: the file's, through every change step above it */
   const baseCols = () => (base ? base.names.map((name, i) => ({ name, kind: base.kinds[i], src: i })) : []);
@@ -3418,7 +3418,7 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
       if (c.type === 'check' && fresh && !shapedAbove(k)) { out.push({ k, base: true }); continue; }
       try { const cons = consumer(c, cols, k); if (cons) out.push({ k, use: true, cons }); } catch (e) { c.err = e.message; }
     }
-    if (!result.out) out.push({ k: cells.length, use: true, result: true, cons: resultCons(cols) });
+    if (!result.out && shapedAbove(cells.length)) out.push({ k: cells.length, use: true, result: true, cons: resultCons(cols) });
     return out;
   }
   function quick() {   // steps that need no reading
@@ -3634,7 +3634,9 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
     if (o.prev && o.prev.length) m.push('<p class="note">The first rows after this step:</p>' + gridHtml(o.prev, o.cols));
     return m.join('');
   }
+  /* the Result: only once a step changes the data (before that it would just be the file) */
   function resultHtml() {
+    if (!D || !shapedAbove(cells.length)) return '<section class="cell resultcell" id="resultCell" aria-label="Result" hidden></section>';
     const r = result, n = cells.filter(c => isCh(c.type)).length;
     let body;
     if (r.err) body = S.msg('err', esc(r.err));
@@ -3642,7 +3644,7 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
     else {
       const o = r.out;
       body = (o.partial ? S.msg('warn', 'Stopped early: this covers only the rows read before Stop.') : '')
-        + '<div class="outbar"><span class="muted small">' + plural(o.n, 'row') + ', ' + plural(o.cols.length, 'column') + (n ? ' after ' + plural(n, 'change step') : ', as in the file: add a step that changes the data and this follows it') + '.' + (o.rows.length < o.n ? ' The first ' + num(o.rows.length) + ' are shown.' : '') + '</span>'
+        + '<div class="outbar"><span class="muted small">' + plural(o.n, 'row') + ', ' + plural(o.cols.length, 'column') + ' after ' + plural(n, 'change step') + '.' + (o.rows.length < o.n ? ' The first ' + num(o.rows.length) + ' are shown.' : '') + '</span>'
         + '<span class="dl"><span class="muted small">Download all</span><button type="button" class="btn" data-act="dlres" data-fmt="csv">.csv</button><button type="button" class="btn" data-act="dlres" data-fmt="xlsx">.xlsx</button><button type="button" class="btn" data-act="checkres">Check the result</button></span></div>'
         + (o.rows.length ? gridHtml(o.rows, o.cols) : '<p class="note">No rows are left.</p>');
     }
@@ -3904,7 +3906,7 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
     if (!res) return '<p class="side-note">' + (busy ? 'Profiles appear once the whole file has been read.' : 'No profile yet.') + '</p>';
     const shown = res.cols.filter(x => hits(x.name));
     return '<p class="side-note">The file as read, before any step: ' + plural(res.rows, 'row') + (res.limited ? ' (the first only)' : '') + ', ' + plural(res.dupRows, 'exact duplicate row') + '. Select a column for its values.</p>'
-      + '<ul class="side-list prof">' + shown.map(x => {
+      + '<p><button type="button" class="btn" data-act="checkstep">Check columns and fix what it finds</button></p><ul class="side-list prof">' + shown.map(x => {
         const miss = x.rows ? x.missing / x.rows : 0, fl = x.findings, worst = fl.some(f => f.level === 'high') ? 'high' : fl.some(f => f.level === 'medium') ? 'medium' : 'low', op = !!side.open[x.i];
         return '<li' + (op ? ' class="open"' : '') + '><button type="button" class="pc" data-pc="' + x.i + '" aria-expanded="' + op + '"><span class="car" aria-hidden="true">' + (op ? '▾' : '▸') + '</span><span class="nm" title="' + esc(x.name) + '">' + esc(x.name) + '</span>' + (fl.length ? '<span class="pill ' + worst + '" title="' + plural(fl.length, 'finding') + '">' + fl.length + '</span>' : '')
           + '<span class="ss">' + esc(x.kind === 'text' && !D.typed ? x.suggest.toLowerCase() : KL(x.kind)) + ' · ' + (x.capped ? 'over ' : '') + num(x.distinct) + ' distinct' + (x.unique ? ' · unique' : '') + ' · ' + F.pct(miss) + ' missing</span><span class="mbar"><i style="width:' + Math.round(miss * 100) + '%"></i></span></button>'
@@ -3955,6 +3957,12 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
     if (pc) { const i = +pc.dataset.pc; side.open[i] = !side.open[i]; drawSide(); const nb = $('sidePane').querySelector('[data-pc="' + i + '"]'); if (nb) nb.focus(); return; }
     const row = e.target.closest('[data-row]');
     if (row) { if (!WIDE.matches) showSide(false); goRow(-1, +row.dataset.row); return; }
+    if (e.target.closest('[data-act=checkstep]')) {
+      let k = cells.findIndex(c => c.type === 'check' && !shapedAbove(cells.indexOf(c))); if (k < 0) { k = cells.findIndex(c => isCh(c.type)); if (k < 0) k = cells.length; insert(k, 'check'); }
+      if (!WIDE.matches) showSide(false);
+      const id = cells[k].id; setTimeout(() => { const el = document.querySelector('.cell[data-id="' + id + '"]'); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
+      return;
+    }
     if (e.target.closest('[data-act=aboutstep]')) {
       let k = cells.findIndex(c => c.type === 'about'); if (k < 0) { insert(0, 'about'); k = 0; }
       if (!WIDE.matches) showSide(false);
