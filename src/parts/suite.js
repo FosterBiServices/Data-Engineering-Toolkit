@@ -261,6 +261,8 @@
     S.$('clearYes').addEventListener('click', () => { open(false); cfg.onClear(); if (done) done.hidden = false; });
     const all = S.$('clearAllPages');
     if (all) all.addEventListener('click', () => { open(false); S.clearAll(); cfg.onClear(); if (done) { done.hidden = false; done.textContent = 'Every page of the toolkit was cleared.'; } });
+    /* the message goes as soon as something new is entered */
+    if (done) ['input', 'change'].forEach(ev => document.addEventListener(ev, () => { done.hidden = true; }));
   };
 
   /* ---- example handling: the first entry of your own replaces the whole example ----

@@ -136,6 +136,10 @@ let fails = 0, cells0; const ok = (c, m) => { if (!c) { fails++; console.log('FA
   // clear, then a CSV from nothing gets the plain steps
   await page.click('#clearEntries'); await page.click('#clearYes');
   ok(await page.isVisible('#empty') && (await page.locator('#cells .cell').count()) === 0, 'Clear entries: empty page');
+  ok(await page.isVisible('#clearDone'), 'Clear entries: says Cleared');
+  await page.setInputFiles('#pickFile', csvFile); await idle();
+  ok(!(await page.isVisible('#clearDone')), 'opening a file hides the Cleared message');
+  await page.click('#clearEntries'); await page.click('#clearYes');
   await page.reload(); await page.waitForTimeout(300);
   ok(await page.isVisible('#empty'), 'after clearing, a reload stays empty');
   await page.setInputFiles('#pickFile', csvFile); await idle();
