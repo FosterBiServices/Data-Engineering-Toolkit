@@ -318,6 +318,8 @@ textarea.edit{font-family:var(--sans);font-size:14px;line-height:1.55;min-height
 @media (max-width:520px){.brandbar{flex-wrap:wrap}.clear-btn{margin-left:0}}
 
 /* ---------- Data Engineering Toolkit additions ---------- */
+/* PC first (owner, Dec 2026): pages use more of a wide screen; they still fit a phone without scrolling sideways */
+.wrap{max-width:1320px}
 .suite-nav{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:-8px}
 .suite-nav a.home{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px}
 .suite-nav a.home:hover{border-color:var(--accent);background:var(--accent-soft)}
@@ -675,6 +677,44 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
 .cell.resultcell{border-color:var(--accent);border-width:2px}
 .cell.resultcell .cno{font-size:16px;font-weight:700;color:var(--accent)}
 .cell.resultcell .cell-title{cursor:default}
+
+/* Data Notebook, PC first: a side panel (schema, column profiles, the file's details) beside the steps */
+.nbwrap{max-width:1840px;padding-inline:24px}
+.nbgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 18px;align-items:start}
+.nbgrid.withside{grid-template-columns:320px minmax(0,1fr)}
+.nbmain{display:flex;flex-direction:column;gap:14px;min-width:0}
+.side{position:sticky;top:10px;max-height:calc(100vh - 20px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13.5px}
+.side-head{display:flex;align-items:flex-end;gap:4px;border-bottom:1px solid var(--line);padding:4px 6px 0}
+.side-tabs{display:flex;gap:2px;flex:1;min-width:0}
+.side-tabs button{border:0;border-bottom:2px solid transparent;background:none;padding:8px 10px 7px;font-weight:600;font-size:13.5px;color:var(--muted);border-radius:6px 6px 0 0}
+.side-tabs button:hover{color:var(--ink);background:var(--surface-2)}
+.side-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--gold)}
+.side-x{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;width:30px;height:30px;border-radius:6px;margin-bottom:3px;padding:0}
+.side-x:hover{background:var(--surface-2);color:var(--ink)}
+.side-find{padding:8px 10px 4px}
+.side-find input{width:100%;font-family:var(--sans);font-size:13.5px;color:var(--ink);background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:6px 9px}
+.side-pane{flex:1;min-height:0;overflow:auto;padding:6px 10px 14px;display:flex;flex-direction:column;gap:10px}
+.side-pane h4{font-size:12px;margin:4px 0 0;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.side-pane dl.kv{font-size:13px}
+.side-note{font-size:12.5px;color:var(--muted)}
+.side-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.side-list>li{border-bottom:1px solid var(--line);min-width:0}
+.side-list>li:last-child{border-bottom:0}
+.side-list.schema li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:5px 2px}
+.side-list .nm{font-family:var(--mono);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.side-list .ty{font-size:12px;color:var(--accent);white-space:nowrap}
+.side-list .ss{grid-column:1/-1;font-size:11.5px;color:var(--muted)}
+.side-list.prof .pc{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:1px 8px;align-items:center;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:6px 4px;border-radius:6px}
+.side-list.prof .pc:hover{background:var(--surface-2)}
+.side-list.prof .pc .car{font-size:10px;color:var(--muted)}
+.side-list.prof .pc .ss,.side-list.prof .pc .mbar{grid-column:2/-1}
+.side-list.prof .pc .pill{font-size:11px;padding:0 7px}
+.side-list.prof .pc .mbar{margin-top:1px}
+.side-list.prof .cdetail{grid-template-columns:minmax(0,1fr);gap:10px;padding:4px 4px 12px}
+.side-list.prof .finds li{border-bottom:1px solid var(--line);padding:6px 8px}
+.side.drawer{position:fixed;left:0;top:0;bottom:0;z-index:40;width:min(340px,92vw);max-height:none;border-radius:0 10px 10px 0;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+@media (min-width:1100px){.nbgrid.withside .filecard{top:0}}
+@media (max-width:640px){.nbwrap{padding-inline:12px}}
 </style>
 </head>
 <body>
@@ -699,7 +739,8 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
       <li><b>ADF Pipeline Generator</b> moves the data: from a database table or landed files into a database table or the raw zone, with a watermark, a run log and a failure path. It can then run your notebooks, passing each one <span class="mono">batch_id</span> and the path it landed.</li>
       <li><b>Python Notebook Generator</b> writes those notebooks: bronze lands the files, silver cleans and merges them, gold aggregates for reporting. Each returns its row counts to ADF.</li>
       <li><b>Python Script Generator</b> is for work outside the pipeline: a pandas script or Jupyter notebook that cleans and checks one file on your own computer.</li>
-      <li>All three are safe to rerun, and keep bad data visible (a quarantine folder or table, or a rejected-rows file) and never drop it silently.</li>
+      <li><b>Data Notebook</b> opens a file or Delta table in your browser to look into the data: its schema, a profile of every column, the rows. Fix what it finds there and download the result.</li>
+      <li>The three generators are safe to rerun, and keep bad data visible (a quarantine folder or table, or a rejected-rows file) and never drop it silently.</li>
     </ul>
   </section>
 

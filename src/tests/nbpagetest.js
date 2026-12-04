@@ -27,6 +27,29 @@ let fails = 0, cells0; const ok = (c, m) => { if (!c) { fails++; console.log('FA
   ok(/High 2/.test(await outText(2)) && /Show all 19 findings/.test(await outText(2)), 'Check columns: findings, the first few shown');
   ok(/13 groups from 242 rows/.test(await outText(3)), 'Summarize: 13 regions');
 
+  // the side panel beside the steps on a wide screen: schema, profiles, the file
+  ok(await page.isVisible('#side') && !(await page.isVisible('#sideBtn')), 'side panel shown on a wide screen');
+  ok((await page.locator('#sidePane .schema li').count()) === 8 && /Order ID\s*whole number/.test(await page.textContent('#sidePane')), 'Schema: 8 columns with types');
+  await page.fill('#sideQ', 'order'); ok((await page.locator('#sidePane .schema li').count()) === 2, 'find a column: 2 match "order"');
+  await page.click('#tab-prof'); ok((await page.locator('#sidePane .pc').count()) === 2, 'Profiles keep the search');
+  await page.fill('#sideQ', ''); ok((await page.locator('#sidePane .pc').count()) === 8 && /242 rows/.test(await page.textContent('#sidePane')), 'Profiles: 8 columns of 242 rows');
+  await page.click('#sidePane [data-pc="5"]');
+  ok(/Most common values/.test(await page.textContent('#sidePane')) && /North/.test(await page.textContent('#sidePane')), 'a profile opens with its values');
+  await page.click('#tab-file'); ok(/Encoding\s*UTF-8/.test(await page.textContent('#sidePane')) && !(await page.isVisible('#sideQ')), 'File: how it was read');
+  await page.click('#sidePane [data-act=aboutstep]'); await idle();
+  ok((await titles())[0] === 'About the file', 'File: everything as a step, at the top');
+  await cell(0).locator('[data-act=del]').click(); await idle();
+  await page.click('#sideClose'); ok(!(await page.isVisible('#side')) && await page.isVisible('#sideBtn'), 'panel hidden, its button shown');
+  await page.reload(); await idle();
+  ok(!(await page.isVisible('#side')) && await page.isVisible('#sideBtn'), 'hidden stays hidden after a reload');
+  await page.click('#sideBtn'); ok(await page.isVisible('#side') && /Most common|Show everything|Find a column/.test(await page.textContent('#side')) && (await page.$eval('[data-tab=file]', b => b.getAttribute('aria-selected'))) === 'true', 'shown again on the tab last used');
+  await page.click('#tab-schema');
+  await page.setViewportSize({ width: 900, height: 800 }); await page.waitForTimeout(100);
+  ok(!(await page.isVisible('#side')) && await page.isVisible('#sideBtn'), 'narrow screen: panel closed, button shown');
+  await page.click('#sideBtn'); ok(await page.$eval('#side', e => e.classList.contains('drawer') && getComputedStyle(e).position === 'fixed'), 'narrow screen: a drawer over the page');
+  await page.mouse.click(880, 400); ok(!(await page.isVisible('#side')), 'a click beside the drawer closes it');
+  await page.setViewportSize({ width: 1200, height: 900 }); await page.waitForTimeout(100);
+
   // a row in a finding opens it in a Show rows step right below
   await cell(2).locator('[data-row="183"]').first().click(); await idle();
   ok((await titles())[3] === 'Show rows' && /6181/.test(await cell(3).locator('tr.hit').textContent()), 'row 183 shown below the finding');
@@ -125,6 +148,8 @@ let fails = 0, cells0; const ok = (c, m) => { if (!c) { fails++; console.log('FA
   if (py) {
     await page.setInputFiles('#pickFile', path.join(dir, 'zstd_v2.0.parquet')); await idle();
     ok(/3,000 rows · 18 columns/.test(await page.textContent('#fcMeta')), 'Parquet (Zstandard) opened');
+    ok((await page.locator('#sidePane .schema li').count()) === 18 && /(INT64|BYTE_ARRAY|DOUBLE).*(nullable|required)/.test(await page.textContent('#sidePane')), 'Schema: Parquet stored types');
+    await page.click('#tab-file'); ok(/From the footer[\s\S]*ZSTD/i.test(await page.textContent('#sidePane')), 'File: the footer, Zstandard'); await page.click('#tab-schema');
     await page.click('#clearEntries'); await page.click('#clearYes');
     await page.setInputFiles('#pickFolder', path.join(dir, 'delta', 'orders_plain')); await idle();
     ok(/Delta table, version \d+.*162 rows/.test(await page.textContent('#fcMeta')), 'Delta latest: 162 rows');

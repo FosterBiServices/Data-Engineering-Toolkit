@@ -19,7 +19,8 @@
       <li><b>ADF Pipeline Generator</b> moves the data: from a database table or landed files into a database table or the raw zone, with a watermark, a run log and a failure path. It can then run your notebooks, passing each one <span class="mono">batch_id</span> and the path it landed.</li>
       <li><b>Python Notebook Generator</b> writes those notebooks: bronze lands the files, silver cleans and merges them, gold aggregates for reporting. Each returns its row counts to ADF.</li>
       <li><b>Python Script Generator</b> is for work outside the pipeline: a pandas script or Jupyter notebook that cleans and checks one file on your own computer.</li>
-      <li>All three are safe to rerun, and keep bad data visible (a quarantine folder or table, or a rejected-rows file) and never drop it silently.</li>
+      <li><b>Data Notebook</b> opens a file or Delta table in your browser to look into the data: its schema, a profile of every column, the rows. Fix what it finds there and download the result.</li>
+      <li>The three generators are safe to rerun, and keep bad data visible (a quarantine folder or table, or a rejected-rows file) and never drop it silently.</li>
     </ul>
   </section>
 

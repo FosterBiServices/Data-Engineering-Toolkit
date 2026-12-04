@@ -167,15 +167,16 @@
   function drawCard() {
     $('empty').hidden = !!D; $('runAll').hidden = !D;
     $('exampleBanner').hidden = !(D && D.example);
-    if (!D) { $('fcName').textContent = 'No file open'; $('fcMeta').textContent = 'Open a CSV, a Parquet file or a Delta table folder, or drop one anywhere on the page.'; return; }
+    if (!D) { $('fcName').textContent = 'No file open'; $('fcMeta').textContent = 'Open a CSV, an Excel workbook, a Parquet file or a Delta table folder, or drop one anywhere on the page.'; drawSide(); return; }
     $('fcName').textContent = D.name;
     const m = [D.what + (D.kind === 'delta' ? ', version ' + D.version : D.kind === 'xlsx' ? ', sheet “' + D.book.sheets[D.sheet].name + '”' : ''), fmtBytes(D.size)];
     if (res) { m.push(plural(res.rows, 'row') + (res.limited ? ' (the first ' + num(res.rows) + ' only)' : '')); m.push(plural(res.cols.length, 'column')); if (D.kind === 'delta' && D.deleted) m.push(num(D.deleted) + ' deleted rows left out'); m.push('read in ' + (res.ms / 1000).toFixed(1) + ' s'); }
     $('fcMeta').textContent = m.join(' · ');
+    drawSide();
   }
   function setData(d) {
     if (busy) { interrupt = true; stopReq = true; }
-    D = d; res = null; base = null; $('status').innerHTML = '';
+    D = d; res = null; base = null; side.open = {}; $('status').innerHTML = '';
     document.querySelectorAll('[data-only]').forEach(el => { const k = el.dataset.only.split(' '); if (k[0] !== 'delta' && k[0] !== 'tables') el.hidden = k.indexOf(d.kind) < 0; });
     if (d.kind !== 'delta') { $('deltaVersion').closest('[data-only]').hidden = true; $('deltaTable').closest('[data-only]').hidden = true; }
     $('deltaOpts').hidden = d.kind !== 'delta' && d.kind !== 'xlsx';
@@ -305,7 +306,7 @@
       const extra = await D.read({
         limit: +cfg.limit || null,
         progress: f => { frac = f; },
-        onHeader: (names, kinds) => { if (fresh) { base = { names, kinds }; prof = F.profiler(names, kinds, { preview: 0 }); P = plan(true); } },
+        onHeader: (names, kinds) => { if (fresh) { base = { names, kinds }; prof = F.profiler(names, kinds, { preview: 0 }); P = plan(true); drawSide(); } },
         onBatch: async raw => {
           const start = seen; seen += raw.n;
           if (prof) prof.add(raw);
@@ -680,18 +681,28 @@
   }
   const table = (headRow, rows) => '<div class="tablewrap"><table><thead><tr>' + headRow.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map(v => '<td class="mono">' + v + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
   const dl = pairs => '<dl class="kv">' + pairs.filter(p => p[1] !== '' && p[1] != null).map(p => '<dt>' + esc(p[0]) + '</dt><dd>' + p[1] + '</dd>').join('') + '</dl>';
+  /* what the file says about itself, as label/value pairs (the About step and the side panel's File tab) */
+  function kindPairs() {
+    if (D.kind === 'csv') { const I = D.csv || {}; return [['Encoding', esc(I.encoding)], ['Byte order mark', I.bom ? 'yes' : 'no'], ['Separator', esc(({ ',': 'comma', ';': 'semicolon', '\t': 'tab', '|': 'pipe' })[I.sep] || I.sep)], ['Line endings', esc(I.lineEnd)], ['Lines', num(I.lines || 0)], ['Rows (without the header)', num(I.rows || 0)], ['Rows with the wrong number of fields', num(I.raggedCount || 0)], ['Values over more than one line', num(I.multiline || 0)], ['Blank lines skipped', num(I.blankLines || 0)]]; }
+    if (D.kind === 'parquet' || D.kind === 'pqfolder') {
+      const m = D.kind === 'parquet' ? D.meta : D.metas && D.metas[0]; if (!m) return [];
+      const codecs = new Set(), encs = new Set(); m.rowGroups.forEach(g => g.cols.forEach(x => { codecs.add(window.DFR_ZIP.CODECS[x.codec] || x.codec); x.encodings.forEach(e => encs.add(R.ENCODINGS[e] || e)); }));
+      return [['Written by', esc(m.createdBy)], ['Format version', esc(m.version)], ['Rows', num(m.rows)], ['Row groups', num(m.rowGroups.length)], ['Compression', esc(Array.from(codecs).join(', '))], ['Encodings', esc(Array.from(encs).join(', '))], ['Footer size', fmtBytes(m.footer)]].concat(D.kind === 'pqfolder' ? [['Files', esc(D.files.length + ' (' + fmtBytes(D.size) + ')')]] : []);
+    }
+    if (D.kind === 'xlsx') { const I = D.xl || {}, b = D.book; return [['Sheet read', esc(I.sheet || '')], ['Used range', esc(I.dimension || 'not given')], ['Column names', cfg.header ? (I.headerRow ? 'row ' + num(I.headerRow) : 'none found') : 'none (columns named A, B, C…)'], ['Rows with values above them', num(I.aboveHeader || 0)], ['Rows (without the header)', num(I.rows || 0)], ['Blank rows skipped', num(I.blankRows || 0)], ['Cells read as dates or times', num(I.dateCells || 0)], ['Formulas', num(I.formulas || 0) + (I.noValue ? ' (' + num(I.noValue) + ' with no saved result)' : '')], ['Merged areas', num(I.merged || 0)], ['Date system', b.d1904 ? '1904 (older Mac workbooks)' : '1900']]; }
+    if (D.kind === 'delta' && D.snap) { const s = D.snap, d = D.delta; return [['Version shown', esc(s.version + (s.version === d.latest ? ' (latest)' : ' of ' + d.latest))], ['Data files', num(s.adds.length) + ' (' + fmtBytes(s.adds.reduce((a, x) => a + (+x.size || 0), 0)) + ')'], ['Partitioned by', esc((s.partitionColumns || []).join(', ') || 'not partitioned')], ['Column mapping', esc((s.config || {})['delta.columnMapping.mode'] || 'none')], ['Deletion vectors', num(s.adds.filter(a => a.deletionVector).length) + ' file(s), ' + num(D.deleted || 0) + ' rows deleted'], ['Reader version', esc((s.protocol.minReaderVersion || '') + (s.protocol.readerFeatures && s.protocol.readerFeatures.length ? ' (' + s.protocol.readerFeatures.join(', ') + ')' : ''))], ['Read from', s.fromCheckpoint != null ? 'checkpoint ' + s.fromCheckpoint + ' and the log after it' : 'the log from version 0']]; }
+    return [];
+  }
   function aboutOut(c) {
     const box = [];
     if (D.kind === 'csv') {
-      const I = D.csv || {};
       box.push('<p class="note">How the page read this text file. If the columns look wrong, change the separator or encoding in Read options.</p>');
-      box.push(dl([['Encoding', esc(I.encoding)], ['Byte order mark', I.bom ? 'yes' : 'no'], ['Separator', esc(({ ',': 'comma', ';': 'semicolon', '\t': 'tab', '|': 'pipe' })[I.sep] || I.sep)], ['Line endings', esc(I.lineEnd)], ['Lines', num(I.lines || 0)], ['Rows (without the header)', num(I.rows || 0)], ['Rows with the wrong number of fields', num(I.raggedCount || 0)], ['Values over more than one line', num(I.multiline || 0)], ['Blank lines skipped', num(I.blankLines || 0)]]));
+      box.push(dl(kindPairs()));
     } else if (D.kind === 'parquet' || D.kind === 'pqfolder') {
       const m = D.kind === 'parquet' ? D.meta : D.metas && D.metas[0];
       box.push('<p class="note">' + (D.kind === 'parquet' ? 'What the file says about itself, from its footer.' : 'Read from the first of ' + D.files.length + ' files.') + '</p>');
       if (m) {
-        const codecs = new Set(), encs = new Set(); m.rowGroups.forEach(g => g.cols.forEach(x => { codecs.add(window.DFR_ZIP.CODECS[x.codec] || x.codec); x.encodings.forEach(e => encs.add(R.ENCODINGS[e] || e)); }));
-        box.push(dl([['Written by', esc(m.createdBy)], ['Format version', esc(m.version)], ['Rows', num(m.rows)], ['Row groups', num(m.rowGroups.length)], ['Compression', esc(Array.from(codecs).join(', '))], ['Encodings', esc(Array.from(encs).join(', '))], ['Footer size', fmtBytes(m.footer)]].concat(D.kind === 'pqfolder' ? [['Files', esc(D.files.length + ' (' + fmtBytes(D.size) + ')')]] : [])));
+        box.push(dl(kindPairs()));
         box.push('<h3>Columns as stored</h3>' + table(['Column', 'Stored as', 'Logical type', 'Nullable', 'Compressed', 'Uncompressed'], m.leaves.map(l => {
           const cs = m.rowGroups.reduce((a, g) => a + ((g.cols[l.index] || {}).csize || 0), 0), us = m.rowGroups.reduce((a, g) => a + ((g.cols[l.index] || {}).usize || 0), 0), L = l.logical;
           return [esc(l.key), esc(R.PTYPES[l.type] + (l.type === 7 ? '(' + l.tlen + ')' : '')), esc(L ? L.t + (L.t === 'DECIMAL' ? '(' + L.precision + ',' + L.scale + ')' : L.unit ? ' ' + L.unit.toLowerCase() : '') : ''), l.maxDef > 0 ? 'yes' : 'no', fmtBytes(cs), fmtBytes(us)];
@@ -701,14 +712,14 @@
         if (kv.length) box.push('<details class="extra"><summary>Key-value metadata (' + kv.length + ')</summary><div class="extra-body">' + dl(kv.map(x => [x[0], esc(x[1].length > 3000 ? x[1].slice(0, 3000) + '…' : x[1])])) + '</div></details>');
       }
     } else if (D.kind === 'xlsx') {
-      const I = D.xl || {}, b = D.book;
+      const b = D.book;
       box.push('<p class="note">How the page read this workbook. Values are read as Excel saved them: dates and times become text (yyyy-mm-dd), and number formats such as % or currency aren’t applied.</p>');
-      box.push(dl([['Sheet read', esc(I.sheet || '')], ['Used range', esc(I.dimension || 'not given')], ['Column names', cfg.header ? (I.headerRow ? 'row ' + num(I.headerRow) : 'none found') : 'none (columns named A, B, C…)'], ['Rows with values above them', num(I.aboveHeader || 0)], ['Rows (without the header)', num(I.rows || 0)], ['Blank rows skipped', num(I.blankRows || 0)], ['Cells read as dates or times', num(I.dateCells || 0)], ['Formulas', num(I.formulas || 0) + (I.noValue ? ' (' + num(I.noValue) + ' with no saved result)' : '')], ['Merged areas', num(I.merged || 0)], ['Date system', b.d1904 ? '1904 (older Mac workbooks)' : '1900']]));
+      box.push(dl(kindPairs()));
       box.push('<h3>Sheets</h3>' + table(['#', 'Name', 'Kind', 'Shown'], b.sheets.map((x, i) => [i + 1 + (i === D.sheet ? ' ◀' : ''), esc(x.name), esc(x.type === 'chartsheet' ? 'chart' : x.type && x.type !== 'worksheet' ? x.type : 'worksheet'), x.state === 'visible' ? 'yes' : esc(x.state)])));
     } else if (D.kind === 'delta' && D.snap) {
-      const s = D.snap, d = D.delta, conf = Object.entries(s.config || {});
+      const s = D.snap, conf = Object.entries(s.config || {});
       box.push('<p class="note">What the Delta log says: the table at the version chosen in Read options, and its history.</p>');
-      box.push(dl([['Version shown', esc(s.version + (s.version === d.latest ? ' (latest)' : ' of ' + d.latest))], ['Data files', num(s.adds.length) + ' (' + fmtBytes(s.adds.reduce((a, x) => a + (+x.size || 0), 0)) + ')'], ['Partitioned by', esc((s.partitionColumns || []).join(', ') || 'not partitioned')], ['Column mapping', esc((s.config || {})['delta.columnMapping.mode'] || 'none')], ['Deletion vectors', num(s.adds.filter(a => a.deletionVector).length) + ' file(s), ' + num(D.deleted || 0) + ' rows deleted'], ['Reader version', esc((s.protocol.minReaderVersion || '') + (s.protocol.readerFeatures && s.protocol.readerFeatures.length ? ' (' + s.protocol.readerFeatures.join(', ') + ')' : ''))], ['Read from', s.fromCheckpoint != null ? 'checkpoint ' + s.fromCheckpoint + ' and the log after it' : 'the log from version 0']]));
+      box.push(dl(kindPairs()));
       const known = ['columnMapping', 'deletionVectors', 'timestampNtz', 'typeWidening', 'typeWidening-preview', 'vacuumProtocolCheck'];
       const unk = (s.protocol.readerFeatures || []).filter(f => known.indexOf(f) < 0);
       if (unk.length) box.push(S.msg('warn', 'This table uses ' + esc(unk.join(', ')) + ', which the page doesn’t fully understand. Compare the row count with Databricks before relying on it.'));
@@ -727,6 +738,93 @@
       if (now) now.outerHTML = table(['Version', 'When (UTC)', 'Operation', 'Rows'], h.map(x => [x.version + (x.version === s.version ? ' ◀' : ''), esc(x.when), esc(x.operation), esc(mt(x.metrics))])) + (d.logs.size > 100 ? '<p class="note">The latest 100 versions.</p>' : '');
     } catch (e) { el.textContent = 'The history couldn’t be read: ' + e.message; }
   }
+
+  /* ---- the side panel: the file's schema, a profile of every column and what the file says about itself.
+     It always describes the file as read, before any step changes it. Beside the steps on a wide screen
+     (shown unless hidden), a drawer over the page on a narrow one (shown when asked). ---- */
+  const WIDE = window.matchMedia('(min-width: 1100px)');
+  const side = { tab: 'schema', q: '', hideWide: false, showNarrow: false, open: {} };
+  (() => { const o = store.get('side', null); if (o && typeof o === 'object') { if (['schema', 'prof', 'file'].indexOf(o.tab) >= 0) side.tab = o.tab; side.hideWide = o.hide === true; } })();
+  const saveSide = () => store.set('side', { tab: side.tab, hide: side.hideWide });
+  const sideOn = () => !!D && (WIDE.matches ? !side.hideWide : side.showNarrow);
+  function storedTypes() {   // Parquet: the type each column is stored as
+    const m = D && (D.kind === 'parquet' ? D.meta : D.kind === 'pqfolder' && D.metas ? D.metas[0] : null), out = {};
+    if (!m) return out;
+    m.leaves.forEach(l => { const L = l.logical; out[l.key] = { t: R.PTYPES[l.type] + (l.type === 7 ? '(' + l.tlen + ')' : ''), l: L ? L.t + (L.t === 'DECIMAL' ? '(' + L.precision + ',' + L.scale + ')' : L.unit ? ' ' + L.unit.toLowerCase() : '') : '', nul: l.maxDef > 0 }; });
+    return out;
+  }
+  const hits = name => !side.q || name.toLowerCase().indexOf(side.q.toLowerCase()) >= 0;
+  function schemaPane() {
+    if (!base) return '<p class="side-note">' + (busy ? 'Reading the column names…' : 'No columns yet.') + '</p>';
+    const st = storedTypes(), parts = D.kind === 'delta' && D.snap ? D.snap.partitionColumns || [] : [];
+    const cols = baseCols(), shown = cols.filter(x => hits(x.name));
+    return '<p class="side-note">' + plural(cols.length, 'column') + (side.q ? ', ' + num(shown.length) + ' match' : '') + (D.typed ? '. Types as stored in the file.' : '. The file has no types: what each column looks like.') + '</p>'
+      + '<ul class="side-list schema">' + shown.map(x => {
+        const s = st[x.name], sub = s ? [s.t, s.l, s.nul ? 'nullable' : 'required'].filter(Boolean).join(' · ') : '';
+        return '<li><span class="nm" title="' + esc(x.name) + '">' + esc(x.name) + '</span><span class="ty">' + esc(kindOf(x)) + '</span>' + (sub || parts.indexOf(x.name) >= 0 ? '<span class="ss">' + esc(sub) + (parts.indexOf(x.name) >= 0 ? (sub ? ' · ' : '') + 'partition' : '') + '</span>' : '') + '</li>';
+      }).join('') + '</ul>';
+  }
+  function profPane() {
+    if (!res) return '<p class="side-note">' + (busy ? 'Profiles appear once the whole file has been read.' : 'No profile yet.') + '</p>';
+    const shown = res.cols.filter(x => hits(x.name));
+    return '<p class="side-note">The file as read, before any step: ' + plural(res.rows, 'row') + (res.limited ? ' (the first only)' : '') + ', ' + plural(res.dupRows, 'exact duplicate row') + '. Select a column for its values.</p>'
+      + '<ul class="side-list prof">' + shown.map(x => {
+        const miss = x.rows ? x.missing / x.rows : 0, fl = x.findings, worst = fl.some(f => f.level === 'high') ? 'high' : fl.some(f => f.level === 'medium') ? 'medium' : 'low', op = !!side.open[x.i];
+        return '<li' + (op ? ' class="open"' : '') + '><button type="button" class="pc" data-pc="' + x.i + '" aria-expanded="' + op + '"><span class="car" aria-hidden="true">' + (op ? '▾' : '▸') + '</span><span class="nm" title="' + esc(x.name) + '">' + esc(x.name) + '</span>' + (fl.length ? '<span class="pill ' + worst + '" title="' + plural(fl.length, 'finding') + '">' + fl.length + '</span>' : '')
+          + '<span class="ss">' + esc(x.kind === 'text' && !D.typed ? x.suggest.toLowerCase() : KL(x.kind)) + ' · ' + (x.capped ? 'over ' : '') + num(x.distinct) + ' distinct' + (x.unique ? ' · unique' : '') + ' · ' + F.pct(miss) + ' missing</span><span class="mbar"><i style="width:' + Math.round(miss * 100) + '%"></i></span></button>'
+          + (op ? detail(x) : '') + '</li>';
+      }).join('') + '</ul>';
+  }
+  function filePane() {
+    const m = [['Name', esc(D.name)], ['Kind', esc(D.what)], ['Size', fmtBytes(D.size)]];
+    if (D.kind === 'xlsx') m.push(['Sheet', esc(D.book.sheets[D.sheet].name)]);
+    if (res) { m.push(['Rows', num(res.rows) + (res.limited ? ' (the first only)' : '')], ['Columns', num(res.cols.length)], ['Read in', (res.ms / 1000).toFixed(1) + ' s']); }
+    const box = [dl(m)];
+    try { const k = kindPairs(); if (k.length) box.push('<h4>' + esc({ csv: 'How it was read', xlsx: 'How it was read', delta: 'The Delta log' }[D.kind] || 'From the footer') + '</h4>' + dl(k)); } catch (e) { }
+    const pm = D.kind === 'parquet' ? D.meta : null;
+    if (pm && pm.rowGroups.length > 1) box.push('<h4>Row groups</h4>' + dl(pm.rowGroups.slice(0, 50).map((g, i) => ['#' + (i + 1), num(g.rows) + ' rows · ' + fmtBytes(g.bytes || 0)])) + (pm.rowGroups.length > 50 ? '<p class="side-note">The first 50 of ' + num(pm.rowGroups.length) + '.</p>' : ''));
+    box.push('<p><button type="button" class="btn" data-act="aboutstep">' + (D.kind === 'delta' ? 'Show the history and properties as a step' : 'Show everything as a step') + '</button></p>');
+    return box.join('');
+  }
+  function drawSide() {
+    const on = sideOn(), wide = WIDE.matches;
+    $('side').hidden = !on; $('nbgrid').classList.toggle('withside', on && wide); $('side').classList.toggle('drawer', on && !wide);
+    $('sideBtn').hidden = !D || (on && wide); $('sideBtn').setAttribute('aria-expanded', String(on));
+    if (!on) return;
+    document.querySelectorAll('.side-tabs [data-tab]').forEach(b => { const sel = b.dataset.tab === side.tab; b.setAttribute('aria-selected', String(sel)); b.tabIndex = sel ? 0 : -1; if (sel) $('sidePane').setAttribute('aria-labelledby', b.id); });
+    $('sideFind').hidden = side.tab === 'file';
+    const pane = $('sidePane'), top = pane.scrollTop;
+    pane.innerHTML = side.tab === 'schema' ? schemaPane() : side.tab === 'prof' ? profPane() : filePane();
+    pane.scrollTop = top;
+  }
+  function showSide(on) {
+    if (WIDE.matches) { side.hideWide = !on; saveSide(); } else side.showNarrow = on;
+    drawSide();
+    if (on) { const b = document.querySelector('.side-tabs [aria-selected=true]'); if (b) b.focus(); } else $('sideBtn').focus();
+  }
+  $('sideBtn').addEventListener('click', () => showSide(!sideOn()));
+  $('sideClose').addEventListener('click', () => showSide(false));
+  WIDE.addEventListener('change', () => { side.showNarrow = false; drawSide(); });
+  document.querySelector('.side-tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; side.tab = b.dataset.tab; saveSide(); $('sidePane').scrollTop = 0; drawSide(); });
+  document.querySelector('.side-tabs').addEventListener('keydown', e => {
+    const tabs = Array.from(document.querySelectorAll('.side-tabs [data-tab]')), i = tabs.findIndex(b => b.dataset.tab === side.tab);
+    const to = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i + tabs.length - 1) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+    if (to < 0) return; e.preventDefault(); side.tab = tabs[to].dataset.tab; saveSide(); drawSide(); tabs[to].focus();
+  });
+  $('sideQ').addEventListener('input', e => { side.q = e.target.value.trim(); drawSide(); });
+  $('side').addEventListener('keydown', e => { if (e.key === 'Escape' && !WIDE.matches) showSide(false); });
+  document.addEventListener('mousedown', e => { if (side.showNarrow && !WIDE.matches && !e.target.closest('#side, #sideBtn')) { side.showNarrow = false; drawSide(); } });   // the drawer closes on a click beside it
+  $('sidePane').addEventListener('click', e => {
+    const pc = e.target.closest('[data-pc]');
+    if (pc) { const i = +pc.dataset.pc; side.open[i] = !side.open[i]; drawSide(); const nb = $('sidePane').querySelector('[data-pc="' + i + '"]'); if (nb) nb.focus(); return; }
+    const row = e.target.closest('[data-row]');
+    if (row) { if (!WIDE.matches) showSide(false); goRow(-1, +row.dataset.row); return; }
+    if (e.target.closest('[data-act=aboutstep]')) {
+      let k = cells.findIndex(c => c.type === 'about'); if (k < 0) { insert(0, 'about'); k = 0; }
+      if (!WIDE.matches) showSide(false);
+      const id = cells[k].id; setTimeout(() => { const el = document.querySelector('.cell[data-id="' + id + '"]'); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 50);
+    }
+  });
 
   /* ---- editing ---- */
   const cellOf = el => { const s = el.closest('.cell'); if (!s) return null; const id = +s.dataset.id; const k = cells.findIndex(c => c.id === id); return k < 0 ? null : { c: cells[k], k, el: s }; };

@@ -30,6 +30,9 @@ described in plain words, and the page checks its reply before using it.
 - Branding: Foster BI Services, navy `#0A2D5A`, gold `#F2A900`, IBM Plex. `src/parts/base.css` is the Power BI toolkit's
   stylesheet as it stood in Nov 2026; site-only additions go in `extra.css`.
 - No scripts from other servers. Plain, short UI text. No horizontal scroll at 390px.
+- PC first (owner, Dec 2026: "optimized for web, but primarily the focus should be using them on a pc"): design for a
+  wide screen (`.wrap` 1320px in extra.css; the Data Notebook up to 1840px with its side panel), then make sure a phone
+  still works.
 - The disclaimer on the home page stays.
 
 ## Build
@@ -381,6 +384,14 @@ pandas, loaded from another server. So it is a notebook with no code over the `f
   version and table choice when a Delta table is open, the sheet choice for a workbook. The whole page is a drop target.
   A folder picked or dropped is a Delta table (the folder holding `_delta_log`; a parent with several tables offers a
   choice) or else a folder of Parquet files (`key=value` folders become columns).
+- Side panel (owner, Dec 2026, after a Parquet explorer app: "a side navigation that has the schema, metadata, and column
+  profiles and it doesn't take away that much from the actual data"): `#side`, tabs Schema (each column's type; Parquet
+  stored type, logical type, nullable; Delta partition columns), Profiles (the whole-file profile `res`: type, distinct,
+  missing bar, findings count; a column opens `detail()`; example rows open Show rows at the top) and File (name, size,
+  rows, `kindPairs()` shared with About the file, Parquet row groups, "Show everything as a step"). A column search on
+  Schema and Profiles. It always describes the file as read, before any step. 1100px and wider: beside the steps,
+  sticky, shown unless hidden (`dnb.side` {tab, hide}); narrower: a drawer opened by "Side panel", closed by Escape or a
+  click beside it.
 - Steps one under another, each with ▶ run, its number, a fold, move up/down, remove, and "+ Add step" between steps.
   The menu is grouped. Steps that look (here in nb_ui.js): Show rows, Check columns, Summarize (`F.summarize`), Check a
   key (`F.keyCheck`), About the file, Note. Steps that change the data (owner, Dec 2026: "fix them directly on this page",
@@ -419,8 +430,8 @@ pandas, loaded from another server. So it is a notebook with no code over the `f
   "Clean every new file like this with a pandas script".
 - Example: a note, Show rows, Check columns, Summarize by Sales Region. Own file: Show rows and Check columns. Steps the
   user changed stay when another file opens; untouched ones go back to the defaults. Only `dnb.cfg` (read options) is
-  saved, never the steps (they hold filter values). No saved-work bar (nothing to save; the exception to `S.jobs`).
-  Check: `nbpagetest.js` (Fix all, the Result and its downloads, a lookup; with Python: Parquet, Delta, and the Excel
+  saved (and the side panel's tab and hidden state), never the steps (they hold filter values). No saved-work bar (nothing to save; the exception to `S.jobs`).
+  Check: `nbpagetest.js` (the side panel at wide and narrow sizes, Fix all, the Result and its downloads, a lookup; with Python: Parquet, Delta, and the Excel
   workbooks from `xlsx_make.py`, downloads read by openpyxl).
 
 ## Not yet run in a real factory or workspace
