@@ -25,8 +25,6 @@
     lead0: /^0\d+$/
   };
   F.RE = RE;
-  F.RE = RE;
-  F.RE = RE;
   const realDate = (y, m, d) => m >= 1 && m <= 12 && d >= 1 && d <= new Date(Date.UTC(y, m, 0)).getUTCDate();
   const iso = (y, m, d) => String(y).padStart(4, '0') + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
 

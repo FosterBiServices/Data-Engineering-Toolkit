@@ -13,6 +13,20 @@
     <div class="clear-done msg ok" id="clearDone" role="status" hidden>Cleared. Open a file to start again.</div>
   </header>
 
+  <div class="nbgrid" id="nbgrid">
+  <aside class="side" id="side" aria-label="About the file" hidden>
+    <div class="side-head">
+      <div class="side-tabs" role="tablist" aria-label="Side panel">
+        <button type="button" role="tab" id="tab-schema" data-tab="schema" aria-selected="true" aria-controls="sidePane">Schema</button>
+        <button type="button" role="tab" id="tab-prof" data-tab="prof" aria-selected="false" aria-controls="sidePane">Profiles</button>
+        <button type="button" role="tab" id="tab-file" data-tab="file" aria-selected="false" aria-controls="sidePane">File</button>
+      </div>
+      <button type="button" class="side-x" id="sideClose" aria-label="Hide the side panel" title="Hide the panel">&laquo;</button>
+    </div>
+    <div class="side-find" id="sideFind"><input type="search" id="sideQ" placeholder="Find a column" aria-label="Find a column" spellcheck="false" autocomplete="off"></div>
+    <div class="side-pane" id="sidePane" role="tabpanel" aria-labelledby="tab-schema" tabindex="0"></div>
+  </aside>
+  <div class="nbmain">
   <section class="filecard" id="fileCard" aria-label="The open file">
     <div class="fc-row">
       <span class="fc-icon" aria-hidden="true"></span>
@@ -24,6 +38,7 @@
         <label class="btn filebtn">Open file<input type="file" id="pickFile" accept=".csv,.txt,.tsv,.tab,.dat,.psv,.xlsx,.xlsm,.parquet,.pq,text/csv,text/plain"></label>
         <label class="btn filebtn">Open folder<input type="file" id="pickFolder" webkitdirectory directory multiple></label>
         <button type="button" class="btn" id="optsBtn" aria-expanded="false" aria-controls="opts">Read options</button>
+        <button type="button" class="btn" id="sideBtn" aria-controls="side" aria-expanded="false" hidden>Side panel</button>
         <button type="button" class="btn primary" id="runAll" hidden>Run all</button>
       </div>
     </div>
@@ -58,6 +73,8 @@
   </section>
 
   <main class="cells" id="cells" aria-label="Steps"></main>
+  </div>
+  </div>
 
   <footer>Everything runs in this page. The file is read in your browser and never sent anywhere; only the read options are kept in this browser. The steps last until you close the tab. Check what you find before you act on it.</footer>
 </div>
