@@ -176,7 +176,7 @@
   }
   function setData(d) {
     if (busy) { interrupt = true; stopReq = true; }
-    D = d; res = null; base = null; side.open = {}; $('status').innerHTML = '';
+    D = d; res = null; base = null; side.open = {}; $('status').innerHTML = ''; $('clearDone').hidden = true;   // "Cleared" is old news once a file is open
     document.querySelectorAll('[data-only]').forEach(el => { const k = el.dataset.only.split(' '); if (k[0] !== 'delta' && k[0] !== 'tables') el.hidden = k.indexOf(d.kind) < 0; });
     if (d.kind !== 'delta') { $('deltaVersion').closest('[data-only]').hidden = true; $('deltaTable').closest('[data-only]').hidden = true; }
     $('deltaOpts').hidden = d.kind !== 'delta' && d.kind !== 'xlsx';

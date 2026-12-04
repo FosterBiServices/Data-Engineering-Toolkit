@@ -21,7 +21,8 @@ described in plain words, and the page checks its reply before using it.
   `S.fullPrompt` appends READ_RULE, ONE_REPLY and `=== END OF PROMPT ===`. Replies are labelled `@@@ NAME @@@` blocks
   inside one code block (`S.parseBlocks`, `S.fields`); parsers skip a block that only repeats the template.
 - Clear entries in the banner with an inline confirm, plus Clear all pages. It removes the page's `localStorage` prefix
-  (except `<prefix>jobs`, the saved work) and sets `<prefix>blank` so a reload stays empty.
+  (except `<prefix>jobs`, the saved work) and sets `<prefix>blank` so a reload stays empty. The "Cleared" message goes
+  at the next entry (any input or change) or, in the Data Notebook, when a file opens.
 - Saved work (review, Nov 2026: a second pipeline overwrote the first): `S.jobs` in suite.js puts a bar above Step 1 of each
   tool (ADF: in the Build pane): name + Save, New (empties `<prefix>cfg` only; standards, logging and saved work stay), a
   list to open one, Download (`<name>.<tool>.json` {tool, name, saved, cfg}), Open a file (refused from another tool),
