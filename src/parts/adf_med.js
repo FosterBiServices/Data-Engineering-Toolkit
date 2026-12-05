@@ -14,7 +14,7 @@
   A.medDefaults = () => ({
     ls: '',
     lookup: { on: false, nbPath: '', idField: 'id', nameField: 'object_name', unknown: 'stop' },
-    obj: { stripExt: true, dash: true },
+    obj: { stripExt: true, dash: true, cut: '', cutN: 9 },
     example: '',
     action: 'copy',
     container: '', bronzeFolder: 'bronze/{object}', bronzeFile: '{object}.parquet',
@@ -54,14 +54,30 @@
     let e = 'item().name';
     if (med.obj.stripExt) e = ends && /^\.[\w.]+$/.test(ends.trim()) ? 'replace(' + e + ', ' + sq(ends.trim()) + ', ' + "'')" : "if(contains(item().name, '.'), substring(item().name, 0, lastIndexOf(item().name, '.')), item().name)";
     if (med.obj.dash) e = "replace(" + e + ", '-', '_')";
+    /* drop a date or run number from the name, so one object gets one folder and one table (review, Dec 2026: sales_20261204 made a new object every day) */
+    const cut = med.obj.cut, n = Math.max(1, parseInt(med.obj.cutN, 10) || 0);
+    if (cut === 'last') e = "if(contains(" + e + ", '_'), substring(" + e + ", 0, lastIndexOf(" + e + ", '_')), " + e + ")";
+    else if (cut === 'first') e = "if(contains(" + e + ", '_'), substring(" + e + ", 0, indexOf(" + e + ", '_')), " + e + ")";
+    else if (cut === 'chars') e = "if(greater(length(" + e + "), " + n + "), substring(" + e + ", 0, sub(length(" + e + "), " + n + ")), " + e + ")";
     return e;
   };
+  /* the same rules in JavaScript, for the preview and the checks */
+  A.objFromFile = function (med, ends, file) {
+    let obj = file; if (med.obj.stripExt) obj = ends && file.toLowerCase().endsWith(ends.toLowerCase()) ? file.slice(0, -ends.length) : (file.lastIndexOf('.') > 0 ? file.slice(0, file.lastIndexOf('.')) : file);
+    if (med.obj.dash) obj = obj.replace(/-/g, '_');
+    const cut = med.obj.cut, n = Math.max(1, parseInt(med.obj.cutN, 10) || 0);
+    if (cut === 'last' && obj.indexOf('_') >= 0) obj = obj.slice(0, obj.lastIndexOf('_'));
+    else if (cut === 'first' && obj.indexOf('_') >= 0) obj = obj.slice(0, obj.indexOf('_'));
+    else if (cut === 'chars' && obj.length > n) obj = obj.slice(0, obj.length - n);
+    return obj;
+  };
+  /* a name that still ends in a date or a long number: each new file would become a new object */
+  A.objHasDate = obj => /(^|[_-])(\d{6,14}|\d{4}[_-]\d{1,2}[_-]\d{1,2})$/.test(obj) || /\d{8,}$/.test(obj);
   /* what a folder or file name box accepts, and what each token becomes for the example file.
      scope: 'run' (read once per run), 'file' (per incoming file) or 'folder' (per object folder in a layer loop) */
   A.medTokenHelp = function (cfg, scope) {
     const med = cfg.med, ends = (cfg.src.ends || '').trim(), file = (med.example || '').trim() || 'orders-2026.' + (ends.replace(/^\./, '') || 'csv');
-    let obj = file; if (med.obj.stripExt) obj = ends && file.toLowerCase().endsWith(ends.toLowerCase()) ? file.slice(0, -ends.length) : (file.lastIndexOf('.') > 0 ? file.slice(0, file.lastIndexOf('.')) : file);
-    if (med.obj.dash) obj = obj.replace(/-/g, '_');
+    const obj = A.objFromFile(med, ends, file);
     const d = new Date(), pad = n => String(n).padStart(2, '0'), y = new Date(d.getTime() - 864e5), name = file.replace(/\.[^.]*$/, '');
     const uv = {}; A.userVars(cfg).forEach(v => { uv[v.name.trim()] = String(v.value == null ? '' : v.value); });
     const base = { yyyy: String(d.getUTCFullYear()), MM: pad(d.getUTCMonth() + 1), dd: pad(d.getUTCDate()), HH: pad(d.getUTCHours()), mm: pad(d.getUTCMinutes()), ss: pad(d.getUTCSeconds()), yesterday: y.getUTCFullYear() + '-' + pad(y.getUTCMonth() + 1) + '-' + pad(y.getUTCDate()), run: '<run id>', pipeline: '<pipeline>' };
@@ -79,8 +95,7 @@
   /* a JavaScript mirror of the same rules, for the preview */
   A.medPreview = function (cfg) {
     const med = cfg.med, ends = (cfg.src.ends || '').trim(), file = (med.example || '').trim() || 'orders-2026.' + (ends.replace(/^\./, '') || 'csv');
-    let obj = file; if (med.obj.stripExt) obj = ends && file.toLowerCase().endsWith(ends.toLowerCase()) ? file.slice(0, -ends.length) : (file.lastIndexOf('.') > 0 ? file.slice(0, file.lastIndexOf('.')) : file);
-    if (med.obj.dash) obj = obj.replace(/-/g, '_');
+    const obj = A.objFromFile(med, ends, file);
     const d = new Date(), pad = n => String(n).padStart(2, '0'), y = new Date(d.getTime() - 864e5);
     const tok = { object: obj, file, name: file.replace(/\.[^.]*$/, ''), yyyy: String(d.getUTCFullYear()), MM: pad(d.getUTCMonth() + 1), dd: pad(d.getUTCDate()), HH: pad(d.getUTCHours()), mm: pad(d.getUTCMinutes()), ss: pad(d.getUTCSeconds()), yesterday: y.getUTCFullYear() + '-' + pad(y.getUTCMonth() + 1) + '-' + pad(y.getUTCDate()), run: '<run id>', pipeline: '<pipeline>' };
     const uv = {}; A.userVars(cfg).forEach(v => { uv[v.name.trim()] = String(v.value == null ? '' : v.value); });
@@ -117,6 +132,8 @@
     bad('Folder the files arrive in', cfg.src.folder); perItem('The folder the files arrive in', cfg.src.folder);
     bad('Bronze container', med.container); perItem('The bronze container', med.container);
     if (med.after === 'move') { bad('Processed folder', med.doneFolder); if (!String(med.doneFolder || '').trim()) add('err', 'Give the folder the landing files move to.'); }
+    { const o = A.objFromFile(med, (cfg.src.ends || '').trim(), (med.example || '').trim());
+      if ((med.example || '').trim() && A.objHasDate(o)) add('warn', 'The object name ' + o + ' still ends in the date or number from the file name, so every new file becomes a new object: its own bronze folder' + (med.stages.length ? ', its own layer runs and tables' : '') + '. Under Objects, choose how to cut the object name, for example “Before the last _”.'); }
     if (med.after === 'leave') add('info', 'The landing files stay where they are, so the next run loads them again. To load only new files, choose to move or delete them once they are in bronze.');
     if (med.action === 'copy') { const sk = A.ownDs(cfg, 'sink'); if (!sk || sk.type === 'Parquet') add('info', 'ADF can\u2019t write a Parquet column name that has spaces or any of , ; { } ( ) =. If your file headers can have them (\u201cOrder Date\u201d), the copy to bronze fails: rename them at the source, or load bronze with a notebook.'); }
     if (med.lookup.on) {
@@ -368,9 +385,15 @@
     if (v.length) L.push('3. Paths are pipeline variables (' + v.join(', ') + '). Change a path by selecting the empty canvas > Variables tab; nothing else needs editing.');
     if (o.placeholders.length) L.push((v.length ? '4' : '3') + '. Replace every placeholder: ' + o.placeholders.join(', ') + '.');
     if (med.lookup.on) L.push('', 'The object list notebook must end with dbutils.notebook.exit(json.dumps(rows)), where rows is a list like [{"' + med.lookup.idField + '": 1, "' + med.lookup.nameField + '": "orders"}]. ADF reads it as output.runOutput.');
-    L.push('', 'PART C - Test plan', '1. Put one small file in the landing folder and select Debug.', '2. Check the bronze file landed where the preview on the page says' + (med.archive ? ', and that a second run archives the first file before replacing it.' : '.'),
-      '3. Check your log has a row for the file' + (med.lookup.on ? ' with the right object id.' : '.') + (med.after === 'move' ? ' The landing file should now be in the processed folder, so a second run with no new file loads nothing.' : med.after === 'delete' ? ' The landing file should be gone, so a second run with no new file loads nothing.' : ''), '4. Rename the file to something not in the object list (or break its header) and run again: the failure should be logged' + (med.failOnError ? ' and the run should show Failed.' : '.'));
-    med.stages.forEach((s, i) => L.push((5 + i) + '. Check the ' + (s.label || 'layer') + ' notebook ran ' + (s.loop === 'folders' ? 'once per folder' : s.loop === 'files' ? 'once per file' : 'once') + ' with the parameters you expect (Monitor > the activity > Input).'));
+    const logOn = !!(std && std.log && std.log.method !== 'none' && med.logEach), T = [];
+    T.push('Put one small file in the landing folder and select Debug.', 'Check the ' + (med.action === 'copy' ? 'bronze file landed where the preview on the page says' : 'bronze notebook ran once for the file') + (med.archive ? ', and that a second run archives the first file before replacing it.' : '.'));
+    if (logOn) T.push('Check your log has a row for the file' + (med.lookup.on ? ' with the right object id.' : '.'));
+    if (med.after === 'move') T.push('The landing file should now be in the processed folder, so a second run with no new file loads nothing.'); else if (med.after === 'delete') T.push('The landing file should be gone, so a second run with no new file loads nothing.');
+    T.push('Put two files for the same object in the landing folder and run once: both files’ rows must reach bronze and every layer (not only the last file’s).');
+    if (med.lookup.on) T.push('Rename a file to something not in the object list and run again: the run should stop with “No object named”' + (logOn ? ' and the failure should be logged.' : '.'));
+    else T.push('Break a file’s header and run again: the run should show Failed' + (logOn ? ' and the failure should be logged.' : '.'));
+    med.stages.forEach(s => T.push('Check the ' + (s.label || 'layer') + ' notebook ran ' + (s.loop === 'folders' ? 'once per folder' : s.loop === 'files' ? 'once per file' : 'once') + ' with the parameters you expect (Monitor > the activity > Input).'));
+    L.push('', 'PART C - Test plan'); T.forEach((t, i) => L.push((i + 1) + '. ' + t));
     return L.join('\n');
   };
 })(typeof window !== 'undefined' ? window : globalThis);

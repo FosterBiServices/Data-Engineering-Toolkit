@@ -26,6 +26,7 @@
       if (isObj(sv.map)) Object.keys(sv.map).slice(0, 40).forEach(n => { const m = sv.map[n]; if (isObj(m) && typeof m.use === 'string') d.map[n] = { use: m.use, value: String(m.value == null ? '' : m.value) }; }); });
     const sm = isObj(saved) && isObj(saved.med) ? saved.med : {}, uses = A.NB_VALUES.map(v => v[0]);
     const rows = a => (Array.isArray(a) ? a : []).filter(isObj).slice(0, 40).map(r => ({ name: String(r.name == null ? '' : r.name).slice(0, 100), use: uses.indexOf(r.use) >= 0 ? r.use : 'text', value: String(r.value == null ? '' : r.value).slice(0, 400) }));
+    if (['', 'last', 'first', 'chars'].indexOf(c.med.obj.cut) < 0) c.med.obj.cut = ''; c.med.obj.cutN = Math.min(60, Math.max(1, parseInt(c.med.obj.cutN, 10) || 9));
     c.med.bronzeNb.params = isObj(sm.bronzeNb) && Array.isArray(sm.bronzeNb.params) ? rows(sm.bronzeNb.params) : A.medDefaults().bronzeNb.params;
     c.med.stages = (Array.isArray(sm.stages) ? sm.stages : []).filter(isObj).slice(0, 12).map(s => ({ label: String(s.label || '').slice(0, 40), loop: ['folders', 'files', 'once'].indexOf(s.loop) >= 0 ? s.loop : 'folders', path: String(s.path || '').slice(0, 300), nbPath: String(s.nbPath || '').slice(0, 300), params: rows(s.params), log: s.log === true }));
     if (['medallion', 'sql', 'files'].indexOf(c.src.kind) < 0) c.src.kind = 'medallion';
@@ -252,7 +253,7 @@
   const listFor = key => (key === 'bronze' ? cfg.med.bronzeNb.params : (cfg.med.stages[Number(key.slice(1))] || {}).params);
   function renderMed() {
     const m = cfg.med;
-    $('lookupBox').hidden = !m.lookup.on; $('medCopy').hidden = m.action !== 'copy'; $('medNb').hidden = m.action !== 'notebook'; $('archiveBox').hidden = !m.archive; $('doneBox').hidden = m.after !== 'move';
+    $('lookupBox').hidden = !m.lookup.on; $('cutNBox').hidden = m.obj.cut !== 'chars'; $('medCopy').hidden = m.action !== 'copy'; $('medNb').hidden = m.action !== 'notebook'; $('archiveBox').hidden = !m.archive; $('doneBox').hidden = m.after !== 'move';
     $('tokenList').textContent = A.TOKENS.map(t => '{' + t[0] + '}').join(' ');
     const pb = document.querySelector('[data-plist="bronze"]'); if (!typing(pb)) pb.innerHTML = paramRows(m.bronzeNb.params, 'bronze');
     const sl = $('stageList');
