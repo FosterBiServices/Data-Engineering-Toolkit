@@ -64,6 +64,10 @@ def call(f,a,c):
     if f=='equals': return a[0]==a[1]
     if f=='substring': return S(a[0])[a[1]:a[1]+a[2]]
     if f=='lastindexof': return S(a[0]).rfind(S(a[1]))
+    if f=='indexof': return S(a[0]).find(S(a[1]))
+    if f=='length': return len(a[0]) if isinstance(a[0],(list,dict)) else len(S(a[0]))
+    if f=='greater': return a[0]>a[1]
+    if f=='sub': return a[0]-a[1]
     if f=='variables': return c.vars.get(a[0])
     if f=='item': return c.item
     if f=='activity': return c.acts.get(a[0],{})

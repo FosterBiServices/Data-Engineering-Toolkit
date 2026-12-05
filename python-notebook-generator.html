@@ -1601,28 +1601,63 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
 
   P.bronze = function (cfg) {
     const n = P.names(cfg), fmt = cfg.bronze.format;
-    let s = head(n.nbBronze, ['Lands one batch of ' + n.entity + ' files into bronze exactly as received. Called by ADF.', 'Rerunning the same batch_id replaces that batch; it never duplicates.']);
+    let s = head(n.nbBronze, ['Lands one batch of ' + n.entity + ' files into bronze exactly as received. Called by ADF.', 'Rerunning a file in the same batch replaces its rows; it never duplicates. Several files in one batch (one notebook run each) all stay.']);
     s += md('1. Parameters') + widgets([['source_path', '', true], ['file_format', fmt, false, '.lower()'], ['target_table', n.bronze, true], ['batch_id', '', true]]) + '\n';
     s += md('2. Imports') + 'import json\nfrom pyspark.sql import functions as F\n';
     s += md('3. Read') + ['reader = spark.read.format(file_format)', 'if file_format in ("csv", "json"):', '    # Keep every row: anything that doesn\'t fit the schema lands in _rescued_data instead of being dropped',
       '    reader = reader.option("mode", "PERMISSIVE").option("rescuedDataColumn", "_rescued_data")', '    if file_format == "csv":', '        reader = reader.option("header", "true")', '', 'raw = reader.load(source_path)'].join('\n') + '\n';
     s += md('4. Add metadata (no business logic in bronze)') + ['bronze = (', '    raw.withColumn("_source_file", F.col("_metadata.file_path"))', '       .withColumn("_ingest_ts", F.current_timestamp())', '       .withColumn("_batch_id", F.lit(batch_id))', ')'].join('\n') + '\n';
-    s += md('6. Write: idempotent per batch') + ['if spark.catalog.tableExists(target_table):', '    # A rerun of the same batch replaces its rows instead of adding them again', '    (bronze.write.format("delta").mode("overwrite")',
-      '        .option("replaceWhere", f"_batch_id = \'{batch_id}\'")', '        .option("mergeSchema", "true")', '        .saveAsTable(target_table))', 'else:', '    bronze.write.format("delta").saveAsTable(target_table)',
+    /* replaceWhere on the batch AND the files just read: ADF can run this once per file with the same batch_id, and each run must
+       add its file, not replace the files before it (review, Dec 2026: two files in one run left only the last one in bronze) */
+    /* sections stay 6 and 7: logging (P.applyLog) finds the exit in section 7 */
+    s += md('6. Write: idempotent per batch and file') + ['# The files this run read. Rerunning a file replaces its rows; other files of the same batch stay.',
+      'files = [r[0] for r in bronze.select("_source_file").distinct().collect()]',
+      'sql_text = lambda v: "\'" + v.replace("\\\\", "\\\\\\\\").replace("\'", "\\\\\'") + "\'"',
+      'file_list = ", ".join(sql_text(f) for f in files)', '',
+      'if not files:', '    print(f"No rows in {source_path}: nothing written")',
+      'elif spark.catalog.tableExists(target_table):', '    (bronze.write.format("delta").mode("overwrite")',
+      '        .option("replaceWhere", f"_batch_id = {sql_text(batch_id)} AND _source_file IN ({file_list})")', '        .option("mergeSchema", "true")', '        .saveAsTable(target_table))', 'else:', '    bronze.write.format("delta").saveAsTable(target_table)',
       '    spark.sql(f"COMMENT ON TABLE {target_table} IS \'Bronze: ' + n.entity + ' as received, one batch per ADF run\'")'].join('\n') + '\n';
-    s += md('7. Metrics and exit') + ['rows_written = spark.table(target_table).filter(F.col("_batch_id") == batch_id).count()',
-      EXIT(['"status": "succeeded"', '"batch_id": batch_id', '"rows_read": rows_written', '"rows_written": rows_written', '"rows_quarantined": 0'])].join('\n') + '\n';
+    s += md('7. Metrics and exit') + ['rows_written = spark.table(target_table).filter((F.col("_batch_id") == batch_id) & F.col("_source_file").isin(files)).count() if files else 0',
+      EXIT(['"status": "succeeded"', '"batch_id": batch_id', '"rows_read": rows_written', '"rows_written": rows_written', '"rows_quarantined": 0', '"files": len(files)'])].join('\n') + '\n';
     return s;
   };
 
   const cleanExpr = function (c, softDelete) {
     const s = col(c.src);
-    if (c.name === softDelete) return 'F.coalesce(' + s + '.cast("boolean"), F.lit(False))';
-    if (c.type === 'string') return c.clean === 'trim' ? 'F.trim(' + s + '.cast("string"))' : c.clean === 'trim_upper' ? 'F.upper(F.trim(' + s + '.cast("string")))' : c.clean === 'trim_null' ? 'F.when(F.trim(' + s + '.cast("string")) != "", F.trim(' + s + '.cast("string")))' : s + '.cast("string")';
-    if (c.type === 'date') return 'F.to_date(' + s + ')';
-    if (c.type === 'timestamp') return c.clean === 'utc' ? 'F.to_utc_timestamp(' + s + '.cast("timestamp"), SOURCE_TZ)' : s + '.cast("timestamp")';
-    return s + '.cast(' + py(c.type) + ')';
+    if (c.type === 'string' && c.name !== softDelete) return c.clean === 'trim' ? 'F.trim(' + s + '.cast("string"))' : c.clean === 'trim_upper' ? 'F.upper(F.trim(' + s + '.cast("string")))' : c.clean === 'trim_null' ? 'F.when(F.trim(' + s + '.cast("string")) != "", F.trim(' + s + '.cast("string")))' : s + '.cast("string")';
+    return 'F.trim(' + s + '.cast("string"))';   // a typed column: its text, converted in the second select
   };
+  /* typed columns: the conversion from the raw text, and the rule that quarantines text that was there but didn't convert
+     (review, Dec 2026: F.to_date and .cast turned 11/2/2026, $13.50 and 5% into null with no trace) */
+  const typedCol = (c, softDelete) => c.type !== 'string' || c.name === softDelete;
+  const convertExpr = function (c, softDelete) {
+    const raw = '_raw_' + c.name;
+    if (c.name === softDelete) return 'F.coalesce(F.expr("try_cast(' + raw + ' AS BOOLEAN)"), F.lit(False))';
+    if (c.type === 'date') return 'F.to_date(to_timestamp("' + raw + '"))';
+    if (c.type === 'timestamp') return c.clean === 'utc' ? 'F.to_utc_timestamp(to_timestamp("' + raw + '"), SOURCE_TZ)' : 'to_timestamp("' + raw + '")';
+    if (c.type === 'boolean') return 'F.expr("try_cast(' + raw + ' AS BOOLEAN)")';
+    return 'to_number("' + raw + '", ' + py(c.type.toUpperCase()) + ')';
+  };
+  const convertRule = function (c) {
+    const word = c.type === 'date' ? 'not_a_date' : c.type === 'timestamp' ? 'not_a_date_time' : c.type === 'boolean' ? 'not_true_false' : 'not_a_number';
+    return [c.name + '_' + word, 'F.col("_raw_' + c.name + '").isNotNull() & (F.col("_raw_' + c.name + '") != "") & ' + col(c.name) + '.isNull()'];
+  };
+  const CONVERT_HELPERS = [
+    '# Typed columns are read as text first (_raw_<name>), then converted. Text that is there but doesn\'t convert becomes null,',
+    '# and its row goes to quarantine with the rule <name>_not_a_... in section 5, so nothing turns empty without a trace.',
+    '# Tried in order after the ISO forms (2026-12-04, 2026-12-04 10:30:00). For dates written day first, put d/M/yyyy before M/d/yyyy.',
+    'DATE_FORMATS = ["M/d/yyyy", "M/d/yyyy H:mm", "M/d/yyyy H:mm:ss", "d/M/yyyy", "yyyy/M/d", "d-MMM-yyyy", "d MMM yyyy", "MMM d, yyyy", "yyyyMMdd"]',
+    '',
+    'def to_number(raw, sql_type):',
+    '    """Text to a number: drops spaces, thousands commas, currency signs and % (15% becomes 15); (12.50) becomes -12.50."""',
+    '    t = f"regexp_replace(regexp_replace({raw}, \'[,$€£% ]\', \'\'), \'^[(](.*)[)]$\', \'-$1\')"',
+    '    return F.expr(f"try_cast({t} AS {sql_type})")',
+    '',
+    'def to_timestamp(raw):',
+    '    """Text to a timestamp: the ISO forms first, then each of DATE_FORMATS. Needs Databricks Runtime 13.3 or later (try_to_timestamp)."""',
+    '    return F.coalesce(F.expr(f"try_cast({raw} AS TIMESTAMP)"), *[F.expr(f"try_to_timestamp({raw}, \'{f}\')") for f in DATE_FORMATS])',
+    ''];
   const ruleExpr = function (r) {
     const c = col(r.col), v = String(r.val || '').trim();
     if (r.kind === 'min') return [r.col + '_below_' + v.replace(/[^0-9a-z]+/gi, '_').replace(/^_|_$/g, ''), c + ' < ' + Number(v)];
@@ -1647,9 +1682,13 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
     conf.push('', '# Explicit silver schema: a new source column never reaches silver by accident', 'TARGET_COLUMNS = """', outCols.map(c => '    ' + c.name.padEnd(pad) + ' ' + c.type.toUpperCase()).concat(['    ' + '_batch_id'.padEnd(pad) + ' STRING', '    ' + '_updated_ts'.padEnd(pad) + ' TIMESTAMP']).join(',\n'), '"""');
     s += md('2. Imports and config') + conf.join('\n') + '\n';
     s += md('3. Read this batch only') + 'src = spark.table(source_table).filter(F.col("_batch_id") == batch_id)\nrows_read = src.count()\n';
-    const T = ['def standardize(df):', '    """Every silver column is named, typed and cleaned here."""', '    return df.select('];
-    cols.forEach(c => T.push('        ' + cleanExpr(c, sv.softDelete) + '.alias(' + py(c.name) + '),'));
-    T.push('        F.col("_ingest_ts"),', '    )', '');
+    const typed = cols.filter(c => typedCol(c, sv.softDelete));
+    const T = typed.length ? CONVERT_HELPERS.slice() : [];
+    T.push('def standardize(df):', '    """Every silver column is named, typed and cleaned here."""', '    ' + (typed.length ? 'text = df.select(' : 'return df.select('));
+    cols.forEach(c => T.push('        ' + cleanExpr(c, sv.softDelete) + '.alias(' + py((typedCol(c, sv.softDelete) ? '_raw_' : '') + c.name) + '),'));
+    T.push('        F.col("_ingest_ts"),', '    )');
+    if (typed.length) { T.push('    return text.select(', '        "*",'); typed.forEach(c => T.push('        ' + convertExpr(c, sv.softDelete) + '.alias(' + py(c.name) + '),')); T.push('    )'); }
+    T.push('');
     if (extra.length) { T.push('def add_columns(df):', '    """Derived columns (written with Copilot, checked on the page)."""', '    return (df'); extra.forEach(e => T.push('        .withColumn(' + py(e.name) + ', (' + e.expr + ').cast(' + py(e.type) + '))')); T.push('    )', ''); }
     T.push('def dedupe(df):', '    """Keep the latest version of each key within the batch."""',
       '    order = ([F.col(ORDER_COL).desc_nulls_last()] if ORDER_COL else []) + [F.col("_ingest_ts").desc()]', '    w = Window.partitionBy(*KEY_COLS).orderBy(*order)', '    return df.withColumn("_rn", F.row_number().over(w)).filter("_rn = 1").drop("_rn")', '',
@@ -1657,6 +1696,7 @@ table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
     s += md('4. Transform') + T.join('\n') + '\n';
     const rules = [];
     cols.filter(c => c.notnull || c.key).forEach(c => rules.push([c.name + '_null', col(c.name) + '.isNull()']));
+    cols.filter(c => typedCol(c, sv.softDelete) && c.name !== sv.softDelete).forEach(c => rules.push(convertRule(c)));
     sv.rules.forEach(r => rules.push(ruleExpr(r)));
     aiRules.forEach(r => rules.push([r.name, r.expr]));
     const seen = {}; rules.forEach(r => { seen[r[0]] = (seen[r[0]] || 0) + 1; if (seen[r[0]] > 1) r[0] += '_' + seen[r[0]]; });

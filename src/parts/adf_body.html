@@ -115,12 +115,21 @@
           <label class="lab">Databricks linked service <span class="hint">runs every notebook below</span><input type="text" data-k="nbLs" spellcheck="false" autocomplete="off" placeholder="ls_databricks"></label>
           <label class="lab">Storage linked service <span class="hint">only for datasets the page creates</span><input type="text" data-k="med.ls" spellcheck="false" autocomplete="off" placeholder="ls_yourstorage"></label>
         </div>
-        <div data-adv style="display:flex;flex-direction:column;gap:12px">
         <h3>Objects</h3>
+        <div class="qgrid">
+          <label class="lab">Object name from the file name <span class="hint">one object = one bronze folder and one table</span><select data-k="med.obj.cut">
+            <option value="">The whole name (orders.csv: orders)</option>
+            <option value="last">Before the last _ (orders_20261204: orders)</option>
+            <option value="first">Before the first _ (orders_eu_20261204: orders)</option>
+            <option value="chars">Without the last characters (orders20261204: orders)</option>
+          </select></label>
+          <label class="lab" id="cutNBox">Characters to remove <span class="hint">from the end, after the extension</span><input type="number" min="1" max="60" data-k="med.obj.cutN"></label>
+        </div>
         <div class="opts">
           <label><input type="checkbox" data-k="med.obj.stripExt"> Object name = file name without its extension</label>
-          <label><input type="checkbox" data-k="med.obj.dash"> Replace - with _ in the object name</label>
+          <label><input type="checkbox" data-k="med.obj.dash"> Replace - with _ in the object name (done before the cut)</label>
         </div>
+        <div data-adv style="display:flex;flex-direction:column;gap:12px">
         <label class="chk"><input type="checkbox" data-k="med.lookup.on"> <b>Look up each object in a list</b>&nbsp;returned by a notebook (for its id)</label>
         <div class="qgrid" id="lookupBox">
           <label class="lab wide">Notebook that returns the list <span class="hint">it ends with dbutils.notebook.exit(json.dumps(rows))</span><input type="text" data-k="med.lookup.nbPath" spellcheck="false" autocomplete="off" placeholder="/Shared/yourproject/object_list"></label>

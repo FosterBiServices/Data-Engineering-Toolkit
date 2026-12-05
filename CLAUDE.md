@@ -100,7 +100,10 @@ home_ui.js, a row in README.md, checks in `src/tests/` (run it through storagete
     {yesterday} {run} {pipeline}` (`A.compilePattern` -> `concat(...)`); a live preview (`A.medPreview`) shows where an
     example file goes. With "Keep paths in pipeline variables" the fixed start of each pattern becomes a variable.
     (Owner: "the naming is too strict... I struggled providing the correct structure to pull data from my bronze".)
-  - Object name from the file name (strip extension, `-` to `_`). Optional object list: a notebook returns rows through
+  - Object name from the file name (strip extension, `-` to `_`, then `med.obj.cut`: whole name / before the last `_` /
+    before the first `_` / without the last N characters; `A.objFromFile` for the preview, `A.objExprFromFile` for ADF; review,
+    Dec 2026: `sales_20261204.csv` made a new object, folder and table every day). With an example file whose object still
+    ends in a date or long number (`A.objHasDate`) the page warns. The Objects options show in Essentials. Optional object list: a notebook returns rows through
     `dbutils.notebook.exit`; per item Set Variable + Filter (item() inside a Filter is the list row, hence the variable,
     hence sequential loops), unknown object fails clearly or loads with an empty id. Ids are read with `coalesce(first(...)?.id, '')`.
   - Bronze: ADF Copy (optionally archive the existing bronze file first: Get Metadata `exists` on the SAME dataset
@@ -218,6 +221,15 @@ home_ui.js, a row in README.md, checks in `src/tests/` (run it through storagete
   quarantine table, then MERGE on the key where newer wins; gold reads silver only, rebuilds the dates a batch touched
   (replaceWhere) or the whole table, and reconciles row counts (`_silver_rows`) and an unfiltered Sum to silver.
 - Every notebook ends with `dbutils.notebook.exit(json.dumps({status, batch_id, rows_read, rows_written, rows_quarantined, ...}))`.
+- Fixes from the junior-engineer review (Dec 2026; `reviewfixtest.js`, no browser; not run on a cluster):
+  - Bronze replaces only `_batch_id = batch AND _source_file IN (the files it read)`: ADF runs it once per file with one
+    batch_id per run, and replacing the whole batch kept only the last file. Sections stay 6 and 7 (`P.applyLog` finds the
+    exit in section 7). The ADF test plan now puts two files in one run.
+  - Silver reads every typed column as text (`_raw_<name>`), then converts: numbers through `to_number` (drops spaces,
+    `,` `$` `€` `£` `%`, `(12.50)` = -12.50, `try_cast`), dates and timestamps through `to_timestamp` (`try_cast`, then
+    `DATE_FORMATS` with `try_to_timestamp`; Databricks Runtime 13.3+), booleans `try_cast`. Text that is there but doesn't
+    convert is quarantined by `<name>_not_a_number/_not_a_date/_not_a_date_time/_not_true_false`; the raw columns reach the
+    quarantine table, never silver. Before, `F.to_date`/`.cast` made 11/2/2026, $13.50 and 5% null without a trace.
 - Logging from inside the notebook (owner request, Nov 2026: some of his notebooks call a shared logging utility
   themselves, apart from the pipeline-level logging notebook). Optional, off by default, stored as `dep.log` so it
   outlives the entity. The user gives how the utility is loaded (`%run` path, an import line, or already available),
