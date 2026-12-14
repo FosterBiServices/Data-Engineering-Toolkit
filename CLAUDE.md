@@ -42,6 +42,7 @@ described in plain words, and the page checks its reply before using it.
 src/parts/   base.css, extra.css, suite.js (shared), home_*, adf_* (adf_med.js: medallion; adf_change*.js: change a pipeline), py_* and ps_* (body.html, core.js, ex.js, ui.js; ps_tasks.js: Common tasks),
              fr_* (file reader used by the Data Notebook: fr_unzip.js, fr_read.js, fr_xlsx.js, fr_core.js, fr_ex.js)
              nb_* (Data Notebook: nb_body.html, nb_steps.js (the steps that change the data), nb_ui.js)
+             sn_* (Python Snippets: sn_body.html, sn_core.js, sn_ex.js, sn_ui.js)
 src/brand/   logo files: the F waffle icon on tool pages and as favicon; the home page shows the owner's "foster BI services" white lockup PNG, as the Power BI toolkit does
 src/build.py builds every page into the repo root:  python src/build.py   (Python 3, no packages)
 src/tests/   node run.js  (needs Playwright and Chrome); adfcoretest, pycoretest and pscoretest need only Node and
@@ -56,6 +57,7 @@ src/tests/   node run.js  (needs Playwright and Chrome); adfcoretest, pycoretest
 | python-notebook-generator | `dep.` | optional |
 | python-script-generator | `des.` | optional |
 | data-notebook | `dnb.` | none |
+| python-snippets | `dsn.` | optional |
 
 Adding a tool: parts in `src/parts/`, an entry in `PAGES` in build.py, `S.TOOLS` and `S.NEXT` in suite.js, a card in
 home_ui.js, a row in README.md, checks in `src/tests/` (run it through storagetest.js too).
@@ -451,6 +453,38 @@ pandas, loaded from another server. So it is a notebook with no code over the `f
   saved (and the side panel's tab and hidden state), never the steps (they hold filter values). No saved-work bar (nothing to save; the exception to `S.jobs`).
   Check: `nbpagetest.js` (the side panel at wide and narrow sizes, Fix all, the Result and its downloads, a lookup; with Python: Parquet, Delta, and the Excel
   workbooks from `xlsx_make.py`, downloads read by openpyxl).
+
+## Python Snippets (`sn_*`)
+
+Added Dec 2026 (owner: "assist me writing python code for common data engineering tasks": merging data, grouping and
+aggregating, checking referential integrity, validating data types; "focused on those without a ton of experience but want
+to learn it and not always just be handed the answer"; "maybe all I really need is a snippet page - don't remove the other
+just yet"). Code to paste into your own notebook or script, not a whole program.
+
+- `N.build(cfg, lib)` (sn_core.js, no DOM) returns { title, intro, steps [{id, title, why, hint, code}], mistakes, verify,
+  code }. Every step has the same id in pandas and PySpark, so each step can show "See it in <the other library>". The
+  whole snippet repeats each step's why as comments. Mode "Let me try first" (`cfg.mode = 'try'`) shows the why and a hint
+  and hides each step's code until asked (reveal state isn't saved).
+- Tasks: merge (keys as one comparable text key per row, `key_text`, loose = trimmed + capitals ignored; empty keys never
+  match (pandas would match NA to NA); repeated right keys stop / first / allow; left, inner, full outer (outer takes the key
+  from the right for right-only rows); `_match` "both / only in A / only in B"), group (named aggregations; text numbers
+  cleaned first with counts of what was left out; sum, average, min, max, median, count, rows, distinct, latest/earliest by
+  an order column; dropna=False by default; having, % of total, sort), ri (orphans with isin / a left join to distinct
+  parent keys; empty key allowed or an orphan; report / split / stop; repeated parent keys; unused parents), types
+  (EXPECTED dict of column -> (type, required), every value read with coerce / try_cast and compared with the original;
+  report per column with examples; convert, split rejects with `_problems`, or stop). PySpark uses try_cast /
+  try_to_timestamp (Databricks Runtime 13.3+), max_by, F.median (3.4+).
+- Step 2 takes each table's name in code and its header row; rows pasted under the header suggest types (`N.inferType`,
+  ids stay text) and are never saved (`save` keeps the first line only).
+- Copilot (optional): "Explain it to me" (asks for a step-by-step explanation and an exercise without the answer) or "Change
+  it" (reply `@@@ CODE @@@` / `@@@ WHAT CHANGED @@@`; `N.aiParse` flags imports of os/subprocess/requests..., file writes,
+  eval/exec, pandas inside PySpark, and column names neither in the tables nor made by the code).
+- Typing in a text box never redraws the form on change (it moved focus away from the box just clicked); a renamed result
+  is renamed where a filter, % or sort uses it. No saved-work bar (settings are quick to redo).
+- Checks: `sncoretest.js` RUNS every task in pandas and in local Spark (`sn_run.py`; pyspark 4.3 + Java here; skipped
+  without pyspark) on small generic tables with text numbers, a leading-space key, an orphan, an empty key and a bad
+  date, and parses every option combination; `snpagetest.js`. Found that way: pandas read_csv turns "N/A" into empty itself
+  (now a mistake listed for pandas). Not run on Databricks itself.
 
 ## Not yet run in a real factory or workspace
 
