@@ -1,0 +1,129 @@
+<div class="wrap">
+
+  <header class="top">
+    <div class="brandbar">
+      <img src="@@ICON@@" alt="Foster BI Services">
+      <div class="txt">
+        <span class="eyebrow">Data engineering toolkit</span>
+        <h1>Python Snippets</h1>
+        <p class="lede">Code for common data engineering tasks, in pandas or PySpark, written in small steps that say what each part does and why. Read it, try it yourself first if you like, then make it yours. No AI needed; Copilot is optional.</p>
+      </div>
+      <button type="button" class="clear-btn" id="clearEntries" aria-controls="clearConfirm" aria-expanded="false">Clear entries</button>
+    </div>
+    <div class="clear-confirm" id="clearConfirm" role="alertdialog" aria-labelledby="clearMsg" hidden>
+      <span id="clearMsg"><b>Clear all entries?</b> This empties every box on this page and removes what this page saved in your browser. It can&rsquo;t be undone.</span>
+      <span class="btns"><button type="button" class="btn danger" id="clearYes">Clear entries</button><button type="button" class="btn" id="clearAllPages">Clear all pages</button><button type="button" class="btn" id="clearNo">Cancel</button></span>
+    </div>
+    <div class="clear-done msg ok" id="clearDone" role="status" hidden>Entries cleared. Choose a task in Step 1.</div>
+    <div class="banner" id="exampleBanner" hidden>
+      <span><strong>Example loaded.</strong> An orders table and a customers table, to show what the page writes. Pasting your own columns in Step 2 replaces the example.</span>
+      <span class="btns"><button class="btn" id="startOwn" type="button">Start with my own</button></span>
+    </div>
+  </header>
+
+  <section class="step" aria-labelledby="s1">
+    <div class="step-num">Step<b>1</b></div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2 id="s1">Choose a task</h2>
+        <p>Pick what you need to do. Every task works the same way in both libraries; the steps line up, so you can learn one and see the other.</p>
+      </div>
+      <div class="sntasks" id="taskPick" role="radiogroup" aria-label="Task"></div>
+      <div class="qgrid">
+        <div class="lab">Write it in
+          <div class="seg" role="radiogroup" aria-label="Library">
+            <label><input type="radio" name="lib" value="pandas" data-k="lib"><span>pandas</span></label>
+            <label><input type="radio" name="lib" value="pyspark" data-k="lib"><span>PySpark (Databricks)</span></label>
+          </div>
+        </div>
+        <div class="lab">How do you want it?
+          <div class="seg" role="radiogroup" aria-label="How to show the code">
+            <label><input type="radio" name="mode" value="show" data-k="mode"><span>Show the code</span></label>
+            <label><input type="radio" name="mode" value="try" data-k="mode"><span>Let me try first</span></label>
+          </div>
+          <span class="hint" id="modeHint"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-num">Step<b>2</b></div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2 id="s2">Your tables</h2>
+        <p>The name each table has in your code, and its column names: paste the header row from Excel, a CSV or <span class="mono">df.columns</span>. For the type check, paste a few rows under it too and the page suggests a type for each column (only the header is kept).</p>
+      </div>
+      <div class="sntables">
+        <div class="sntable">
+          <h3 id="aTitle">Table</h3>
+          <label class="lab">Name in your code <span class="hint">the variable that holds it</span><input type="text" class="plain" data-k="a.name" spellcheck="false" autocomplete="off" placeholder="orders"></label>
+          <label class="lab">Columns <span class="hint">the header row, and optionally a few rows</span><textarea data-k="a.head" data-own spellcheck="false" rows="4" placeholder="order_id,customer_id,order_date,amount"></textarea></label>
+          <p class="note small" id="aCols"></p>
+        </div>
+        <div class="sntable" id="bBox">
+          <h3 id="bTitle">Second table</h3>
+          <label class="lab">Name in your code<input type="text" class="plain" data-k="b.name" spellcheck="false" autocomplete="off" placeholder="customers"></label>
+          <label class="lab">Columns <span class="hint">the header row</span><textarea data-k="b.head" data-own spellcheck="false" rows="4" placeholder="customer_id,name,tier"></textarea></label>
+          <p class="note small" id="bCols"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-num">Step<b>3</b></div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2 id="s3">Settings</h2>
+        <p id="formLede"></p>
+      </div>
+      <div id="taskForm"></div>
+      <div id="setupMsg" class="msgs" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s4">
+    <div class="step-num">Step<b>4</b></div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2 id="s4">The code, step by step</h2>
+        <p>Run the steps in order in one notebook or script, after the cell that loads your tables. Read each line it prints: the counts are how you find out something didn&rsquo;t match.</p>
+      </div>
+      <div id="learn">
+        <div class="snintro" id="snIntro"></div>
+        <ol class="snsteps" id="snSteps"></ol>
+        <div class="sncols">
+          <div><h3>Common mistakes</h3><ul class="checklist" id="snMistakes"></ul></div>
+          <div><h3>Check your result</h3><ul class="checklist" id="snVerify"></ul></div>
+        </div>
+        <div class="codebox"><div class="codebox-bar"><span class="t" id="codeTitle">Whole snippet</span><span class="r"><button class="btn" type="button" id="showAll" hidden>Show the whole snippet</button><button class="btn" type="button" data-save="py">Download .py</button><button class="btn primary" type="button" data-copy="code">Copy all</button></span></div><pre class="tall" id="codeView"></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s5">
+    <div class="step-num">Step<b>5</b></div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2 id="s5">Ask Copilot <span class="pill">optional</span></h2>
+        <p>Copilot can explain the snippet in other words and set you an exercise, or change it for something the settings don&rsquo;t cover. The page writes the prompt with your snippet and columns in it, and checks a changed version before you use it.</p>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="What to ask">
+        <label><input type="radio" name="aiKind" value="explain" data-k="aiKind"><span>Explain it to me</span></label>
+        <label><input type="radio" name="aiKind" value="change" data-k="aiKind"><span>Change it</span></label>
+      </div>
+      <label class="lab"><span id="aiReqLabel">What should it also do?</span><textarea data-k="aiReq" spellcheck="true" rows="3" id="aiReq"></textarea></label>
+      <div class="codebox"><div class="codebox-bar"><span class="t">Prompt for Copilot</span><span class="r"><button class="btn primary" type="button" data-copy="prompt">Copy prompt</button></span></div><pre class="short" id="promptView"></pre></div>
+      <div id="replyBox">
+        <label class="lab">Copilot&rsquo;s reply <span class="hint">paste the whole reply</span><textarea data-k="aiReply" spellcheck="false" rows="5" placeholder="@@@ CODE @@@ ..."></textarea></label>
+        <div id="replyMsg" class="msgs" aria-live="polite"></div>
+        <div id="replyOut" hidden>
+          <div class="codebox"><div class="codebox-bar"><span class="t">Copilot&rsquo;s version</span><span class="r"><button class="btn" type="button" data-save="ai">Download .py</button><button class="btn primary" type="button" data-copy="ai">Copy</button></span></div><pre class="tall" id="aiView"></pre></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Everything runs in this page. Nothing is sent anywhere; your entries are saved only in this browser. Check everything before you use it: generated code can be wrong, so run it on a copy first.</footer>
+</div>

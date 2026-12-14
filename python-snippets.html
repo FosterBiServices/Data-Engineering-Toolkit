@@ -1,0 +1,1818 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python Snippets</title>
+<meta name="description" content="Code for common data engineering tasks in pandas or PySpark (merge, group and aggregate, referential integrity, data types), in small steps that explain what each part does and why.">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAOoElEQVR4XuVbe4xc11n/nXNf89jZXa/tPEntBDtu3ToN0IaaAEEVKK1oC3+wEm4ECkhVhYRaBBJIoGIiBBIgqhZVIEQbVU2rIBYJmrZKC2ooQZFpKdDGdRrHEOImOHb92vXuvO7roN935s7cuXNnfMfYjaP85PHcvXPmzPm+8z1+5zvnKkxCAYcV8FAKQDcO/OL9UMnPmhQHocwuBbQAtrkuYQywCaNOKo0jMM7fd45+6ksAUuCwBh4yAPgaoiCINKLgqN116Oc1nN8A1FuU0jAmBfga//51CAUojeGYYb6eIvnT3tOP/rUd7EhGIqeAVQdYSxbuXt2Zpv5fKe39DAU2aWxgkEIZ9sz21+vsZzCgIRhloKCVdhUVYtLos1qH79v6xtpZDGTNKcBqJbhr9XYHweNKu/tMHMZQRos6X9XgLKpUub5r0vh4gv47+0+v/U9mCfR3Co/W639hW+KlR5R295okjKCU96qWuwhjIuX4nknjE06kD24++8hF4DA0Vp+hSaexG39SOX4l4bVWcBw9+dLjxkKHcbQpfeX9iNdT2xUczlHl/Wk1FttKQrvyOLGUkbJKYFx9xnZfP/DAz2nHXzNxP4aCO2vmlVLodPswUTzZTGs0mjUbXBQQxhpR5Aza5SRRBjU/Hg46NQq90AUYZvKuDMDzEvhuKuGd6IQeQMOVYDx6126CupcM202FQazcwE2TcLV79DN/q3DfYbd+4cS/K+0eQBozzGcjngCFD8MIb37D7bhz981IjbFh0UCs4sL6Fv7pq8fgOEAUO7hlqY0fvu0c0tzksH2UaPzz8zehE1ldN7wY991xGp4zEpTQCvjqiztwaqMJz02RpAo/tvs0tjdDcKSZ+J4Gjp9t4ejplTFlTUEC7WqTxke7K3t/SDXuOnQ/4HwRJjGDKF8KrRR6/RB7dt2M/3jsT1AP/NJ2D/7Wx/DI33wZzaUWHv+lL+DevReQhlYYIkkBpw589Ik78WuPvU3ufeQ9/4oPvv05JF26gm1HpWkfeOrECt758P1o93wc+sH/wqcfeAppPOpP7EAD57cc/MifvwvPn28hEEuYlaw4c44Ckne4JsWqdhyYNE2hZs9+HCW45cYVET6OEyhKNbBE/u17LvbRMiKDxVqE71tqo91WCBMFxYb8yURhmzLYu+MS1MBveZ32FNa7jC3MYvyn4EdG+lishdjcqmPPjg0R7EJHwR20Y59pCiwGCW5e7OK5s0uoIZnNVpgVtOOkSbLqQuGgkByb56f7jjg2RFBjjARAukQG49AdFELGBg7KKDF1CW7sPgtSmrNnJD5k4DXvcfYZ5Ph9+jy/yz7YF8F2VGS+nbiKBmi/scSGClBGWZlxUCuo11mGVy3fU8i84EXkPytG8Dzyn12VdnMxNGFGoOychuY89JYzk0XkMtA6hlYxIzPlP7sq7eYm6TK4JsNwRbuxv+C6NH1G+VQCY4Y4Scg7JQ5IVlBG/JRmyeidNeU1AyEjfgZe2/s5lzJKIj37yHI829Ed2Gd+0AyYNf6enqHxcqiZOT8P8XvPwemzFxHFCTx3PFs6js0Kz7/0XShPYbPv4cxWDbtv7AGh9WvRYWqg6sDJ9YVhpOa10ziNFdL3LDTQLHzg2JkaLvV8KCfFyfUWtGuwsznqTybSATbaGmc266KEedSgGgfeW7k9/bvfj/C2H7gTb/j+W5FSGMWwxMCkcf7iJh5/8j/FVKLEwe6VTdy766wEqGzG2DpKHfzjiVtESUQriPBTe0/B04zetqXIpYCnTu7ECxdaQ4v5yT2nsL3ZH1oB9eS5Bt8+s4Svv7SjCg8Yj0XzKEAGpTW2tjpAp5djYgO4LprbWmItNPl+rBGH5byqViswwV65Mbp+giDPBKm0kfeM4KZo+hWYYAGVXYCgz/f7IXasLOGmfbsGgip511pjs93Fiy+fQy3whSUGboJWbdLAOGuhkE4721qlWG7FpdmA7TJSw99ZakTCOvPgX1FiECezqFw5KiuAph7FMW5YWcKXPvkh7CXhSSm4VQDFbHd6eO+vfwRf/pdvot6sYWWphUYjsFk2B1rHxY02LtGSACwuNLBtqTmRDRgPOp0+zl3clN+gYm/YvmilLNLrKMGZ8+tIkgE9r4jKa33OftiPsO+OW/HGvbdJtK8FnrwHvidBcftyCz9xzxuR9EI4jiMDlvw8KKVk71RavTai0rzmvWI7fpd98DNaFH9PslChTyIIXLgSmCuHNEFlC8gQJ6nMPGFTmzVHsQZl0A+joR1aTlCSZYVL5PmCpb9lKPKKaZwh324ezK0ACp2ZfZH1XY4lXo+o7AJVMW2GrlfMbQHijymZWzpmAWSChMPknUOpZZfdLLk3xSsmMMXRKqGyAuy6W2Gr05OUx1ceLqsgALY6/cFqzg6fvKHon+JCBSWxeFvM73SpBLZIIsUPSbfTmfuVxIHKCuCs12s1HH32JD74+w/j7v23y70sDjBLnL14CZ/6u6+gttCQZfP59U0060HpTG5udYfBcuNSW/oqgqK2u/1ButWSZqUWWVAg2/XDGEyFs1aqZZiLCWbotHusbEz2pxRqzfpwlhToKmxWIC6KGYNWYO/zimlusopj1/4mF6qyDDShLEm1061jGipbgAxUKjoptOegvlAf61OKoFEssSBwPDHHduQLG8wPi9dczcWpllog0Yk8uDqdWMgIuYqcYTtxBalHlMSBK4y+1RUgpScjpOfjf/grePPrd9vF0IAJcmAXN7bwqw99HMf/+yUYXcdv3vc0Dt19Et0wqwgNqK/W+IMn3oQvfPt1Ism795/E77z9Wzk3sNZQ94FHv7ELH37yAAI3huu52L68IMvu/JovK9ayKFs1cGaorABHaWx2O3jrgT144D0/PtWkVt9xEL/7R5/GjTd7+MC9z+DW5RDRiBuJSwQN4P1bx/HYsV3Sz/vvOY577jiPfmdUFJVVngfsbLbxiX/bh0s9BztavsSUJF9mHiDwXWx2erJanccVKisgg0RmBixZ8TETWJ2TITJAZeyPrLATuuj0I4Qxzda2Y9GDRY4wYWHF3uN10ldoh0rqgAQtwE9tH/lNDxsr5p3n6ZhbAUSW2qymB2bNgkkhNXLg9jUqirK+ycJnsSbIe2yXCUsRs+9fS1x1JvhqwxVZQJkLMCAmajyXs36XvbLAzb9ZISoWRZNB26x6Thegq2cl8WuFuRUgtcExU7ei+YN71i2Y1xUafoxGYODpkckzgDkB4Ms22OC7TgonMGgmNu/bGGAkCLKPvBKEP5SkwSugAILKCkhMino9wDeffQGfeezJqWlw7YtH4C8EuNB28WdP7Z+aBv/ya/uGAY/XOxaiqWlwo0s+EaPdDVEL+lPTYMQjDXNqYi4mmBGhME4m9gYzIpRxBc4gNz+rESF3KhHqx+NEiJhGhOYVfi4LsGbJWoBGGoVo97Ym3XJAhbM01fTCCSrM6M7Ste+MqHDDi0qpMFs0udE5iNUUnAouy4JzTvwQlV3AQiFNEnzgwZ+euhj68MOfw/pGG9rRCIJg5mKIlkR4rotWgVrbX7OLoW6P5MYWZZeXm1MXQ1ypzovKCuDMtztdvOXAHnz0Q7889XdYwPzjj61hcfuS1Ah93y1dDrO/s+c3pJ+lxSYWF2oTCx2aNGuCp757EUmSoNVqYmW5Wbog4tm9fhQhnDMOVFaAxPbUYKHBgZYXRFgTWGgEQg4zf7Qps6CvweGGDOybh9HSYsNBTsyKwOyTLlBcEVrS9D1YDRK2FG63xotBhwpgWToPmxQLKFu1ljSsurit2q4MV50JXmkweqVQ2QUyMAKPTHBUjbPb5ld3ofK9wNwKcB3WAyeNzm5sKKkXZHlqal4u+Ku0K/WVcb/ONk7KMPW3LoPKLsBlqB94OP78/+LYiRel+tPjUjeKZTOEW+asAX7la8fg1HyJ2jxURRvJDlVk77Sgbi8cDo3XWX4fawtIH3bThYe0IsTcKyz0SfT7sdQh5znuIKl2nt3hrPKy1Gripp3LMzdHMzJkt6vGwc8oSBYvKLQ9eDFpWVYoC36PgVYOZxXAUp3drr/cnI9jLheQHd/Ax7kLGzj30pmZ2+PZgFmhKQvT+QVVRqMnNWV3oTLF2A1ae0hrrM9Cu3kwlwLEDHshfvSt+2cekJC0JwcXHFHYGHcdbKezHyqUYL+NZt0Kmue5g+14HsfJZpYlMbLMfDuxTHHF8i32WaisAA6y2w+x7/Zb8MQjvzdxRCbD+377L/CJR/8BC8sL2LmyiFrNn2SCSmH9UkdiBrG8tIDlxcZQIRkoGBX18tl1Me9Ws44bdiyWlMTsbtWpMxfEQuYJiJUVILXAKMFNO7eJ8Pyh/CGpKInhux5233YDDEvng90jDmxi8aJ4+GkUf3ktDK/QUPYPpB9bh2Q7mv8kExyU09hnLmZUARVQfWtNDkpagTiYvKYNHBloVHaIugTFrbEqmFYKnTPu5cEHItCeJ3XMysXEPOb3ykLU1uahsu/Ys2nFgyzluBzbu5ol62sHHhOVzZXv8P8jUt/nMzaXg+Rrx8aDxK4I8+8UPjsoKdYwo79iWXwaxrbV/h+2Pm74yliZcYS7TGvG8HiVuMNUCAnxHIm0zAZUBHO53a3VQoGpmOdeeBnKY1BLEaeDYKj49NLoRSLD1JZB0pwebyPttZY+svOIEuHlcHShrZxZMEjtTuzloYymzJT9mjwwka0VqJz82sDCHqwkrc3cxRY+PB5eHl88kweElv5ms892cjahwBe4NU4uUMFKxh+Y4JCuxSMzRLZCLENxQTV923t8N1hSZYmzVt4en3hkZnXVwdpaUn/Toc9pt/YuE0sBbuYTY3l6Ou5b3PuraIavBPjkmFvz0rj3+e63Hn03ZddY2y8VJTd2HzRJeIKPlrHhrPHJLhCDYPF1vQvPx+aS8ARlpcyUffCo7GFsPvvI+USF9xuTHFdu4NFUqqbG6xt8cFKeFPMoG2WkrHxmkA+L5hLLa/rR2Qyv6Yenh3hNPT7/f9EB4uCl8YvvAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMCIgZmlsbD0iIzBBMkQ1QSI+PC9yZWN0PjxyZWN0IHg9IjY4IiB5PSI0NCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiByeD0iMiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjEyIj48L3JlY3Q+PHJlY3QgeD0iMzYiIHk9IjYwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIiBmaWxsLW9wYWNpdHk9IjAuMTIiPjwvcmVjdD48cmVjdCB4PSI1MiIgeT0iNjAiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgcng9IjIiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC4xMiI+PC9yZWN0PjxyZWN0IHg9IjY4IiB5PSI2MCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiByeD0iMiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjEyIj48L3JlY3Q+PHJlY3QgeD0iMzYiIHk9Ijc2IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIiBmaWxsLW9wYWNpdHk9IjAuMTIiPjwvcmVjdD48cmVjdCB4PSI1MiIgeT0iNzYiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgcng9IjIiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC4xMiI+PC9yZWN0PjxyZWN0IHg9IjY4IiB5PSI3NiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiByeD0iMiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjEyIj48L3JlY3Q+PHJlY3QgeD0iMzYiIHk9IjI4IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIiBmaWxsLW9wYWNpdHk9IjAuMTIiPjwvcmVjdD48cmVjdCB4PSI1MiIgeT0iMjgiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgcng9IjIiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC4xMiI+PC9yZWN0PjxyZWN0IHg9IjY4IiB5PSIyOCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiByeD0iMiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjEyIj48L3JlY3Q+PHJlY3QgeD0iMjAiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIj48L3JlY3Q+PHJlY3QgeD0iMjAiIHk9IjI4IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIj48L3JlY3Q+PHJlY3QgeD0iMjAiIHk9IjQ0IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIj48L3JlY3Q+PHJlY3QgeD0iMjAiIHk9IjYwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIj48L3JlY3Q+PHJlY3QgeD0iMjAiIHk9Ijc2IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIj48L3JlY3Q+PHJlY3QgeD0iMzYiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRjJBOTAwIj48L3JlY3Q+PHJlY3QgeD0iNTIiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRjJBOTAwIj48L3JlY3Q+PHJlY3QgeD0iNjgiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRjJBOTAwIj48L3JlY3Q+PHJlY3QgeD0iMzYiIHk9IjQ0IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRjJBOTAwIj48L3JlY3Q+PHJlY3QgeD0iNTIiIHk9IjQ0IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRjJBOTAwIj48L3JlY3Q+PC9zdmc+">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --brand:#0A2D5A;
+  --gold:#F2A900;
+  --gold-ink:#1A1300;
+  --bg:#F2F5FA;
+  --surface:#FFFFFF;
+  --surface-2:#EAF0F8;
+  --ink:#121B2B;
+  --muted:#51607A;
+  --line:#D3DCE9;
+  --accent:#0A2D5A;
+  --accent-ink:#FFFFFF;
+  --accent-soft:#E2ECF8;
+  --code-bg:#F6F8FC;
+  --ok:#23734A; --ok-soft:#E1F1E7;
+  --warn:#8F5200; --warn-soft:#FBEFD9;
+  --err:#AF2A22; --err-soft:#FBE4E1;
+  --info:#2F5B8A; --info-soft:#E3ECF6;
+  --ws:#A3B2C8;
+  --band:#0A2D5A; --band-ink:#FFFFFF; --band-muted:#BFD3EE;
+  --sans:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --cond:"IBM Plex Sans Condensed","IBM Plex Sans","Arial Narrow",-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0A1220; --surface:#111C2E; --surface-2:#172538; --ink:#E6ECF6; --muted:#9AA8BF;
+    --line:#24334B; --accent:#F2A900; --accent-ink:#1A1300; --accent-soft:#2A2410; --code-bg:#0D1726;
+    --ok:#6FCF97; --ok-soft:#1A3326; --warn:#F0B35A; --warn-soft:#3A2C14; --err:#F08A80; --err-soft:#3C1E1B;
+    --info:#8DB6E6; --info-soft:#1A2A40; --ws:#3D4F6B;
+    --band:#0A2D5A; --band-ink:#FFFFFF; --band-muted:#BFD3EE;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0A1220; --surface:#111C2E; --surface-2:#172538; --ink:#E6ECF6; --muted:#9AA8BF;
+  --line:#24334B; --accent:#F2A900; --accent-ink:#1A1300; --accent-soft:#2A2410; --code-bg:#0D1726;
+  --ok:#6FCF97; --ok-soft:#1A3326; --warn:#F0B35A; --warn-soft:#3A2C14; --err:#F08A80; --err-soft:#3C1E1B;
+  --info:#8DB6E6; --info-soft:#1A2A40; --ws:#3D4F6B;
+  --band:#0A2D5A; --band-ink:#FFFFFF; --band-muted:#BFD3EE;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px;padding-block:28px 64px;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:30px;letter-spacing:-.01em}
+h2{font-size:21px}
+h3{font-size:15px;font-weight:600}
+p{margin:0}
+code,.mono{font-family:var(--mono);font-size:.9em}
+a{color:var(--accent)}
+
+/* header */
+.top{display:flex;flex-direction:column;gap:14px}
+.brandbar{display:flex;gap:18px;align-items:center;background:linear-gradient(90deg,var(--band) 30%,color-mix(in srgb,var(--band) 25%,transparent)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='102'%3E%3Crect x='4' y='4' width='26' height='26' rx='5' fill='%23fff' fill-opacity='0.06'/%3E%3Crect x='38' y='4' width='26' height='26' rx='5' fill='%23fff' fill-opacity='0.09'/%3E%3Crect x='72' y='4' width='26' height='26' rx='5' fill='%23fff' fill-opacity='0.05'/%3E%3Crect x='106' y='4' width='26' height='26' rx='5' fill='%23fff' fill-opacity='0.07'/%3E%3Crect x='4' y='38' width='26' height='26' rx='5' fill='%23fff' fill-opacity='0.08'/%3E%3Crect x='38' y='38' width='26' height='26' rx='5' fill='%23fff' fill-opacity='0.05'/%3E%3Crect x='72' y='38' width='26' height='26' rx='5' fill='%23fff' fill-opacity='0.11'/%3E%3Crect x='106' y='38' width='26' height='26' rx='5' fill='%23fff' fill-opacity='0.06'/%3E%3Crect x='4' y='72' width='26' height='26' rx='5' fill='%23fff' fill-opacity='0.05'/%3E%3Crect x='38' y='72' width='26' height='26' rx='5' fill='%23fff' fill-opacity='0.07'/%3E%3Crect x='72' y='72' width='26' height='26' rx='5' fill='%23fff' fill-opacity='0.06'/%3E%3Crect x='106' y='72' width='26' height='26' rx='5' fill='%23fff' fill-opacity='0.09'/%3E%3C/svg%3E") right -4px top -4px/136px 102px,var(--band);color:var(--band-ink);border-radius:14px;padding:18px 22px;border-bottom:4px solid var(--gold)}
+.brandbar img{width:64px;height:64px;flex:none;border-radius:13px;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.25)}
+.brandbar .txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.brandbar .eyebrow{font-family:var(--cond);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.brandbar h1{color:var(--band-ink)}
+.lede{color:var(--band-muted);max-width:62ch}
+@media (max-width:520px){.brandbar{padding:14px 16px;gap:12px}.brandbar img{width:48px;height:48px;border-radius:10px}h1{font-size:25px}}
+.dest{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.dest .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;width:100%}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:12.5px;color:var(--muted);font-weight:500}
+input[type=text]{font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:210px;max-width:100%}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+
+.banner{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--info-soft);color:var(--ink);border:1px solid color-mix(in srgb,var(--info) 30%,transparent);border-radius:10px;padding:10px 14px;font-size:14px}
+.banner strong{color:var(--info)}
+.banner .btns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* steps */
+.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 18px}
+.step-num{font-family:var(--cond);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-top:5px}
+.step-num b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#0A2D5A;font-size:22px;line-height:1;letter-spacing:0;margin-top:8px}
+.step-body{display:flex;flex-direction:column;gap:14px;min-width:0}
+.step-head{display:flex;flex-direction:column;gap:4px}
+.step-head p{color:var(--muted);max-width:70ch}
+@media (max-width:640px){
+  .step{grid-template-columns:1fr;padding:16px}
+  .step-num{display:flex;align-items:center;gap:8px;padding-top:0}
+  .step-num b{width:28px;height:28px;font-size:15px;margin-top:0}
+}
+
+ol.how{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px;max-width:70ch}
+ol.how li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
+.note{font-size:13.5px;color:var(--muted);max-width:74ch}
+
+/* code blocks */
+.codebox{position:relative;border:1px solid var(--line);border-radius:8px;background:var(--code-bg);min-width:0}
+.codebox-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:7px 8px 7px 12px;border-bottom:1px solid var(--line)}
+.codebox-bar .t{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.codebox-bar .r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+pre{margin:0;padding:12px 14px;overflow:auto;font-family:var(--mono);font-size:13px;line-height:1.55;tab-size:4;-moz-tab-size:4;color:var(--ink);white-space:pre}
+pre.tall{max-height:420px}
+pre.short{max-height:260px}
+.ws-tab{color:var(--ws)}
+.tok-kw{color:var(--accent);font-weight:500}
+.tok-com{color:var(--muted);font-style:italic}
+.tok-str{color:var(--warn)}
+
+textarea{width:100%;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--ink);background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;resize:vertical;tab-size:4}
+textarea.big{min-height:170px}
+textarea.mid{min-height:120px}
+textarea.req{font-family:var(--sans);font-size:14.5px;min-height:118px}
+
+/* buttons */
+button{font:inherit;cursor:pointer}
+.btn{font-family:var(--sans);font-size:13.5px;font-weight:500;border-radius:6px;padding:6px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08);color:var(--accent-ink)}
+.btn:focus-visible,.chip:focus-visible,.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.btn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+
+/* summary chips */
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stat{display:flex;align-items:baseline;gap:6px;background:var(--surface-2);border-radius:999px;padding:4px 12px;font-size:13.5px}
+.stat b{font-variant-numeric:tabular-nums;font-weight:600}
+.msg{font-size:13.5px;border-radius:8px;padding:8px 12px}
+.msg.err{background:var(--err-soft);color:var(--err)}
+.msg.warn{background:var(--warn-soft);color:var(--warn)}
+.msg.ok{background:var(--ok-soft);color:var(--ok)}
+
+/* table picker */
+.picker{display:flex;flex-direction:column;gap:8px}
+.picker-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:12.5px;border-radius:999px;padding:4px 10px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.chip small{font-family:var(--sans);color:var(--muted);margin-left:4px}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);font-size:13px;text-decoration:underline;text-underline-offset:2px}
+.chip.remote{border-style:dashed}
+.chip .src{font-family:var(--sans);font-size:11px;color:var(--info);margin-left:5px}
+details.extra{border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+details.extra summary{cursor:pointer;padding:9px 12px;font-size:14px;font-weight:500}
+details.extra summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.extra-body{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}
+.stat.remote{background:var(--info-soft);color:var(--info)}
+.details-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.detail-list{display:flex;flex-direction:column;gap:12px}
+.detail-list:empty{display:none}
+.dcard{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--surface)}
+.dcard-head{display:flex;gap:10px;align-items:center}
+.dcard-head input{flex:1;width:auto;font-family:var(--sans);font-weight:500}
+.dtag{font-family:var(--cond);font-weight:600;font-size:13px;background:var(--gold);color:#0A2D5A;border-radius:6px;padding:3px 8px;flex:none}
+.dcard label.lab{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500;color:var(--ink)}
+.dcard label.lab .hint{font-weight:400;color:var(--muted)}
+.dcard textarea{min-height:58px;font-family:var(--sans);font-size:14px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.dbox{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--code-bg);min-width:0}
+.dbox .t{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+.dbox select{width:100%}
+select{font-family:var(--sans);font-size:13.5px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;max-width:100%}
+select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.addrow{display:flex;gap:6px}
+.addrow select{flex:1;min-width:0}
+.tchips{display:flex;flex-wrap:wrap;gap:5px}
+.tchip{font-family:var(--mono);font-size:12px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:999px;padding:2px 4px 2px 9px;display:inline-flex;gap:4px;align-items:center}
+.tchip button{border:0;background:none;color:var(--muted);font-size:14px;line-height:1;padding:0 4px;border-radius:50%}
+.tchip button:hover{color:var(--err)}
+.dpaths{font-size:13px;display:flex;flex-direction:column;gap:4px}
+.dpaths .no{color:var(--warn);font-weight:600}
+.dpaths .mono{font-size:12.5px}
+.tip{font-size:13.5px;color:var(--ink);background:var(--surface-2);border-radius:8px;padding:9px 12px;max-width:none}
+.tip b{color:var(--accent)}
+.vals{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none}
+.vals li{font-size:13px}
+.vals .mono{font-size:12.5px}
+.stat.limited{background:var(--warn-soft);color:var(--warn)}
+
+.opts{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
+.opts label{display:flex;gap:7px;align-items:center}
+input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.count.high{color:var(--warn)}
+
+/* segmented */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--surface)}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;padding:6px 12px;font-size:13.5px;color:var(--muted);cursor:pointer}
+.seg input:checked+span{background:var(--accent);color:var(--accent-ink)}
+
+/* review table */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+td.nm{font-family:var(--mono);font-size:13px;white-space:nowrap}
+td.fmt{font-family:var(--mono);font-size:12.5px;white-space:nowrap;color:var(--muted)}
+td ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:2px}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.replace{background:var(--info-soft);color:var(--info)}
+.pill.err{background:var(--err-soft);color:var(--err)}
+.pill.skip{background:var(--surface-2);color:var(--muted);border:1px dashed var(--line)}
+.muted{color:var(--muted)}
+
+.out-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.apply{font-size:14px;max-width:74ch}
+.apply ol{margin:6px 0 0;padding-left:1.3em;display:flex;flex-direction:column;gap:3px}
+.small{font-size:13px}
+footer{font-size:12.5px;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+/* ---------- Measure Describer ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+.field.grow{flex:1 1 220px}
+.field.grow input{width:100%}
+.chk{display:flex;gap:7px;align-items:center;font-size:14px;padding-bottom:7px}
+.list-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-bottom:-6px}
+.list-actions{display:flex;gap:14px;flex-wrap:wrap}
+.mlist{border:1px solid var(--line);border-radius:8px;max-height:320px;overflow:auto;background:var(--surface)}
+.mrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:7px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+.mrow:last-child{border-bottom:0}
+.mrow:hover{background:var(--surface-2)}
+.mname{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
+.mmeta{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.mdesc{font-size:11px;color:var(--ok);background:var(--ok-soft);border-radius:999px;padding:1px 8px}
+@media (max-width:560px){.mrow{grid-template-columns:auto minmax(0,1fr)}.mmeta,.mdesc{grid-column:2}}
+.style-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label.lab{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500;color:var(--ink)}
+label.lab .hint{font-weight:400;color:var(--muted)}
+#houseRules{font-family:var(--sans);font-size:14px;min-height:64px}
+.batchnav{display:inline-flex;gap:6px;align-items:center}
+.btn:disabled{opacity:.4;cursor:default}
+.coverage{display:flex;flex-direction:column;gap:9px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface)}
+.cov-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.cov-num{font-family:var(--cond);font-size:30px;line-height:1;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.cov-label{font-size:14px;color:var(--muted)}
+.cov-bar{height:10px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.cov-bar span{display:block;height:100%;background:var(--gold);border-radius:999px}
+.review-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.review td.ck,.review th.ck{width:34px;text-align:center}
+.review td{vertical-align:top}
+.review .nm .sub{font-family:var(--sans);font-size:11.5px;color:var(--muted);white-space:normal}
+.review .dcell{min-width:260px;width:62%}
+.review textarea{font-family:var(--sans);font-size:14px;min-height:54px;padding:7px 9px}
+.review textarea:disabled{opacity:.6}
+.review .dcell ul{margin-top:6px;font-size:12.5px;color:var(--muted)}
+.edited{display:inline-block;margin-top:4px;font-size:11.5px;color:var(--info)}
+.pill.new{background:var(--ok-soft);color:var(--ok)}
+.pill.same{background:var(--surface-2);color:var(--muted)}
+.progress{display:flex;flex-direction:column;gap:6px}
+.progress .cov-bar span{background:var(--accent)}
+.reply-actions{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.msg.info{background:var(--info-soft);color:var(--info)}
+.msg + .msg{margin-top:6px}
+.mdesc.drafted{color:var(--info);background:var(--info-soft)}
+.mdesc.skip{color:var(--muted);background:var(--surface-2);border:1px dashed var(--line)}
+.review .again{display:block;margin-top:6px;font-size:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Prep for AI Writer ---------- */
+.ready{display:flex;flex-direction:column;gap:12px}
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.meter{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.mhead{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.mpct{font-family:var(--cond);font-size:26px;line-height:1;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.mlabel{font-size:13.5px;color:var(--ink)}
+.mcount{font-size:12px;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
+.flags{display:flex;flex-direction:column;gap:8px}
+details.flag{border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+details.flag summary{cursor:pointer;padding:8px 12px;font-size:14px}
+details.flag summary b{color:var(--warn)}
+details.flag p,details.flag ul{margin:0 12px 10px}
+details.flag ul{padding-left:1.2em;font-size:13px;columns:2 260px;column-gap:24px}
+.tabbar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tabbar button{display:flex;flex-direction:column;gap:3px;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:12px 16px;cursor:pointer}
+.tabbar button .tn{font-family:var(--cond);font-weight:600;font-size:18px}
+.tabbar button .td{font-size:13px;color:var(--muted)}
+.tabbar button[aria-selected="true"]{border:2px solid var(--accent);padding:11px 15px;background:var(--accent-soft);box-shadow:inset 0 -4px 0 var(--gold)}
+.tabbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:560px){.tabbar{grid-template-columns:1fr}}
+.pane{display:flex;flex-direction:column;gap:22px}
+.pane[hidden]{display:none!important}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.qgrid .wide{grid-column:1/-1}
+.qgrid textarea{font-family:var(--sans);font-size:14px;min-height:62px}
+.qgrid input[type=text],.qgrid select{width:100%;font-family:var(--sans)}
+.qgrid .lab{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500}
+.qgrid .lab .hint{font-weight:400;color:var(--muted)}
+textarea.edit{font-family:var(--sans);font-size:14px;line-height:1.55;min-height:300px}
+.count.over{color:var(--err);font-weight:600}
+.review.syn input[type=text]{width:100%;font-family:var(--sans);font-size:14px}
+.review.syn td ul{margin-top:6px;font-size:12.5px;color:var(--warn)}
+.msg ul{margin:6px 0 0;padding-left:1.2em}
+.chk.small{font-size:13px;padding-bottom:0}
+
+/* ---------- Clear entries ---------- */
+.clear-btn{margin-left:auto;align-self:flex-start;flex:none;font-family:var(--sans);font-size:13.5px;font-weight:500;color:var(--band-ink);background:transparent;border:1px solid rgba(255,255,255,.55);border-radius:6px;padding:6px 12px;cursor:pointer}
+.clear-btn:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.clear-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.clear-confirm{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--err-soft);color:var(--ink);border:1px solid color-mix(in srgb,var(--err) 35%,transparent);border-radius:10px;padding:10px 14px;font-size:14px}
+.clear-confirm b{color:var(--err)}
+.clear-confirm .btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn.danger{background:var(--err);border-color:var(--err);color:#fff}
+.btn.danger:hover{filter:brightness(1.08);color:#fff}
+@media (max-width:520px){.brandbar{flex-wrap:wrap}.clear-btn{margin-left:0}}
+
+/* ---------- Data Engineering Toolkit additions ---------- */
+/* PC first (owner, Dec 2026): pages use more of a wide screen; they still fit a phone without scrolling sideways */
+.wrap{max-width:1320px}
+.suite-nav{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:-8px}
+.suite-nav a.home{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px}
+.suite-nav a.home:hover{border-color:var(--accent);background:var(--accent-soft)}
+.suite-nav a.home:focus-visible,.suite-nav select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.suite-nav .switch{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted)}
+.suite-nav select{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:60vw}
+.whatnext{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 22px;display:flex;flex-direction:column;gap:8px}
+.whatnext ul{margin:0;padding-left:1.2em}
+.sub{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.sub>h3{font-size:16px}
+.qgrid input[type=text],.qgrid input[type=time],.qgrid input[type=number]{width:100%;font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+.qgrid input.plain{font-family:var(--sans)}
+.qgrid select{padding:7px 8px}
+.qgrid .chk{padding-bottom:0}
+input[type=number]:focus,input[type=time]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.subtabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:0}
+.subtabs button{border:1px solid var(--line);border-bottom:0;background:var(--surface-2);color:var(--muted);border-radius:8px 8px 0 0;padding:7px 13px;font-size:13.5px;font-weight:500}
+.subtabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:inset 0 3px 0 var(--gold)}
+.subtabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabset{display:flex;flex-direction:column;gap:12px;min-width:0}
+.tabset>[data-pane]{display:flex;flex-direction:column;gap:12px;min-width:0}
+.tabset>[data-pane][hidden]{display:none!important}
+td.flowname{font-family:var(--mono);font-size:13px}
+td.flowname .ind{color:var(--ws)}
+.cond{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:1px 7px;margin-left:4px;background:var(--surface-2);color:var(--muted)}
+.cond.Succeeded{background:var(--ok-soft);color:var(--ok)}
+.cond.Failed,.cond.Skipped{background:var(--err-soft);color:var(--err)}
+.cond.Completed{background:var(--info-soft);color:var(--info)}
+.pill.high{background:var(--err-soft);color:var(--err)}
+.pill.medium{background:var(--warn-soft);color:var(--warn)}
+.pill.low{background:var(--surface-2);color:var(--muted)}
+.msgs{display:flex;flex-direction:column;gap:6px}
+.msgs:empty{display:none}
+.chips .chip{cursor:pointer}
+.checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:14px}
+.checklist label{display:flex;gap:8px;align-items:flex-start}
+.checklist input{margin-top:4px;flex:none}
+.maptable input[type=text]{width:100%;min-width:120px;font-size:13px;padding:5px 7px}
+.maptable select{font-size:13px;padding:4px 6px}
+.maptable td{vertical-align:middle;padding:5px 8px}
+.maptable td.ck,.maptable th.ck{text-align:center;width:44px}
+.rowlist{display:flex;flex-direction:column;gap:8px}
+.rowlist:empty{display:none}
+.rrow{display:grid;grid-template-columns:minmax(120px,1.2fr) minmax(110px,.9fr) minmax(120px,1fr) minmax(140px,1.6fr) auto;gap:8px;align-items:center}
+.rrow input[type=text]{width:100%;font-size:13px;padding:6px 8px}
+.rrow select{width:100%}
+.rrow .x{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;padding:2px 6px;border-radius:50%}
+.rrow .x:hover{color:var(--err)}
+@media (max-width:700px){.rrow{grid-template-columns:1fr 1fr}.rrow .x{justify-self:end}}
+.brandbar img.home-logo{height:52px;width:auto;max-width:100%;border-radius:0;box-shadow:none;align-self:flex-start;margin-bottom:10px}
+@media (max-width:520px){.brandbar img.home-logo{height:44px;width:auto;border-radius:0}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;text-decoration:none;color:var(--ink);border-top:4px solid var(--gold)}
+.card:hover{border-color:var(--accent);border-top-color:var(--gold)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card h3{font-size:19px;color:var(--accent)}
+.card p{font-size:14px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--surface-2);color:var(--muted)}
+.tag.ai{background:var(--info-soft);color:var(--info)}
+.about{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 22px;display:flex;flex-direction:column;gap:10px}
+.about ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.fix{margin-top:6px;font-size:13px;color:var(--ink);background:var(--surface-2);border-radius:6px;padding:6px 9px}
+.fix b{color:var(--accent)}
+.dcard .dcard-head{flex-wrap:wrap}
+.rrow.map3{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr)}
+.rrow.log4{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr) auto}
+@media (max-width:700px){.rrow.map3{grid-template-columns:1fr}.rrow.log4{grid-template-columns:1fr 1fr}}
+.stepctl{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.stepctl select,.stepctl input{flex:1 1 140px;min-width:0}
+/* ADF expression helper */
+.fxwrap { display: flex; gap: 4px; min-width: 0; }
+.fxwrap input { flex: 1; min-width: 0; }
+.fxbtn { flex: none; font: 600 12px/1 var(--mono); font-style: italic; padding: 0 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--accent); cursor: pointer; }
+.fxbtn:hover, .fxbtn:focus-visible { border-color: var(--gold); background: var(--accent-soft); }
+.fxback { position: fixed; inset: 0; background: rgba(10, 45, 90, .45); z-index: 50; display: flex; align-items: flex-start; justify-content: center; padding: 24px 10px; overflow-y: auto; }
+.fxback[hidden] { display: none; }
+.fxpanel { background: var(--surface); color: var(--ink); border-radius: 10px; width: 100%; max-width: 780px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 40px rgba(0,0,0,.25); min-width: 0; }
+.fxhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fxhead h2 { margin: 0; font-size: 18px; }
+#fxText { width: 100%; box-sizing: border-box; font-family: var(--mono); font-size: 13px; }
+.fxsec h3 { margin: 6px 0 4px; font-size: 13px; }
+.fxrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 3px 0; }
+.fxrow .nm { font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; margin-right: 4px; }
+.fxchip { font-size: 12px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--code-bg); cursor: pointer; color: inherit; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+.fxchip:hover, .fxchip:focus-visible { border-color: var(--gold); background: var(--accent-soft); }
+.fxchip.fn { font-family: var(--mono); }
+.fxfoot { justify-content: flex-end; border-top: 1px solid var(--line); padding-top: 10px; }
+/* token bar under folder and file name boxes */
+.tokbar { grid-column: 1 / -1; margin: 6px 0 4px; padding: 8px 10px; border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 6px; background: var(--code-bg); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tokbar[hidden] { display: none; }
+.tokhead { font-size: 12px; color: var(--muted, inherit); }
+.tokchips { display: flex; flex-wrap: wrap; gap: 4px; }
+.tokchip { display: inline-flex; gap: 6px; align-items: baseline; font-size: 12px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: inherit; cursor: pointer; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+.tokchip:hover, .tokchip:focus-visible { border-color: var(--gold); background: var(--accent-soft); }
+.tokchip.v .mono { color: var(--accent); }
+.tokex { color: var(--muted, inherit); opacity: .8; }
+.tokres { font-size: 12px; overflow-wrap: anywhere; }
+.rrow.filt{grid-template-columns:auto minmax(0,1.8fr) minmax(0,1fr) auto}
+@media (max-width:700px){.rrow.filt{grid-template-columns:auto minmax(0,1fr) auto}.rrow.filt input[data-f=label]{grid-column:2}}
+
+/* notebook generator: lookups for gold */
+.joinrow { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; padding: 10px 46px 10px 10px; border: 1px solid var(--line, #d9dee7); border-radius: 8px; margin-bottom: 8px; }
+.joinrow .x { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; }
+@media (max-width: 620px) { .joinrow { grid-template-columns: 1fr; } }
+
+/* ADF page: change a pipeline */
+.chglist { display: flex; flex-direction: column; gap: 12px; }
+.chgcard { border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: var(--surface-2); }
+.chgcard-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.chgcard-head b { flex: 1 1 auto; min-width: 0; }
+.chgcard .qgrid { margin: 0; }
+.chgadd { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.chgadd select { flex: 1 1 260px; min-width: 0; max-width: 100%; }
+.chgfound { display: flex; flex-direction: column; gap: 4px; font-size: 13px; max-height: 260px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+.chgfound label { display: flex; gap: 8px; align-items: flex-start; overflow-wrap: anywhere; }
+.chgfound .mono { font-size: 12px; color: var(--muted); }
+.chgrows { display: flex; flex-direction: column; gap: 6px; }
+.chgrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto auto; gap: 6px; align-items: center; }
+@media (max-width: 560px) { .chgrow { grid-template-columns: 1fr auto; } .chgrow input[data-pv] { grid-column: 1 / -1; } }
+.chgoutline { display: flex; flex-direction: column; gap: 6px; font-size: 13px; padding: 8px 0; overflow-wrap: anywhere; }
+.chgalso { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.chgdiff { border: 1px solid var(--line); border-radius: 8px; overflow: auto; max-height: 70vh; font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
+.chgdiff .dl { display: grid; grid-template-columns: 44px 44px 16px minmax(0, 1fr); white-space: pre-wrap; overflow-wrap: anywhere; }
+.chgdiff .dl span:nth-child(-n+2) { color: var(--muted); text-align: right; padding-right: 6px; user-select: none; }
+.chgdiff .dl.add { background: var(--ok-soft); } .chgdiff .dl.del { background: var(--err-soft); }
+.chgdiff .fold { padding: 4px 10px; color: var(--muted); background: var(--surface-2); }
+@media (max-width: 560px) { .chgdiff .dl { grid-template-columns: 30px 30px 14px minmax(0, 1fr); } }
+.chgds { display: flex; flex-direction: column; gap: 8px; }
+.chgdsrow { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.chgdsrow > summary { cursor: pointer; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; overflow-wrap: anywhere; }
+.chgdsrow textarea { margin-top: 8px; width: 100%; }
+.chgnb { border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: var(--surface-2); overflow-wrap: anywhere; }
+.chgnb ul { margin: 0; padding-left: 20px; }
+.chgnb pre { white-space: pre-wrap; }
+textarea.short{min-height:64px}
+.pdfbox{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.pdfbox .qgrid{margin-top:8px}
+.viewbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:-4px 0 4px}
+.viewbar .note{margin:0}
+body.essentials [data-adv]{display:none!important}
+.jobs{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 14px;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.jobs-t{font-weight:600;font-size:13.5px;color:var(--ink)}
+.jobs input#jobName{flex:1 1 180px;min-width:0;max-width:260px}
+.jobs select{flex:1 1 200px;min-width:0;max-width:300px}
+.jobs-more{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.jobs-msg{flex-basis:100%;font-size:13.5px}
+.jobs-msg:empty{display:none}
+.jobs-msg .ok{color:var(--ok)}.jobs-msg .err{color:var(--err)}.jobs-msg .warn{color:var(--ink)}
+.jobs-msg .btn{margin:0 6px}
+.fillcard{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 14px;padding:12px 44px 12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.fillcard .lab{min-width:0}.fillcard .full{grid-column:1/-1}.fillcard textarea{width:100%;min-height:64px}
+.fillcard .x{position:absolute;top:8px;right:8px}
+.fillcard .pair{display:flex;gap:6px}.fillcard .pair select{flex:1;min-width:0}
+@media (max-width:760px){.fillcard{grid-template-columns:1fr}}
+pre.stepcode{margin:0;padding:8px 10px;max-height:260px;overflow:auto;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;font-size:12.5px;white-space:pre}
+.tablewrap{max-width:100%;overflow-x:auto}
+.maptable td.nm{overflow-wrap:anywhere;min-width:110px;max-width:260px}
+.chips .chip{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}
+
+/* script page: Common tasks */
+.taskadd select { max-width: 100%; }
+.tasks { display: flex; flex-direction: column; gap: 8px; }
+.task { border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); min-width: 0; }
+.task.bad { border-color: var(--err); }
+.taskhead { display: flex; align-items: center; gap: 4px; padding: 4px 6px 4px 4px; }
+.taskfold { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: 8px; border: 0; background: none; color: var(--ink); text-align: left; padding: 6px 6px; border-radius: 8px; cursor: pointer; font: inherit; }
+.taskfold:hover { background: var(--accent-soft); }
+.taskfold .tnum { flex: 0 0 auto; min-width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; align-self: center; }
+.taskfold .tlab { flex: 0 0 auto; font-weight: 600; }
+.taskfold .tsum { flex: 1 1 auto; min-width: 0; color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.task.open .taskfold .tsum { display: none; }
+.taskhead .tb { border: 0; background: none; color: var(--muted); font-size: 16px; line-height: 1; padding: 6px 7px; border-radius: 6px; }
+.taskhead .tb:hover:not(:disabled) { color: var(--ink); background: var(--accent-soft); }
+.taskhead .tb:disabled { opacity: .3; }
+.taskhead .tb.x:hover { color: var(--err); }
+.taskbody { padding: 2px 12px 12px; display: flex; flex-direction: column; gap: 10px; }
+.taskbody .thint { margin: 0; }
+.taskbody .qgrid { margin: 0; }
+.taskbody textarea { min-height: 64px; font-family: var(--mono); font-size: 13px; width: 100%; }
+@media (max-width: 560px) { .taskfold { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: center; } .taskfold .tsum { grid-column: 2; white-space: normal; } .taskfold .tlab { min-width: 0; } }
+.taskbody .picker-head h3 { font-size: 13px; } .taskbody .picker-head .hint { font-size: 12px; color: var(--muted); font-weight: 400; }
+/* File reader pages (Data Notebook) */
+.drop{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:2px dashed var(--line);border-radius:12px;padding:22px 16px;background:var(--surface);color:var(--ink)}
+.drop.over{border-color:var(--gold);background:var(--accent-soft)}
+.drop:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.drop>span:not(.btns){font-size:13.5px;color:var(--muted);max-width:70ch}
+.drop .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}
+.readbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13.5px}
+.readbar .bar{flex:1 1 180px;height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.readbar .bar span{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.rowbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+label.lab.inl{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;font-weight:400;font-size:14px}
+label.lab.inl input[type=number]{width:90px;font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:5px 7px}
+label.lab.inl input[type=text]{width:150px;max-width:100%;font-size:14px;padding:5px 7px}
+label.lab.inl select{max-width:200px;padding:5px 6px}
+.gridwrap{max-height:70vh;overflow:auto}
+table.grid{width:auto;min-width:100%;font-size:13px}
+table.grid th{position:sticky;top:0;background:var(--surface-2);z-index:1;white-space:nowrap}
+table.grid th small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+table.grid td{white-space:pre;max-width:360px;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono);font-size:12.5px;padding:5px 9px}
+table.grid td.num{text-align:right}
+table.grid td.rn,table.grid th.rn{color:var(--muted);text-align:right;position:sticky;left:0;background:var(--surface-2);z-index:1}
+table.grid th.rn{z-index:2}
+table.grid tr.hit td{background:var(--warn-soft)}
+.nullv{font-family:var(--sans);font-style:italic;font-size:12px;color:var(--muted)}
+.sp{text-decoration:underline dotted var(--warn) 2px;text-underline-offset:3px;background:var(--warn-soft)}
+.finds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.finds li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:14px;min-width:0}
+.finds li .h{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.finds li .h b{font-weight:600}
+.finds li .col{font-family:var(--mono);font-size:13px;color:var(--accent);overflow-wrap:anywhere}
+.finds li p{margin:4px 0 0;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.finds .exs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.finds .exs button,.coltable .exs button{font:12px var(--mono);border:1px solid var(--line);border-radius:6px;background:var(--code-bg);color:var(--ink);padding:2px 7px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:pre;text-align:left}
+.finds .exs button:hover,.coltable .exs button:hover{border-color:var(--gold)}
+.finds:empty::after{content:'Nothing to show.';font-size:14px;color:var(--muted)}
+table.coltable td{vertical-align:middle}
+table.coltable tr.c{cursor:pointer}
+table.coltable tr.c:hover td,table.coltable tr.c[aria-expanded="true"] td{background:var(--surface-2)}
+table.coltable td.nm{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere;min-width:110px}
+table.coltable td.mini{min-width:90px}
+.mbar{display:block;height:5px;border-radius:3px;background:var(--surface-2);margin-top:3px;overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--warn)}
+table.coltable tr.d td{background:var(--surface);padding:12px 14px}
+.cdetail{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.cdetail h4{font-size:13px;margin:0 0 6px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.vbars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.vbars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px}
+.vbars .v{font-family:var(--mono);font-size:12.5px;white-space:pre;overflow:hidden;text-overflow:ellipsis}
+.vbars .n{color:var(--muted);font-variant-numeric:tabular-nums}
+.vbars .mbar{grid-column:1/-1;margin-top:0}
+.vbars .mbar i{background:var(--accent)}
+dl.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0;font-size:13px}
+dl.kv dt{color:var(--muted)}
+dl.kv dd{margin:0;font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
+.about-grid{display:flex;flex-direction:column;gap:14px}
+.about-grid table td,.about-grid table th{font-size:13px}
+.about-grid td.mono{overflow-wrap:anywhere}
+.sumrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sumrow select{max-width:100%;min-width:0;padding:5px 6px}
+.sumrow .x{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;padding:2px 6px;border-radius:50%}
+.sumrow .x:hover{color:var(--err)}
+table.sumtable th{cursor:pointer}
+table.sumtable th[aria-sort]::after{content:' ↓';color:var(--muted)}
+table.sumtable th[aria-sort=ascending]::after{content:' ↑'}
+
+/* Data Notebook: a plain column of steps, each with its result under it */
+.nbwrap{max-width:1120px;gap:14px;padding-block:18px 56px}
+.nbbar{display:flex;gap:12px;align-items:center;background:var(--band);color:var(--band-ink);border-radius:10px;padding:10px 14px;border-bottom:3px solid var(--gold)}
+.nbbar img{width:34px;height:34px;flex:none;border-radius:8px}
+.nbbar .txt{display:flex;flex-direction:column;min-width:0}
+.nbbar h1{font-size:20px;color:var(--band-ink)}
+.nbbar .txt span{font-size:13px;color:var(--band-muted)}
+.nbbar .clear-btn{align-self:center}
+.nbhead .suite-nav{margin-bottom:-4px}
+.filecard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:10px;position:sticky;top:0;z-index:5}
+.fc-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.fc-icon{width:30px;height:36px;flex:none;border-radius:4px;border:1.5px solid var(--accent);position:relative;background:linear-gradient(var(--line),var(--line)) 6px 12px/16px 1.5px no-repeat,linear-gradient(var(--line),var(--line)) 6px 18px/16px 1.5px no-repeat,linear-gradient(var(--line),var(--line)) 6px 24px/12px 1.5px no-repeat}
+.fc-main{flex:1 1 220px;min-width:0}
+.fc-name{font-family:var(--mono);font-size:14.5px;font-weight:500;overflow-wrap:anywhere}
+.fc-meta{font-size:13px;color:var(--muted)}
+.fc-btns{display:flex;flex-wrap:wrap;gap:6px}
+.fc-opts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;border-top:1px solid var(--line);padding-top:10px}
+.fc-opts .note{flex-basis:100%}
+.nbempty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:2px dashed var(--line);border-radius:12px;padding:40px 16px;background:var(--surface)}
+.nbempty>span:not(.btns){font-size:14px;color:var(--muted);max-width:60ch}
+.nbempty .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}
+.dropveil{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:color-mix(in srgb,var(--band) 55%,transparent);pointer-events:none}
+.dropveil span{background:var(--surface);color:var(--ink);border:2px dashed var(--gold);border-radius:12px;padding:22px 30px;font-weight:600}
+.cells{display:flex;flex-direction:column}
+.cell{display:grid;grid-template-columns:44px minmax(0,1fr);border:1px solid transparent;border-radius:10px;padding:6px 6px 6px 0}
+.cell:hover,.cell:focus-within{border-color:var(--line);background:color-mix(in srgb,var(--surface) 55%,transparent)}
+.cell.err{border-color:color-mix(in srgb,var(--err) 45%,transparent)}
+.cell-gut{display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:6px}
+.runbtn{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent);display:grid;place-items:center;padding:0}
+.runbtn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.runbtn::before{content:'';border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor;margin-left:3px}
+.cell.running .runbtn::before{border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;width:12px;height:12px;margin:0;animation:nbspin .8s linear infinite}
+@keyframes nbspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.cell.running .runbtn::before{animation:none}}
+.cno{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.cell-main{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cell-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-height:30px}
+.cell-title{font-family:var(--cond);font-weight:600;font-size:16px;background:none;border:0;padding:0;color:var(--ink);text-align:left}
+.cell-title::before{content:'▾ ';color:var(--muted);font-size:12px}
+.cell.folded .cell-title::before{content:'▸ '}
+.cell-sum{display:flex;flex-wrap:wrap;gap:4px;min-width:0;flex:1 1 120px}
+.cell-sum span{font-family:var(--mono);font-size:12px;background:var(--surface-2);color:var(--muted);border-radius:999px;padding:1px 9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cell-tools{display:flex;gap:2px;margin-left:auto;opacity:.35}
+.cell:hover .cell-tools,.cell:focus-within .cell-tools{opacity:1}
+.cell-tools button{border:0;background:none;color:var(--muted);width:28px;height:28px;border-radius:6px;font-size:15px;line-height:1;padding:0}
+.cell-tools button:hover{background:var(--surface-2);color:var(--ink)}
+.cell-tools button[data-act=del]:hover{color:var(--err)}
+.cell.folded .cell-form,.cell.folded .cell-out{display:none}
+.cell-form{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.cell-form .line{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.cell-form input[type=number]{width:96px;font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:5px 7px}
+.cell-form input[type=text]{width:170px;padding:5px 8px}
+.cell-form select{padding:5px 6px;max-width:220px}
+.cell-form .lbl{font-size:12.5px;color:var(--muted);font-weight:500}
+.cell-form .x{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;padding:2px 6px;border-radius:50%}
+.cell-form .x:hover{color:var(--err)}
+.cell-form textarea{font-family:var(--sans);font-size:14px;min-height:70px}
+.cell-out{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cell-out:empty{display:none}
+.cell-out .count{font-size:14px}
+.cell-out .count b{font-variant-numeric:tabular-nums}
+.cell-out .outbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.cell-out .pending{font-size:13px;color:var(--muted);font-style:italic}
+.cell.note .notetext{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:80ch}
+.cell.note .notetext:empty::before{content:'Empty note. Select Edit to write one.';color:var(--muted)}
+.adder{display:flex;justify-content:center;position:relative;height:18px;margin:2px 0}
+.adder::before{content:'';position:absolute;left:44px;right:0;top:50%;border-top:1px dashed transparent}
+.adder:hover::before,.adder:focus-within::before{border-top-color:var(--line)}
+.addbtn{position:relative;font-size:12.5px;font-weight:500;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:0 12px;height:22px;margin-top:-2px;opacity:.6}
+.adder:hover .addbtn,.addbtn:focus-visible,.adder.last .addbtn{opacity:1}
+.addbtn:hover{color:var(--accent);border-color:var(--accent)}
+.adder.last{height:auto;margin-top:8px}
+.adder.last .addbtn{height:32px;padding:0 16px;font-size:14px}
+.addmenu{position:absolute;top:26px;z-index:6;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:6px;width:min(420px,92vw);display:grid;gap:2px}
+.adder.last .addmenu{top:38px}
+.addmenu button{display:flex;flex-direction:column;gap:1px;text-align:left;border:0;background:none;border-radius:7px;padding:7px 10px;color:var(--ink)}
+.addmenu button:hover,.addmenu button:focus-visible{background:var(--accent-soft)}
+.addmenu button b{font-weight:600;font-size:14px}
+.addmenu button span{font-size:12.5px;color:var(--muted)}
+.cell .finds li{background:var(--bg)}
+@media (max-width:640px){
+  .cell{grid-template-columns:34px minmax(0,1fr)}
+  .runbtn{width:26px;height:26px}
+  .adder::before{left:34px}
+  .filecard{position:static}
+  .nbbar .txt span{display:none}
+}
+.finds.compact{gap:0;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.cell .finds.compact li{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:7px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.cell .finds.compact li:last-child{border-bottom:0}
+.finds.compact li p{margin:0;font-size:13px}
+.finds.compact .exs{margin-top:2px}
+.fc-delta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+.cell-out .dl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cell-out .dl .btn{padding:4px 10px;font-family:var(--mono);font-size:12.5px}
+.addmenu{max-height:min(70vh,560px);overflow-y:auto}
+.addmenu .mgroup{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:8px 10px 2px}
+.addmenu .mgroup:first-child{padding-top:2px}
+.finds .h .fixbtn{margin-left:auto;padding:3px 9px;font-size:12.5px}
+.finds .h .fixed{margin-left:auto;font-size:12.5px;color:var(--ok);font-weight:600;white-space:nowrap}
+.cell-form table.renames td{padding:3px 8px}
+.cell-form table.renames input{width:100%;min-width:120px}
+.cell-form .chk{display:inline-flex;gap:6px;align-items:center;font-size:13.5px}
+.cell-out table.chg td{font-family:var(--mono);font-size:12.5px;vertical-align:top}
+.cell-out ul.plain{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px}
+.cell.resultcell{border-color:var(--accent);border-width:2px}
+.cell.resultcell .cno{font-size:16px;font-weight:700;color:var(--accent)}
+.cell.resultcell .cell-title{cursor:default}
+
+/* Data Notebook, PC first: a side panel (schema, column profiles, the file's details) beside the steps */
+.nbwrap{max-width:1840px;padding-inline:24px}
+.nbgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 18px;align-items:start}
+.nbgrid.withside{grid-template-columns:320px minmax(0,1fr)}
+.nbmain{display:flex;flex-direction:column;gap:14px;min-width:0}
+.side{position:sticky;top:10px;max-height:calc(100vh - 20px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13.5px}
+.side-head{display:flex;align-items:flex-end;gap:4px;border-bottom:1px solid var(--line);padding:4px 6px 0}
+.side-tabs{display:flex;gap:2px;flex:1;min-width:0}
+.side-tabs button{border:0;border-bottom:2px solid transparent;background:none;padding:8px 10px 7px;font-weight:600;font-size:13.5px;color:var(--muted);border-radius:6px 6px 0 0}
+.side-tabs button:hover{color:var(--ink);background:var(--surface-2)}
+.side-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--gold)}
+.side-x{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;width:30px;height:30px;border-radius:6px;margin-bottom:3px;padding:0}
+.side-x:hover{background:var(--surface-2);color:var(--ink)}
+.side-find{padding:8px 10px 4px}
+.side-find input{width:100%;font-family:var(--sans);font-size:13.5px;color:var(--ink);background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:6px 9px}
+.side-pane{flex:1;min-height:0;overflow:auto;padding:6px 10px 14px;display:flex;flex-direction:column;gap:10px}
+.side-pane h4{font-size:12px;margin:4px 0 0;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.side-pane dl.kv{font-size:13px}
+.side-note{font-size:12.5px;color:var(--muted)}
+.side-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.side-list>li{border-bottom:1px solid var(--line);min-width:0}
+.side-list>li:last-child{border-bottom:0}
+.side-list.schema li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:5px 2px}
+.side-list .nm{font-family:var(--mono);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.side-list .ty{font-size:12px;color:var(--accent);white-space:nowrap}
+.side-list .ss{grid-column:1/-1;font-size:11.5px;color:var(--muted)}
+.side-list.prof .pc{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:1px 8px;align-items:center;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:6px 4px;border-radius:6px}
+.side-list.prof .pc:hover{background:var(--surface-2)}
+.side-list.prof .pc .car{font-size:10px;color:var(--muted)}
+.side-list.prof .pc .ss,.side-list.prof .pc .mbar{grid-column:2/-1}
+.side-list.prof .pc .pill{font-size:11px;padding:0 7px}
+.side-list.prof .pc .mbar{margin-top:1px}
+.side-list.prof .cdetail{grid-template-columns:minmax(0,1fr);gap:10px;padding:4px 4px 12px}
+.side-list.prof .finds li{border-bottom:1px solid var(--line);padding:6px 8px}
+.side.drawer{position:fixed;left:0;top:0;bottom:0;z-index:40;width:min(340px,92vw);max-height:none;border-radius:0 10px 10px 0;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+@media (min-width:1100px){.nbgrid.withside .filecard{top:0}}
+@media (max-width:640px){.nbwrap{padding-inline:12px}}
+
+/* Python Snippets */
+.sntasks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.sntask { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; }
+.sntask span { color: var(--muted); font-size: 13px; }
+.sntask:hover { border-color: var(--accent); }
+.sntask[aria-checked="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
+.sntask:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sntables { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.sntable { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.sntable h3 { margin: 0; font-size: 15px; }
+.sntable textarea { font-family: var(--mono); font-size: 13px; width: 100%; }
+#taskForm { display: flex; flex-direction: column; gap: 14px; }
+.snkey { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto; }
+.snkey .eq { align-self: center; color: var(--muted); }
+.snmeasure { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto; }
+.snhaving { display: flex; gap: 6px; flex-wrap: wrap; }
+.snhaving select, .snhaving input { flex: 1 1 90px; min-width: 0; }
+.sntypes td { vertical-align: middle; }
+.snintro h3 { margin: 0 0 4px; }
+.snintro p { margin: 0 0 12px; max-width: 80ch; }
+.snsteps { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.snstep { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.snstep p { margin: 0; max-width: 90ch; }
+.snhead { display: flex; align-items: center; gap: 10px; }
+.snhead h3 { margin: 0; font-size: 15px; }
+.snnum { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+.snhint { color: var(--muted); font-size: 13.5px; }
+.snhint b { color: var(--ink); }
+.snstep pre.stepcode { max-height: none; }
+.snother { align-self: flex-start; font-size: 13px; }
+.snalt { border-style: dashed; }
+.sncols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.sncols h3 { margin: 0 0 6px; font-size: 15px; }
+@media (max-width: 560px) { .snmeasure { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; } .snmeasure input { grid-column: 1 / -2; } }
+.snstep > .btn, .lab .seg { align-self: flex-start; }
+.snaltcap { font-size: 12.5px; color: var(--muted); margin: 2px 0 -4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brandbar">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMCIgZmlsbD0iIzBBMkQ1QSI+PC9yZWN0PjxyZWN0IHg9IjY4IiB5PSI0NCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiByeD0iMiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjEyIj48L3JlY3Q+PHJlY3QgeD0iMzYiIHk9IjYwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIiBmaWxsLW9wYWNpdHk9IjAuMTIiPjwvcmVjdD48cmVjdCB4PSI1MiIgeT0iNjAiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgcng9IjIiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC4xMiI+PC9yZWN0PjxyZWN0IHg9IjY4IiB5PSI2MCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiByeD0iMiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjEyIj48L3JlY3Q+PHJlY3QgeD0iMzYiIHk9Ijc2IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIiBmaWxsLW9wYWNpdHk9IjAuMTIiPjwvcmVjdD48cmVjdCB4PSI1MiIgeT0iNzYiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgcng9IjIiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC4xMiI+PC9yZWN0PjxyZWN0IHg9IjY4IiB5PSI3NiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiByeD0iMiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjEyIj48L3JlY3Q+PHJlY3QgeD0iMzYiIHk9IjI4IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIiBmaWxsLW9wYWNpdHk9IjAuMTIiPjwvcmVjdD48cmVjdCB4PSI1MiIgeT0iMjgiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgcng9IjIiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC4xMiI+PC9yZWN0PjxyZWN0IHg9IjY4IiB5PSIyOCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiByeD0iMiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjEyIj48L3JlY3Q+PHJlY3QgeD0iMjAiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIj48L3JlY3Q+PHJlY3QgeD0iMjAiIHk9IjI4IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIj48L3JlY3Q+PHJlY3QgeD0iMjAiIHk9IjQ0IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIj48L3JlY3Q+PHJlY3QgeD0iMjAiIHk9IjYwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIj48L3JlY3Q+PHJlY3QgeD0iMjAiIHk9Ijc2IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRkZGRkZGIj48L3JlY3Q+PHJlY3QgeD0iMzYiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRjJBOTAwIj48L3JlY3Q+PHJlY3QgeD0iNTIiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRjJBOTAwIj48L3JlY3Q+PHJlY3QgeD0iNjgiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRjJBOTAwIj48L3JlY3Q+PHJlY3QgeD0iMzYiIHk9IjQ0IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRjJBOTAwIj48L3JlY3Q+PHJlY3QgeD0iNTIiIHk9IjQ0IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjRjJBOTAwIj48L3JlY3Q+PC9zdmc+" alt="Foster BI Services">
+      <div class="txt">
+        <span class="eyebrow">Data engineering toolkit</span>
+        <h1>Python Snippets</h1>
+        <p class="lede">Code for common data engineering tasks, in pandas or PySpark, written in small steps that say what each part does and why. Read it, try it yourself first if you like, then make it yours. No AI needed; Copilot is optional.</p>
+      </div>
+      <button type="button" class="clear-btn" id="clearEntries" aria-controls="clearConfirm" aria-expanded="false">Clear entries</button>
+    </div>
+    <div class="clear-confirm" id="clearConfirm" role="alertdialog" aria-labelledby="clearMsg" hidden>
+      <span id="clearMsg"><b>Clear all entries?</b> This empties every box on this page and removes what this page saved in your browser. It can&rsquo;t be undone.</span>
+      <span class="btns"><button type="button" class="btn danger" id="clearYes">Clear entries</button><button type="button" class="btn" id="clearAllPages">Clear all pages</button><button type="button" class="btn" id="clearNo">Cancel</button></span>
+    </div>
+    <div class="clear-done msg ok" id="clearDone" role="status" hidden>Entries cleared. Choose a task in Step 1.</div>
+    <div class="banner" id="exampleBanner" hidden>
+      <span><strong>Example loaded.</strong> An orders table and a customers table, to show what the page writes. Pasting your own columns in Step 2 replaces the example.</span>
+      <span class="btns"><button class="btn" id="startOwn" type="button">Start with my own</button></span>
+    </div>
+  </header>
+
+  <section class="step" aria-labelledby="s1">
+    <div class="step-num">Step<b>1</b></div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2 id="s1">Choose a task</h2>
+        <p>Pick what you need to do. Every task works the same way in both libraries; the steps line up, so you can learn one and see the other.</p>
+      </div>
+      <div class="sntasks" id="taskPick" role="radiogroup" aria-label="Task"></div>
+      <div class="qgrid">
+        <div class="lab">Write it in
+          <div class="seg" role="radiogroup" aria-label="Library">
+            <label><input type="radio" name="lib" value="pandas" data-k="lib"><span>pandas</span></label>
+            <label><input type="radio" name="lib" value="pyspark" data-k="lib"><span>PySpark (Databricks)</span></label>
+          </div>
+        </div>
+        <div class="lab">How do you want it?
+          <div class="seg" role="radiogroup" aria-label="How to show the code">
+            <label><input type="radio" name="mode" value="show" data-k="mode"><span>Show the code</span></label>
+            <label><input type="radio" name="mode" value="try" data-k="mode"><span>Let me try first</span></label>
+          </div>
+          <span class="hint" id="modeHint"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-num">Step<b>2</b></div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2 id="s2">Your tables</h2>
+        <p>The name each table has in your code, and its column names: paste the header row from Excel, a CSV or <span class="mono">df.columns</span>. For the type check, paste a few rows under it too and the page suggests a type for each column (only the header is kept).</p>
+      </div>
+      <div class="sntables">
+        <div class="sntable">
+          <h3 id="aTitle">Table</h3>
+          <label class="lab">Name in your code <span class="hint">the variable that holds it</span><input type="text" class="plain" data-k="a.name" spellcheck="false" autocomplete="off" placeholder="orders"></label>
+          <label class="lab">Columns <span class="hint">the header row, and optionally a few rows</span><textarea data-k="a.head" data-own spellcheck="false" rows="4" placeholder="order_id,customer_id,order_date,amount"></textarea></label>
+          <p class="note small" id="aCols"></p>
+        </div>
+        <div class="sntable" id="bBox">
+          <h3 id="bTitle">Second table</h3>
+          <label class="lab">Name in your code<input type="text" class="plain" data-k="b.name" spellcheck="false" autocomplete="off" placeholder="customers"></label>
+          <label class="lab">Columns <span class="hint">the header row</span><textarea data-k="b.head" data-own spellcheck="false" rows="4" placeholder="customer_id,name,tier"></textarea></label>
+          <p class="note small" id="bCols"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-num">Step<b>3</b></div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2 id="s3">Settings</h2>
+        <p id="formLede"></p>
+      </div>
+      <div id="taskForm"></div>
+      <div id="setupMsg" class="msgs" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s4">
+    <div class="step-num">Step<b>4</b></div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2 id="s4">The code, step by step</h2>
+        <p>Run the steps in order in one notebook or script, after the cell that loads your tables. Read each line it prints: the counts are how you find out something didn&rsquo;t match.</p>
+      </div>
+      <div id="learn">
+        <div class="snintro" id="snIntro"></div>
+        <ol class="snsteps" id="snSteps"></ol>
+        <div class="sncols">
+          <div><h3>Common mistakes</h3><ul class="checklist" id="snMistakes"></ul></div>
+          <div><h3>Check your result</h3><ul class="checklist" id="snVerify"></ul></div>
+        </div>
+        <div class="codebox"><div class="codebox-bar"><span class="t" id="codeTitle">Whole snippet</span><span class="r"><button class="btn" type="button" id="showAll" hidden>Show the whole snippet</button><button class="btn" type="button" data-save="py">Download .py</button><button class="btn primary" type="button" data-copy="code">Copy all</button></span></div><pre class="tall" id="codeView"></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s5">
+    <div class="step-num">Step<b>5</b></div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2 id="s5">Ask Copilot <span class="pill">optional</span></h2>
+        <p>Copilot can explain the snippet in other words and set you an exercise, or change it for something the settings don&rsquo;t cover. The page writes the prompt with your snippet and columns in it, and checks a changed version before you use it.</p>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="What to ask">
+        <label><input type="radio" name="aiKind" value="explain" data-k="aiKind"><span>Explain it to me</span></label>
+        <label><input type="radio" name="aiKind" value="change" data-k="aiKind"><span>Change it</span></label>
+      </div>
+      <label class="lab"><span id="aiReqLabel">What should it also do?</span><textarea data-k="aiReq" spellcheck="true" rows="3" id="aiReq"></textarea></label>
+      <div class="codebox"><div class="codebox-bar"><span class="t">Prompt for Copilot</span><span class="r"><button class="btn primary" type="button" data-copy="prompt">Copy prompt</button></span></div><pre class="short" id="promptView"></pre></div>
+      <div id="replyBox">
+        <label class="lab">Copilot&rsquo;s reply <span class="hint">paste the whole reply</span><textarea data-k="aiReply" spellcheck="false" rows="5" placeholder="@@@ CODE @@@ ..."></textarea></label>
+        <div id="replyMsg" class="msgs" aria-live="polite"></div>
+        <div id="replyOut" hidden>
+          <div class="codebox"><div class="codebox-bar"><span class="t">Copilot&rsquo;s version</span><span class="r"><button class="btn" type="button" data-save="ai">Download .py</button><button class="btn primary" type="button" data-copy="ai">Copy</button></span></div><pre class="tall" id="aiView"></pre></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Everything runs in this page. Nothing is sent anywhere; your entries are saved only in this browser. Check everything before you use it: generated code can be wrong, so run it on a copy first.</footer>
+</div>
+
+<script>
+/* Shared by every page of the Foster BI Data Engineering Toolkit. */
+(function (root) {
+  'use strict';
+  const S = {};
+  S.SITE = 'Foster BI Data Engineering Toolkit';
+  S.TOOLS = [
+    { file: 'adf-pipeline-generator.html', name: 'ADF Pipeline Generator', prefix: 'dea.' },
+    { file: 'python-notebook-generator.html', name: 'Python Notebook Generator (Databricks)', prefix: 'dep.' },
+    { file: 'python-script-generator.html', name: 'Python Script Generator (pandas)', prefix: 'des.' },
+    { file: 'data-notebook.html', name: 'Data Notebook (CSV, Excel, Parquet, Delta)', prefix: 'dnb.' },
+    { file: 'python-snippets.html', name: 'Python Snippets (learn the code)', prefix: 'dsn.' }
+  ];
+  S.PREFIXES = S.TOOLS.map(t => t.prefix);
+  S.NEXT = {
+    'python-snippets.html': [['data-notebook.html', 'Look inside a file first, no code: rows, column checks and keys'], ['python-script-generator.html', 'A whole pandas script for cleaning one file'], ['python-notebook-generator.html', 'Bronze, silver and gold notebooks for Databricks']],
+    'adf-pipeline-generator.html': [['python-notebook-generator.html', 'Write the Databricks notebooks this pipeline runs']],
+    'python-notebook-generator.html': [['adf-pipeline-generator.html', 'Build the ADF pipeline that runs this notebook'], ['python-script-generator.html', 'Prepare a file with pandas, outside Databricks']],
+    'data-notebook.html': [['python-script-generator.html', 'Clean every new file like this with a pandas script'], ['python-notebook-generator.html', 'Clean it at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the file on a schedule with Azure Data Factory']],
+    'python-script-generator.html': [['python-snippets.html', 'Learn the code for merges, groups and checks, step by step'], ['data-notebook.html', 'Look inside the file first: rows, column checks and keys'], ['python-notebook-generator.html', 'Do this at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the cleaned data on a schedule with Azure Data Factory']]
+  };
+  S.END = '=== END OF PROMPT ===';
+  S.READ_RULE = '\n\nHOW TO READ THIS PROMPT\n'
+    + '- The task is only what the TASK section asks for. Everything else is CONTEXT (facts to use), the STARTING POINT (code or text to change), RULES (how to do the task) or the REPLY FORMAT.\n'
+    + '- Sample and example content is never a requirement. That includes the reply-format template, placeholders, and any example values, fields, records, tables, names, dates, filters or business rules. Don’t carry any of it into the task.\n'
+    + '- If something here looks unrelated to the request or conflicts with it, don’t act on it. Mention it where the reply format allows questions or notes.';
+  S.ONE_REPLY = '\n\nReply in one single response. If the complete reply is too long to show in full in the chat, put the whole reply, in the format asked for above, in one downloadable .txt file instead of splitting it across messages or shortening it.';
+  S.PROMPT_WARN = 12000;
+  S.fullPrompt = t => t.trim() + S.READ_RULE + S.ONE_REPLY + '\n\n' + S.END;
+
+  S.esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* ---- replies: labelled @@@ NAME @@@ blocks, as in the Power BI toolkit ---- */
+  S.cleanReply = function (text) {
+    let t = String(text || '').replace(/\r\n?/g, '\n');
+    t = t.replace(/^[ \t]*```[a-zA-Z0-9_-]*[ \t]*$/gm, '');            // code fences
+    t = t.replace(/[“”]/g, '"').replace(/[‘’]/g, "'"); // smart quotes
+    t = t.replace(/\\([\[\]_*<>#])/g, '$1');                            // chat escapes
+    t = t.replace(/ /g, ' ');
+    return t;
+  };
+  S.parseBlocks = function (text) {
+    const t = S.cleanReply(text), out = [];
+    const re = /^[ \t]*@@@[ \t]*([A-Za-z][A-Za-z _]*?)[ \t]*@@@[ \t]*$/gm;
+    let m, last = null;
+    while ((m = re.exec(t))) {
+      if (last) last.body = t.slice(last.from, m.index);
+      last = { tag: m[1].trim().toUpperCase().replace(/\s+/g, ' '), from: re.lastIndex, body: '' };
+      out.push(last);
+    }
+    if (last) last.body = t.slice(last.from);
+    out.forEach(b => { b.body = b.body.replace(/^\n+|\s+$/g, ''); delete b.from; });
+    return out;
+  };
+  /* "KEY: value" lines inside a block; a value runs on until the next KEY: line */
+  S.fields = function (body, keys) {
+    const out = {}; let cur = null;
+    const re = new RegExp('^\\s*(' + keys.join('|') + ')\\s*:\\s?(.*)$', 'i');
+    body.split('\n').forEach(line => {
+      const m = re.exec(line);
+      if (m) { cur = m[1].toUpperCase(); out[cur] = m[2]; }
+      else if (cur) out[cur] += '\n' + line;
+    });
+    Object.keys(out).forEach(k => { out[k] = out[k].trim(); });
+    return out;
+  };
+
+  if (typeof document === 'undefined') { if (typeof module !== 'undefined') module.exports = S; root.DE_SUITE = S; return; }
+
+  S.$ = id => document.getElementById(id);
+
+  /* ---- storage: one prefix per page ---- */
+  S.store = function (prefix) {
+    const ok = (() => { try { localStorage.setItem(prefix + 't', '1'); localStorage.removeItem(prefix + 't'); return true; } catch (e) { return false; } })();
+    return {
+      get(k, def) { if (!ok) return def; try { const v = localStorage.getItem(prefix + k); return v == null ? def : JSON.parse(v); } catch (e) { return def; } },
+      set(k, v) { if (!ok) return; try { localStorage.setItem(prefix + k, JSON.stringify(v)); } catch (e) { } },
+      del(k) { if (!ok) return; try { localStorage.removeItem(prefix + k); } catch (e) { } },
+      clear() { if (!ok) return; try { Object.keys(localStorage).filter(k => k.indexOf(prefix) === 0 && k !== prefix + 'jobs').forEach(k => localStorage.removeItem(k)); } catch (e) { } }   // saved work is kept
+    };
+  };
+  S.clearAll = function () {
+    S.PREFIXES.forEach(p => { const st = S.store(p); st.clear(); st.set('blank', true); });
+  };
+
+  /* ---- saved work (review, Nov 2026: one piece of work per page meant a second pipeline overwrote the first) ----
+     A named copy of the page's saved setup (<prefix>cfg) in <prefix>jobs, kept when entries are cleared. Opening one
+     writes it back as the page's setup and reloads, so each page's own loader checks it. Download / Open a file share a
+     job with a colleague or keep a backup. o: { prefix, what: 'pipeline', tool: file name, place: element to sit before } */
+  S.JOB_MAX = 200;
+  S.jobs = function (o) {
+    const P = o.prefix, get = (k, d) => { try { const v = localStorage.getItem(P + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+    const put = (k, v) => { try { localStorage.setItem(P + k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+    const list = () => { const a = get('jobs', []); return Array.isArray(a) ? a.filter(j => j && typeof j.name === 'string' && j.cfg && typeof j.cfg === 'object') : []; };
+    const bar = document.createElement('div'); bar.className = 'jobs'; bar.id = 'jobBar';
+    bar.innerHTML = '<span class="jobs-t">Saved ' + o.what + 's</span>'
+      + '<input type="text" id="jobName" class="plain" spellcheck="false" autocomplete="off" aria-label="Name for this ' + o.what + '" placeholder="Name this ' + o.what + '">'
+      + '<button type="button" class="btn" id="jobSave">Save</button><button type="button" class="btn" id="jobNew">New</button>'
+      + '<select id="jobList" aria-label="Open a saved ' + o.what + '"></select>'
+      + '<span class="jobs-more"><button type="button" class="linkbtn" id="jobDown">Download</button><label class="linkbtn filebtn">Open a file<input type="file" id="jobFile" accept=".json,application/json"></label><button type="button" class="linkbtn" id="jobDel">Delete</button></span>'
+      + '<div class="jobs-msg" id="jobMsg" role="status" aria-live="polite"></div>';
+    o.place.parentNode.insertBefore(bar, o.place);
+    const $n = S.$('jobName'), $l = S.$('jobList'), $m = S.$('jobMsg');
+    const cur = () => get('job', '');
+    const say = (cls, html) => { $m.innerHTML = html ? '<span class="' + cls + '">' + html + '</span>' : ''; };
+    const ask = (html, yes, label) => {
+      $m.innerHTML = '<span class="warn">' + html + '</span> <button type="button" class="btn" data-jy>' + (label || 'Yes') + '</button><button type="button" class="linkbtn" data-jn>Cancel</button>';
+      $m.querySelector('[data-jy]').onclick = () => { say(); yes(); }; $m.querySelector('[data-jn]').onclick = () => say();
+    };
+    const when = t => { const d = new Date(t); return isNaN(d) ? '' : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' ' + d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }); };
+    const draw = () => {
+      const a = list().sort((x, y) => x.name.localeCompare(y.name)), c = cur();
+      $l.innerHTML = '<option value="">' + (a.length ? 'Open a saved ' + o.what + ' (' + a.length + ')' : 'Nothing saved yet') + '</option>'
+        + a.map(j => '<option value="' + S.esc(j.name) + '"' + (j.name === c ? ' selected' : '') + '>' + S.esc(j.name) + (j.saved ? ' · ' + when(j.saved) : '') + '</option>').join('');
+      $l.disabled = !a.length; if (document.activeElement !== $n) $n.value = c;
+      S.$('jobDel').hidden = !a.some(j => j.name === c);
+    };
+    /* o.compare: the page's own view of "the same" (the script page ignores folded cards and settings it moved into tasks) */
+    const same = (a, b) => { if (!o.compare) return JSON.stringify(a) === JSON.stringify(b); try { return o.compare(a) === o.compare(b); } catch (e) { return false; } };
+    const changed = () => { const c = cur(), j = list().find(x => x.name === c), now = localStorage.getItem(P + 'cfg'); if (!j) return !!now && !get('st', {}).example; let v = null; try { v = JSON.parse(now); } catch (e) { return true; } return !same(j.cfg, v); };
+    const store = (name, cfg) => {
+      const a = list().filter(j => j.name !== name); a.push({ name, saved: new Date().toISOString(), cfg });
+      if (a.length > S.JOB_MAX) { say('err', 'You have ' + S.JOB_MAX + ' saved. Delete one first.'); return false; }
+      if (!put('jobs', a)) { say('err', 'The browser refused to save (storage full?). Download it instead.'); return false; }
+      put('job', name); return true;
+    };
+    const openCfg = (name, cfg) => {
+      put('cfg', cfg); const st = get('st', {}) || {}; st.example = false; put('st', st);
+      try { localStorage.removeItem(P + 'blank'); } catch (e) { } put('job', name); location.reload();
+    };
+    S.$('jobSave').addEventListener('click', () => {
+      const name = $n.value.trim().slice(0, 80); if (!name) { say('err', 'Type a name first.'); $n.focus(); return; }
+      let cfg; try { cfg = JSON.parse(localStorage.getItem(P + 'cfg')); } catch (e) { cfg = null; }
+      if (!cfg) { say('err', 'Nothing to save yet.'); return; }
+      const go = () => { if (store(name, cfg)) { draw(); say('ok', 'Saved as ' + S.esc(name) + '.'); } };
+      if (name !== cur() && list().some(j => j.name === name)) ask('Replace the saved ' + o.what + ' ' + S.esc(name) + '?', go, 'Replace'); else go();
+    });
+    $l.addEventListener('change', () => {
+      const name = $l.value, j = list().find(x => x.name === name); if (!j) return;
+      if (name === cur() && !changed()) { draw(); return; }
+      const go = () => openCfg(j.name, j.cfg);
+      if (changed()) { draw(); ask('What is on the page now isn&rsquo;t saved. Open ' + S.esc(name) + ' anyway?', go, 'Open it'); } else go();
+    });
+    S.$('jobNew').addEventListener('click', () => {   // an empty setup; team standards, logging and saved work stay
+      const go = () => { try { localStorage.removeItem(P + 'cfg'); localStorage.removeItem(P + 'job'); } catch (e) { } put('blank', true); const st = get('st', {}) || {}; st.example = false; put('st', st); location.reload(); };
+      if (changed()) ask('What is on the page now isn&rsquo;t saved. Start a new ' + o.what + ' anyway?', go, 'Start new'); else go();
+    });
+    S.$('jobDel').addEventListener('click', () => {
+      const c = cur(); if (!c) return;
+      ask('Delete the saved ' + o.what + ' ' + S.esc(c) + '? What is on the page stays.', () => { put('jobs', list().filter(j => j.name !== c)); try { localStorage.removeItem(P + 'job'); } catch (e) { } draw(); say('ok', 'Deleted.'); }, 'Delete');
+    });
+    S.$('jobDown').addEventListener('click', () => {
+      let cfg; try { cfg = JSON.parse(localStorage.getItem(P + 'cfg')); } catch (e) { cfg = null; }
+      if (!cfg) { say('err', 'Nothing to download yet.'); return; }
+      const name = $n.value.trim() || cur() || o.what;
+      S.saveText(name.replace(/[^\w.-]+/g, '_') + '.' + o.tool + '.json', JSON.stringify({ tool: o.tool, name, saved: new Date().toISOString(), cfg }, null, 2));
+      say('ok', 'Downloaded. Open it here on another computer with Open a file.');
+    });
+    S.$('jobFile').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        let d; try { d = JSON.parse(r.result); } catch (err) { say('err', 'That file isn&rsquo;t JSON.'); return; }
+        if (!d || d.tool !== o.tool || !d.cfg || typeof d.cfg !== 'object') { say('err', 'That file wasn&rsquo;t saved from this page' + (d && d.tool ? ' (it is from ' + S.esc(String(d.tool)) + ')' : '') + '.'); return; }
+        const name = String(d.name || f.name.replace(/\..*$/, '')).trim().slice(0, 80) || 'opened';
+        const go = () => { if (store(name, d.cfg)) openCfg(name, d.cfg); };
+        if (changed()) ask('What is on the page now isn&rsquo;t saved. Open ' + S.esc(name) + ' anyway?', go, 'Open it');
+        else if (list().some(j => j.name === name)) ask('Replace the saved ' + o.what + ' ' + S.esc(name) + ' with the file?', go, 'Replace'); else go();
+      };
+      r.readAsText(f);
+    });
+    // Starting over or clearing means the page no longer shows the saved one
+    document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#startOwn, #clearYes, #clearAllPages')) setTimeout(() => { try { localStorage.removeItem(P + 'job'); } catch (err) { } draw(); }, 0); });
+    draw();
+    return { draw };
+  };
+
+  /* ---- copy and download ---- */
+  S.copyText = function (text, btn) {
+    const done = () => { if (!btn) return; const old = btn.textContent; btn.textContent = 'Copied'; btn.classList.add('done'); setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1400); };
+    const fallback = () => {
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) { } ta.remove(); done();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  };
+  /* A page opened as a Claude artifact can't start downloads itself; there the viewer's own save is used (it asks the
+     viewer first). Anywhere else, the usual link click. */
+  S.saveBlob = async function (name, blob) {
+    if (window.claude && typeof window.claude.use === 'function') {
+      let d = null; try { d = await window.claude.use('downloads'); } catch (e) { d = null; }
+      if (d) { try { await d.save({ filename: name, data: blob }); } catch (e) { } return; }
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  };
+  S.saveText = function (name, text) { return S.saveBlob(name, new Blob([text], { type: 'text/plain;charset=utf-8' })); };
+  /* buttons: data-copy="key" / data-save="key" read the text from getters[key]() */
+  S.wireCopy = function (getters) {
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-copy],[data-save]'); if (!b) return;
+      const key = b.dataset.copy || b.dataset.save, g = getters[key]; if (!g) return;
+      const v = g(); if (v == null || v === '' || v === false || (typeof v === 'object' && !v.text)) { const old = b.textContent; b.textContent = 'Nothing to copy yet'; setTimeout(() => { b.textContent = old; }, 1600); return; }
+      if (b.dataset.copy) S.copyText(typeof v === 'string' ? v : v.text, b);
+      else S.saveText(v.name, v.text);
+    });
+  };
+  S.readFile = file => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result || '')); r.onerror = rej; r.readAsText(file); });
+
+  /* ---- small render helpers ---- */
+  S.msg = (kind, html) => '<div class="msg ' + kind + '">' + html + '</div>';
+  S.pill = (kind, text) => '<span class="pill ' + kind + '">' + S.esc(text) + '</span>';
+  S.count = function (el, text) {
+    if (!el) return;
+    const n = text.length; el.textContent = n.toLocaleString('en-US') + ' characters';
+    el.classList.toggle('high', n > S.PROMPT_WARN);
+    el.title = n > S.PROMPT_WARN ? 'Long prompt: download it and send it to Copilot as a file' : '';
+  };
+  /* tabs: buttons [data-tab=x] inside bar, panes [data-pane=x] */
+  S.tabs = function (bar, onChange) {
+    const btns = Array.from(bar.querySelectorAll('[data-tab]'));
+    const scope = bar.parentElement;
+    const show = name => {
+      btns.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'));
+      scope.querySelectorAll(':scope > [data-pane]').forEach(p => { p.hidden = p.dataset.pane !== name; });
+      if (onChange) onChange(name);
+    };
+    btns.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+    return show;
+  };
+
+  /* ---- nav, what next, footer ---- */
+  S.page = () => (location.pathname.split('/').pop() || 'index.html');
+  /* opened as a Claude artifact, the page is on its own: links to the other pages lead nowhere, so there are none */
+  S.inArtifact = () => !!(window.claude && typeof window.claude.use === 'function') || /claude/i.test(location.hostname);
+  S.nav = function () {
+    if (S.inArtifact()) return;
+    const top = document.querySelector('header.top'); if (!top || S.$('suiteNav')) return;
+    const here = S.page();
+    const nav = document.createElement('nav'); nav.id = 'suiteNav'; nav.className = 'suite-nav'; nav.setAttribute('aria-label', 'Toolkit');
+    nav.innerHTML = '<a class="home" href="index.html">&larr; All tools</a>'
+      + '<label class="switch"><span>Switch tool</span><select id="suiteSwitch">'
+      + S.TOOLS.map(t => '<option value="' + t.file + '"' + (t.file === here ? ' selected' : '') + '>' + S.esc(t.name) + '</option>').join('')
+      + '</select></label>';
+    top.insertBefore(nav, top.firstChild);
+    S.$('suiteSwitch').addEventListener('change', e => { location.href = e.target.value; });
+    const next = S.NEXT[here], foot = document.querySelector('footer');
+    if (next && foot) {
+      const d = document.createElement('section'); d.className = 'whatnext';
+      d.innerHTML = '<h2>What next</h2><ul>' + next.map(n => '<li><a href="' + n[0] + '">' + S.esc(n[1]) + '</a></li>').join('') + '</ul>';
+      foot.parentElement.insertBefore(d, foot);
+    }
+  };
+
+  /* ---- Clear entries: confirm inline, then empty the page and what it saved ---- */
+  S.clearSetup = function (cfg) {
+    const btn = S.$('clearEntries'), box = S.$('clearConfirm'), done = S.$('clearDone');
+    if (!btn || !box) return;
+    const open = v => { box.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); if (v && done) done.hidden = true; };
+    btn.addEventListener('click', () => open(box.hidden));
+    S.$('clearNo').addEventListener('click', () => open(false));
+    S.$('clearYes').addEventListener('click', () => { open(false); cfg.onClear(); if (done) done.hidden = false; });
+    const all = S.$('clearAllPages');
+    if (all) all.addEventListener('click', () => { open(false); S.clearAll(); cfg.onClear(); if (done) { done.hidden = false; done.textContent = 'Every page of the toolkit was cleared.'; } });
+    /* the message goes as soon as something new is entered */
+    if (done) ['input', 'change'].forEach(ev => document.addEventListener(ev, () => { done.hidden = true; }));
+  };
+
+  /* ---- example handling: the first entry of your own replaces the whole example ----
+     Fields marked data-own trigger it. cfg.isExample() says whether the example is showing;
+     cfg.toBlank(keepEl) must empty every field except the one being edited. */
+  S.ownEntry = function (cfg) {
+    const hit = el => el && el.closest && el.closest('[data-own]');
+    document.addEventListener('beforeinput', e => {
+      if (!cfg.isExample() || !hit(e.target)) return;
+      const el = e.target;
+      if (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && /^(text|search|number|time|)$/.test(el.type))) { el.value = ''; cfg.toBlank(el); }
+    }, true);
+    document.addEventListener('change', e => {
+      if (!cfg.isExample() || !hit(e.target)) return;
+      cfg.toBlank(e.target);
+    }, true);
+  };
+
+  root.DE_SUITE = S;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Python Snippets: code for common data engineering tasks, in pandas or PySpark, written in small steps that each say
+   what they do and why (owner, Dec 2026: for people "without a ton of experience but want to learn it and not always just
+   be handed the answer"). No DOM here, so Node can test it: N.build(cfg) -> { title, intro, steps, mistakes, verify, code }.
+   Every step has the same id in both libraries, so the page can show "the other way" next to each step. */
+(function (root) {
+  'use strict';
+  const N = {};
+  const py = s => JSON.stringify(String(s));
+  const pyList = a => '[' + a.map(py).join(', ') + ']';
+  const ident = s => /^[A-Za-z_][A-Za-z0-9_]*$/.test(s || '') && !/^(and|as|def|del|for|from|if|import|in|is|not|or|pass|return|with|class|lambda|None|True|False|try|while|yield)$/.test(s);
+  N.ident = ident;
+  N.LIBS = [['pandas', 'pandas (files on your computer, Jupyter)'], ['pyspark', 'PySpark (Databricks)']];
+  N.TASKS = [
+    ['merge', 'Merge two tables', 'Bring columns from one table into another by matching a key, and see what didn’t match.'],
+    ['group', 'Group and aggregate', 'Totals, averages, counts and distinct counts per group, like a pivot table.'],
+    ['ri', 'Check referential integrity', 'Find rows whose key points at nothing in the other table (orphans), and parents nothing uses.'],
+    ['types', 'Validate data types', 'Check every value can be read as the type you expect, list the ones that can’t, and convert.']
+  ];
+  N.TYPES = [['text', 'Text'], ['whole', 'Whole number'], ['decimal', 'Decimal number'], ['date', 'Date'], ['datetime', 'Date and time'], ['bool', 'True / false']];
+  N.FNS = [['sum', 'Sum'], ['mean', 'Average'], ['min', 'Smallest'], ['max', 'Largest'], ['median', 'Median'], ['count', 'Rows with a value'], ['size', 'Rows'], ['nunique', 'Distinct values'], ['latest', 'Value on the latest row'], ['earliest', 'Value on the earliest row']];
+  const NUMERIC_FNS = ['sum', 'mean', 'median'];
+
+  N.blank = () => ({
+    lib: 'pandas', task: 'merge', mode: 'show',
+    a: { name: 'df', head: '' }, b: { name: 'lookup', head: '' },
+    merge: { keys: [{ l: '', r: '' }], how: 'left', bring: [], loose: true, dupes: 'stop', flag: true, out: 'merged' },
+    group: { by: [], measures: [{ col: '', fn: 'sum', name: '' }], order: '', keepEmpty: true, having: { name: '', op: '>', value: '' }, sort: { name: '', desc: true }, pct: '', out: 'summary' },
+    ri: { keys: [{ l: '', r: '' }], loose: true, missing: 'allow', action: 'report', unused: false },
+    types: { cols: [], extra: true, action: 'report', convert: true, dayFirst: false, formats: '' },
+    aiReq: '', aiKind: 'change', aiReply: ''
+  });
+
+  /* ---------- the pasted header (and optional rows) ---------- */
+  const splitLine = function (line, sep) {
+    const out = []; let cur = '', q = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (q) { if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; }
+      else if (ch === '"' && cur.trim() === '') { q = true; cur = ''; } else if (ch === sep) { out.push(cur); cur = ''; } else cur += ch;
+    }
+    out.push(cur); return out.map(s => s.trim());
+  };
+  N.parseTable = function (text) {
+    const lines = String(text || '').replace(/^﻿/, '').replace(/\r\n?/g, '\n').split('\n').filter(l => l.trim() !== '');
+    if (!lines.length) return { cols: [], rows: [] };
+    const first = lines[0], seps = ['\t', ',', ';', '|'], sep = first.indexOf('\t') >= 0 ? '\t' : seps.slice(1).sort((x, y) => first.split(y).length - first.split(x).length)[0];
+    let cols = lines.length === 1 && sep === ',' && first.split(',').length === 1 ? first.split(/\s+/) : splitLine(first, sep);
+    cols = cols.map(c => c.replace(/^["']|["']$/g, '').trim()).filter(c => c !== '');
+    const seen = {}; cols = cols.map(c => { seen[c] = (seen[c] || 0) + 1; return seen[c] > 1 ? c + '_' + seen[c] : c; });
+    return { cols, rows: lines.slice(1, 201).map(l => splitLine(l, sep)) };
+  };
+  N.cols = t => N.parseTable(t && t.head).cols;
+  const ID_NAME = /(^|[^a-z])(id|no|nbr|num|number|code|key|zip|postal|phone|sku|account)($|[^a-z])|(id|code|key|number)$/i;
+  N.inferType = function (values, name) {
+    const v = values.map(s => String(s == null ? '' : s).trim()).filter(s => s !== '' && !/^(null|nan|n\/a|na|none)$/i.test(s));
+    if (!v.length) return 'text';
+    const all = re => v.every(s => re.test(s));
+    if (all(/^(true|false|yes|no|y|n)$/i)) return 'bool';
+    if (all(/^-?\d+$/)) return v.some(s => /^-?0\d/.test(s)) || ID_NAME.test(String(name || '')) ? 'text' : 'whole';
+    if (all(/^[-+(]?[$€£]?\s?-?(\d{1,3}(,\d{3})+|\d+)?(\.\d+)?\)?%?$/) && v.some(s => /\d/.test(s))) return 'decimal';
+    const D = /^(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}|\d{1,2}[ -][A-Za-z]{3,9}[ -]\d{2,4}|[A-Za-z]{3,9} \d{1,2},? \d{4})$/;
+    const DT = /^(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4})[ T]\d{1,2}:\d{2}(:\d{2}(\.\d+)?)?( ?[AP]M)?$/i;
+    if (v.every(s => D.test(s) || DT.test(s))) return v.every(s => D.test(s) || /[ T]0?0:00(:00)?$/.test(s)) ? 'date' : 'datetime';
+    return 'text';
+  };
+  /* the types task's column list from the pasted table: keeps what the user already set, adds new columns with a guess */
+  N.typeCols = function (cfg) {
+    const t = N.parseTable(cfg.a.head), have = {};
+    cfg.types.cols.forEach(c => { have[c.name] = c; });
+    return t.cols.map((c, i) => have[c] || { name: c, type: t.rows.length ? N.inferType(t.rows.map(r => r[i]), c) : 'text', req: false, on: true });
+  };
+
+  /* ---------- problems ---------- */
+  N.problems = function (cfg) {
+    const R = [], add = (sev, msg) => R.push({ sev, msg });
+    const A = N.cols(cfg.a), B = N.cols(cfg.b), two = cfg.task === 'merge' || cfg.task === 'ri';
+    const tbl = (t, label) => {
+      if (!ident(t.name)) add('err', label + ': the name in your code has to be letters, digits and underscores, not starting with a digit (for example orders).');
+      if (!N.cols(t).length) add('err', label + ': paste its header row (the column names) so the page can list them.');
+    };
+    tbl(cfg.a, two ? (cfg.task === 'merge' ? 'Left table' : 'Table with the reference') : 'Table');
+    if (two) { tbl(cfg.b, cfg.task === 'merge' ? 'Right table' : 'Table it points to'); if (cfg.a.name === cfg.b.name) add('err', 'The two tables need different names.'); }
+    const inA = c => A.indexOf(c) >= 0, inB = c => B.indexOf(c) >= 0;
+    const keys = (ks, lw, rw) => {
+      if (!ks.length || ks.some(k => !k.l || !k.r)) add('err', 'Choose the key: which column of ' + lw + ' matches which column of ' + rw + '.');
+      ks.forEach(k => { if (k.l && !inA(k.l)) add('err', k.l + ' isn’t a column of ' + lw + '.'); if (k.r && !inB(k.r)) add('err', k.r + ' isn’t a column of ' + rw + '.'); });
+    };
+    const outName = (n, what) => { if (!ident(n)) add('err', 'The name for ' + what + ' has to be letters, digits and underscores.'); };
+    if (cfg.task === 'merge') {
+      const m = cfg.merge; keys(m.keys, cfg.a.name, cfg.b.name); outName(m.out, 'the result');
+      m.bring.filter(c => !inB(c)).forEach(c => add('err', c + ' isn’t a column of ' + cfg.b.name + '.'));
+      if (m.out === cfg.a.name || m.out === cfg.b.name) add('info', 'The result has the same name as a table, so it replaces it. Use a new name if you want to keep the original.');
+    }
+    if (cfg.task === 'ri') keys(cfg.ri.keys, cfg.a.name, cfg.b.name);
+    if (cfg.task === 'group') {
+      const g = cfg.group; outName(g.out, 'the summary');
+      g.by.filter(c => !inA(c)).forEach(c => add('err', c + ' isn’t a column of ' + cfg.a.name + '.'));
+      if (!g.measures.length) add('err', 'Add at least one thing to work out.');
+      const names = [];
+      g.measures.forEach((m, i) => {
+        const n = N.measureName(m);
+        if (m.fn !== 'size' && !m.col) add('err', 'Measure ' + (i + 1) + ': choose a column.');
+        else if (m.col && !inA(m.col)) add('err', 'Measure ' + (i + 1) + ': ' + m.col + ' isn’t a column of ' + cfg.a.name + '.');
+        if (!ident(n)) add('err', 'Measure ' + (i + 1) + ': the name “' + n + '” has to be letters, digits and underscores.');
+        if (names.indexOf(n) >= 0 || g.by.indexOf(n) >= 0) add('err', 'Two results are both called ' + n + '. Give one another name.');
+        names.push(n);
+      });
+      if (g.measures.some(m => /latest|earliest/.test(m.fn)) && !g.order) add('err', 'Latest and earliest need a column to tell which row is latest (Order rows by).');
+      if (g.order && !inA(g.order)) add('err', g.order + ' isn’t a column of ' + cfg.a.name + '.');
+      [['having', g.having.name], ['sort', g.sort.name], ['pct', g.pct]].forEach(([w, n]) => { if (n && names.indexOf(n) < 0) add('err', n + ' isn’t one of the results (it was renamed or removed).'); });
+      if (g.having.name && (g.having.value === '' || isNaN(Number(g.having.value)))) add('err', 'Keep only groups where: give a number to compare with.');
+      if (g.pct && !/^(sum|count|size|nunique)$/.test((g.measures.find(m => N.measureName(m) === g.pct) || {}).fn)) add('warn', '% of total makes most sense for a sum or a count.');
+    }
+    if (cfg.task === 'types') {
+      const on = N.typeCols(cfg).filter(c => c.on);
+      if (!on.length) add('err', 'Tick at least one column to check.');
+      if (on.some(c => c.type === 'whole') || on.some(c => c.type === 'decimal')) add('info', 'Numbers may be written with , $ € £ and spaces, and (12.50) means -12.50. Change the cleaning line in the code if your numbers look different.');
+    }
+    return R;
+  };
+  N.measureName = m => String(m.name || '').trim() || (m.fn === 'size' ? 'rows' : m.fn === 'nunique' ? 'distinct_' + (m.col || 'x') : m.fn === 'count' ? 'count_' + (m.col || 'x') : m.fn + '_' + (m.col || 'x'));
+
+  /* ---------- shared helpers written into the code ---------- */
+  const KEY_PD = ['def key_text(frame, cols, loose=True):',
+    '    """The key columns as ONE text value per row, so keys of different types still match (123 and "123").',
+    '    loose=True also ignores capitals and spaces around values. A row with any key column empty gets no key (NA)."""',
+    '    parts = []', '    for c in cols:', '        s = frame[c]', '        if pd.api.types.is_datetime64_any_dtype(s):', '            t = s.dt.strftime("%Y-%m-%d %H:%M:%S").str.replace(" 00:00:00", "", regex=False)',
+    '        else:', '            t = s.astype("string")', '            if pd.api.types.is_float_dtype(s):', '                t = t.str.replace(r"\\.0$", "", regex=True)   # 12.0 -> 12, so it matches the whole number 12',
+    '        t = t.str.strip()', '        if loose:', '            t = t.str.casefold()', '        parts.append(t.replace("", pd.NA))', '    key = parts[0]', '    for p in parts[1:]:', '        key = key + "|" + p   # NA anywhere gives NA', '    return key'];
+  const KEY_PS = ['def col(c):', '    """A column by its exact name, even with spaces or dots in it."""', '    return F.col("`" + c.replace("`", "``") + "`")', '',
+    'def key_text(df, cols, loose=True):', '    """The key columns as ONE text value per row, so keys of different types still match (123 and "123").',
+    '    loose=True also ignores capitals and spaces around values. A row with any key column empty gets null."""', '    types = dict(df.dtypes)', '    parts = []', '    for c in cols:',
+    '        t = F.trim(col(c).cast("string"))', '        if types[c] in ("double", "float") or types[c].startswith("decimal"):', '            t = F.regexp_replace(t, r"\\.0+$", "")   # 12.0 -> 12, so it matches the whole number 12',
+    '        if loose:', '            t = F.lower(t)', '        parts.append(F.when(t == "", None).otherwise(t))', '    joined = [parts[0]]', '    for p in parts[1:]:', '        joined += [F.lit("|"), p]',
+    '    return F.concat(*joined)   # concat gives null when any part is null'];
+
+  const step = (id, title, why, hint, code) => ({ id, title, why, hint, code });
+
+  /* ---------- merge ---------- */
+  function merge(cfg, lib) {
+    const m = cfg.merge, A = cfg.a.name, B = cfg.b.name, L = m.keys.map(k => k.l), R = m.keys.map(k => k.r), out = m.out;
+    const bring = m.bring.length ? m.bring.filter(c => R.indexOf(c) < 0) : N.cols(cfg.b).filter(c => R.indexOf(c) < 0);
+    const how = m.how, onlyA = 'only in ' + A, onlyB = 'only in ' + B, S = [];
+    const howWord = { left: 'every row of ' + A + ' stays, with the columns of ' + B + ' where the key matches', inner: 'only rows whose key is in both tables stay', outer: 'every row of both tables stays; columns are empty where there was no match' }[how];
+    if (lib === 'pandas') {
+      S.push(step('setup', 'Say what matches what', 'Keys and columns go in lists at the top, so the rest of the code doesn’t change when you point it at other tables. A key can be more than one column: list them in the same order on both sides.', 'Python lists: LEFT_KEYS = ["..."]', ['import pandas as pd', '', 'LEFT_KEYS = ' + pyList(L) + '    # in ' + A, 'RIGHT_KEYS = ' + pyList(R) + '   # in ' + B + ', same order', 'BRING = ' + pyList(bring) + '   # columns to take from ' + B]));
+      S.push(step('keys', 'Turn the keys into comparable text', 'The most common reason a merge finds nothing is that the keys look the same but aren’t: 123 (a number) against "123" (text), "abc " with a space, or "ABC" against "abc". Making one text key per row on each side removes that. ' + (m.loose ? 'Capitals and spaces are ignored.' : 'Capitals must match exactly (untick “Ignore capitals and spaces” to keep it so).') + ' Rows with an empty key get no key, so they never match by accident: pandas would otherwise match empty to empty.', 'astype("string"), .str.strip(), .str.casefold()', KEY_PD.concat(['',
+        'left = ' + A + '.assign(_key=key_text(' + A + ', LEFT_KEYS, loose=' + (m.loose ? 'True' : 'False') + '))', 'right = ' + B + '[RIGHT_KEYS + BRING].assign(_key=key_text(' + B + ', RIGHT_KEYS, loose=' + (m.loose ? 'True' : 'False') + '))',
+        'right = right.rename(columns={c: f"_rk{i}" for i, c in enumerate(RIGHT_KEYS)})   # its keys, kept aside', '',
+        '# Empty keys must never match each other: give each one a value no real key has', 'left["_key"] = left["_key"].fillna("\\u0000left " + pd.Series(range(len(left)), index=left.index).astype("string"))', 'right = right[right["_key"].notna()]'])));
+      const dup = m.dupes === 'stop' ? ['if len(repeated):', '    raise ValueError(f"' + B + ' has {repeated[\'_key\'].nunique():,} key(s) on more than one row, which would repeat rows of ' + A + '. For example: {repeated[\'_key\'].unique()[:5].tolist()}")']
+        : m.dupes === 'first' ? ['if len(repeated):', '    print(f"! {repeated[\'_key\'].nunique():,} key(s) are on more than one row of ' + B + '; the first row of each is used")', 'right = right.drop_duplicates("_key", keep="first")']
+          : ['if len(repeated):', '    print(f"! {repeated[\'_key\'].nunique():,} key(s) are on more than one row of ' + B + ': rows of ' + A + ' with these keys will appear more than once")'];
+      S.push(step('dupes', 'Check the right table has one row per key', 'If a key is on two rows of ' + B + ', every matching row of ' + A + ' comes out twice, and totals after the merge are wrong without any error. Checking first is the habit that prevents this. ' + { stop: 'Here the code stops and shows examples.', first: 'Here the first row of each key is used.', allow: 'Here repeats are allowed (many-to-many), with a warning.' }[m.dupes], 'duplicated(keep=False)', ['repeated = right[right["_key"].duplicated(keep=False)]'].concat(dup)));
+      const fix = how === 'outer' ? ['', '# Rows only in ' + B + ' have no key of ' + A + ': take it from ' + B].concat(L.map((l, i) => out + '[' + py(l) + '] = ' + out + '[' + py(l) + '].where(' + out + '["_match"] != "right_only", ' + out + '["_rk' + i + '"])')) : [];
+      S.push(step('merge', 'Merge', 'merge() puts the columns side by side for rows with the same _key: ' + howWord + '. indicator adds _match, which says where each row came from, so you can count the matches instead of guessing. suffixes renames a column of ' + B + ' that has the same name as one in ' + A + '.', 'merge(..., on="_key", how="' + how + '", indicator=...)',
+        [out + ' = left.merge(right, on="_key", how=' + py(how) + ', suffixes=("", "_' + B + '"), indicator="_match")'].concat(fix)));
+      S.push(step('report', 'Count what matched', 'Always look at these numbers. Rows that didn’t match are not an error to pandas, so this is the only place you find out. The examples show which keys didn’t match: check them for spaces, leading zeros or a different format.', 'value_counts()', [
+        out + '["_match"] = ' + out + '["_match"].astype("string").replace({"both": "both", "left_only": ' + py(onlyA) + ', "right_only": ' + py(onlyB) + '})',
+        'print(' + out + '["_match"].value_counts().to_string())', 'missed = ' + out + '.loc[' + out + '["_match"] == ' + py(onlyA) + ', LEFT_KEYS].drop_duplicates()', 'if len(missed):', '    print(f"Keys of ' + A + ' with no match in ' + B + ' ({len(missed):,}), for example:")', '    print(missed.head(5).to_string(index=False))']));
+      S.push(step('tidy', 'Tidy up', 'The helper columns did their job. ' + (m.flag ? '_match stays, so you can filter on it later.' : 'Drop _match too if you don’t need it.') + ' Then look at the first rows.', 'drop(columns=...)',
+        [out + ' = ' + out + '.drop(columns=["_key"] + [c for c in ' + out + '.columns if c.startswith("_rk")]' + (m.flag ? '' : ' + ["_match"]') + ')', 'print(f"' + out + ': {len(' + out + '):,} rows, {' + out + '.shape[1]} columns")', out + '.head()']));
+    } else {
+      S.push(step('setup', 'Say what matches what', 'Keys and columns go in lists at the top, so the rest of the code doesn’t change when you point it at other tables. A key can be more than one column: list them in the same order on both sides.', 'Python lists: LEFT_KEYS = ["..."]', ['from pyspark.sql import functions as F', '', 'LEFT_KEYS = ' + pyList(L) + '    # in ' + A, 'RIGHT_KEYS = ' + pyList(R) + '   # in ' + B + ', same order', 'BRING = ' + pyList(bring) + '   # columns to take from ' + B]));
+      S.push(step('keys', 'Turn the keys into comparable text', 'The most common reason a join finds nothing is that the keys look the same but aren’t: 123 (a number) against "123" (text), "abc " with a space, or "ABC" against "abc". Making one text key per row on each side removes that. ' + (m.loose ? 'Capitals and spaces are ignored.' : 'Capitals must match exactly.') + ' In Spark an empty (null) key never equals anything, so rows without a key simply don’t match.', 'F.trim, F.lower, F.concat', KEY_PS.concat(['',
+        'left = ' + A + '.withColumn("_key", key_text(' + A + ', LEFT_KEYS, loose=' + (m.loose ? 'True' : 'False') + ')).withColumn("_in_left", F.lit(True))',
+        'right = (' + B + '.select(*[col(c).alias(f"_rk{i}") for i, c in enumerate(RIGHT_KEYS)], *[col(c) for c in BRING], key_text(' + B + ', RIGHT_KEYS, loose=' + (m.loose ? 'True' : 'False') + ').alias("_key"))',
+        '         .filter(F.col("_key").isNotNull())', '         .withColumn("_in_right", F.lit(True)))', '',
+        '# A column of ' + B + ' with the same name as one in ' + A + ' gets _' + B + ' added', 'right = right.select(*[F.col(c).alias(c + "_' + B + '") if c in left.columns and c != "_key" else F.col(c) for c in right.columns])'])));
+      const dup = m.dupes === 'stop' ? ['if n_repeated:', '    raise ValueError(f"' + B + ' has {n_repeated:,} key(s) on more than one row, which would repeat rows of ' + A + '. For example: {[r[\'_key\'] for r in repeated.limit(5).collect()]}")']
+        : m.dupes === 'first' ? ['if n_repeated:', '    print(f"! {n_repeated:,} key(s) are on more than one row of ' + B + '; one row of each is kept (Spark doesn\'t keep file order, so which one isn\'t fixed)")', 'right = right.dropDuplicates(["_key"])']
+          : ['if n_repeated:', '    print(f"! {n_repeated:,} key(s) are on more than one row of ' + B + ': rows of ' + A + ' with these keys will appear more than once")'];
+      S.push(step('dupes', 'Check the right table has one row per key', 'If a key is on two rows of ' + B + ', every matching row of ' + A + ' comes out twice, and totals after the join are wrong without any error. Checking first is the habit that prevents this. count() runs the work on the cluster, so this costs one pass over ' + B + '.', 'groupBy("_key").count()', ['repeated = right.groupBy("_key").count().filter(F.col("count") > 1)', 'n_repeated = repeated.count()'].concat(dup)));
+      const fix = how === 'outer' ? L.map((l, i) => '    .withColumn(' + py(l) + ', F.coalesce(col(' + py(l) + '), F.col("_rk' + i + '")))   # rows only in ' + B + ' take its key') : [];
+      S.push(step('merge', 'Join', 'join() puts the columns side by side for rows with the same _key: ' + howWord + '. The _in_left and _in_right flags say where each row came from, which becomes _match.', 'join(right, on="_key", how="' + (how === 'outer' ? 'full' : how) + '")',
+        [out + ' = (left.join(right, on="_key", how=' + py(how === 'outer' ? 'full' : how) + ')', '    .withColumn("_match", F.when(F.col("_in_left") & F.col("_in_right"), "both").when(F.col("_in_left"), ' + py(onlyA) + ').otherwise(' + py(onlyB) + '))'].concat(fix, ['    )'])));
+      S.push(step('report', 'Count what matched', 'Always look at these numbers. Rows that didn’t match are not an error to Spark, so this is the only place you find out. The examples show which keys didn’t match: check them for spaces, leading zeros or a different format.', 'groupBy("_match").count()', [
+        out + '.groupBy("_match").count().show()', 'missed = ' + out + '.filter(F.col("_match") == ' + py(onlyA) + ').select(*[col(c) for c in LEFT_KEYS]).distinct()', 'if missed.limit(1).count():', '    print("Keys of ' + A + ' with no match in ' + B + ', for example:")', '    missed.show(5, truncate=False)']));
+      S.push(step('tidy', 'Tidy up', 'The helper columns did their job. ' + (m.flag ? '_match stays, so you can filter on it later.' : 'Drop _match too if you don’t need it.') + ' Spark is lazy: nothing runs until you show, count or write, so the last line is what makes it happen.', 'drop(...)',
+        [out + ' = ' + out + '.drop("_key", "_in_left", "_in_right"' + (m.flag ? '' : ', "_match"') + ', *[c for c in ' + out + '.columns if c.startswith("_rk")])', out + '.show(5, truncate=False)   # in Databricks: display(' + out + ')']));
+    }
+    return { title: 'Merge ' + A + ' with ' + B, intro: 'A merge (a join, in SQL and Spark) puts columns of two tables side by side wherever a key matches: like XLOOKUP, but for every column at once. The code makes the keys comparable, checks the right table has one row per key, merges, then counts what matched.', steps: S,
+      mistakes: ['Keys that look equal but aren’t: number against text, spaces, capitals, leading zeros (00123 and 123 are different keys here; that’s usually right for codes).', 'A key on more than one row of the right table: rows multiply and every total after it is too big.', 'Not counting what didn’t match: a left merge never fails, it just leaves columns empty.', 'Two columns with the same name: one gets a suffix, and code that used the old name reads the wrong one.'],
+      verify: ['The row count: with a left merge and one row per key in ' + B + ', ' + out + ' has exactly as many rows as ' + A + '.', 'The _match counts, and the examples of keys that didn’t match.', 'A few rows by hand: pick one key and look it up in both tables.'] };
+  }
+
+  /* ---------- group and aggregate ---------- */
+  function group(cfg, lib) {
+    const g = cfg.group, A = cfg.a.name, out = g.out, ms = g.measures, by = g.by;
+    const numCols = Array.from(new Set(ms.filter(m => NUMERIC_FNS.indexOf(m.fn) >= 0).map(m => m.col)));
+    const latest = ms.some(m => /latest|earliest/.test(m.fn)), S = [], label = f => (N.FNS.find(x => x[0] === f) || ['', f])[1].toLowerCase();
+    const hv = g.having.name ? g.having : null, sortBy = g.sort.name;
+    if (lib === 'pandas') {
+      S.push(step('setup', 'Choose the groups', 'Every distinct combination of the GROUP_BY columns becomes one row of the result. ' + (by.length ? 'Here: one row per ' + by.join(' and ') + '.' : 'With no columns, the whole table is one group, so you get one row of totals.') + ' Starting from a copy means the original table isn’t changed.', 'a list of column names', ['import pandas as pd', '', 'GROUP_BY = ' + pyList(by), 'data = ' + A + '.copy()']));
+      if (numCols.length) S.push(step('numbers', 'Make sure the numbers are numbers', 'Files often hold numbers as text ("1,250.00", "$13", "(5.00)" for -5). Summing text either fails or joins the text together. to_numeric turns each value into a number; errors="coerce" makes the ones it can’t read empty instead of stopping, so you count them and see examples rather than lose them silently.', 'pd.to_numeric(..., errors="coerce")',
+        ['NUMBER_COLS = ' + pyList(numCols), 'for c in NUMBER_COLS:', '    if pd.api.types.is_numeric_dtype(data[c]):', '        continue', '    text = data[c].astype("string").str.strip()',
+          '    clean = text.str.replace(r"[,$€£\\s]", "", regex=True).str.replace(r"^\\((.*)\\)$", r"-\\1", regex=True)   # (12.50) = -12.50', '    numbers = pd.to_numeric(clean, errors="coerce")', '    bad = numbers.isna() & text.notna() & (text != "")', '    if bad.any():',
+          '        print(f"! {c}: {bad.sum():,} value(s) aren\'t numbers and are left out, for example {text[bad].unique()[:3].tolist()}")', '    data[c] = numbers']));
+      if (latest) S.push(step('order', 'Put the rows in order', 'Latest and earliest mean “on the row with the highest / lowest ' + g.order + '”, so the rows are sorted by it first. kind="stable" keeps rows with the same ' + g.order + ' in file order.', 'sort_values(..., kind="stable")', ['data = data.sort_values(' + py(g.order) + ', kind="stable", na_position="first")']));
+      const agg = ms.map(m => {
+        const n = N.measureName(m), c = m.fn === 'size' ? (m.col || (N.cols(cfg.a)[0] || '')) : m.col;
+        const f = m.fn === 'latest' ? 'lambda s: s.iloc[-1]' : m.fn === 'earliest' ? 'lambda s: s.iloc[0]' : py(m.fn);
+        return '        ' + py(n) + ': (' + py(c) + ', ' + f + '),   # ' + label(m.fn) + (m.fn === 'size' ? '' : ' of ' + m.col);
+      });
+      const grp = by.length ? 'data.groupby(GROUP_BY, dropna=' + (g.keepEmpty ? 'False' : 'True') + ')' : 'data.assign(_all=1).groupby("_all")';
+      S.push(step('agg', 'Group and work it out', 'groupby() splits the rows into groups; agg() works out each result per group. Each line reads: new column name: (column, what to do). ' + (by.length ? (g.keepEmpty ? 'dropna=False keeps rows whose group value is empty as their own group, so no rows vanish from the totals.' : 'Rows with an empty group value are left out (dropna=True).') : '') + ' reset_index() turns the group columns back into ordinary columns.', 'groupby(...).agg(name=(column, function))',
+        [out + ' = (' + grp, '    .agg(**{'].concat(agg, ['    })', '    .reset_index(' + (by.length ? '' : 'drop=True') + '))'])));
+      const after = [];
+      if (hv) after.push(out + ' = ' + out + '[' + out + '[' + py(hv.name) + '] ' + hv.op + ' ' + Number(hv.value) + ']   # keep only these groups');
+      if (g.pct) after.push(out + '[' + py(g.pct + '_pct') + '] = (' + out + '[' + py(g.pct) + '] / ' + out + '[' + py(g.pct) + '].sum() * 100).round(2)');
+      if (sortBy) after.push(out + ' = ' + out + '.sort_values(' + py(sortBy) + ', ascending=' + (g.sort.desc ? 'False' : 'True') + ', ignore_index=True)');
+      if (after.length) S.push(step('after', 'Filter, share of total, sort', 'These work on the summary, not on the original rows: ' + [hv ? 'a filter on a result (what SQL calls HAVING)' : '', g.pct ? 'each group’s share of the total' : '', sortBy ? 'the biggest first' : ''].filter(Boolean).join(', ') + '.', 'boolean filter, arithmetic on columns, sort_values', after));
+      S.push(step('look', 'Check the result', 'Compare one total with the original table: the sum of a sum over all groups must equal the sum over all rows' + (hv ? ' (before the filter)' : '') + '.', 'len(), head()', ['print(f"' + out + ': {len(' + out + '):,} group(s) from {len(data):,} rows")', out + '.head(20)']));
+    } else {
+      S.push(step('setup', 'Choose the groups', 'Every distinct combination of the GROUP_BY columns becomes one row of the result. ' + (by.length ? 'Here: one row per ' + by.join(' and ') + '.' : 'With no columns, the whole table is one group, so you get one row of totals.'), 'a list of column names', ['from pyspark.sql import functions as F', '', 'def col(c):', '    return F.col("`" + c.replace("`", "``") + "`")   # a column by its exact name', '', 'GROUP_BY = ' + pyList(by), 'data = ' + A]));
+      if (numCols.length) S.push(step('numbers', 'Make sure the numbers are numbers', 'Files often hold numbers as text ("1,250.00", "$13", "(5.00)" for -5). try_cast turns each value into a number and gives null when it can’t, instead of failing the job; counting those shows you what was left out.', 'try_cast(... as double)',
+        ['NUMBER_COLS = ' + pyList(numCols), 'for c in NUMBER_COLS:', '    if dict(data.dtypes)[c] in ("int", "bigint", "double", "float", "smallint") or dict(data.dtypes)[c].startswith("decimal"):', '        continue',
+          '    data = data.withColumn("_text", F.trim(col(c).cast("string"))).withColumn("_clean", F.regexp_replace(F.regexp_replace("_text", r"[,$€£\\s]", ""), r"^\\((.*)\\)$", "-$1"))   # (12.50) = -12.50', '    data = data.withColumn("_num", F.expr("try_cast(_clean as double)"))',
+          '    bad = data.filter(F.col("_num").isNull() & F.col("_text").isNotNull() & (F.col("_text") != ""))', '    n_bad = bad.count()', '    if n_bad:',
+          '        print(f"! {c}: {n_bad:,} value(s) aren\'t numbers and are left out, for example {[r[\'_text\'] for r in bad.select(\'_text\').limit(3).collect()]}")', '    data = data.withColumn(c, F.col("_num")).drop("_text", "_clean", "_num")']));
+      const fx = m => { const c = 'col(' + py(m.col) + ')'; return { sum: 'F.sum(' + c + ')', mean: 'F.avg(' + c + ')', min: 'F.min(' + c + ')', max: 'F.max(' + c + ')', median: 'F.median(' + c + ')', count: 'F.count(' + c + ')', size: 'F.count(F.lit(1))', nunique: 'F.countDistinct(' + c + ')', latest: 'F.max_by(' + c + ', col(' + py(g.order) + '))', earliest: 'F.min_by(' + c + ', col(' + py(g.order) + '))' }[m.fn]; };
+      const agg = ms.map((m, i) => '    ' + fx(m) + '.alias(' + py(N.measureName(m)) + ')' + (i < ms.length - 1 ? ',' : '') + '   # ' + label(m.fn) + (m.fn === 'size' ? '' : ' of ' + m.col));
+      const head = by.length ? (g.keepEmpty ? [out + ' = data.groupBy(*[col(c) for c in GROUP_BY]).agg('] : [out + ' = (data.filter(' + by.map(c => 'col(' + py(c) + ').isNotNull()').join(' & ') + ')', '    .groupBy(*[col(c) for c in GROUP_BY]).agg(']) : [out + ' = data.agg('];
+      S.push(step('agg', 'Group and work it out', 'groupBy() splits the rows into groups; agg() works out each result per group, and alias() names it. ' + (by.length ? (g.keepEmpty ? 'Spark keeps an empty (null) group value as its own group, so no rows vanish from the totals.' : 'Rows with an empty group value are filtered out first.') : '') + (latest ? ' max_by(value, ' + g.order + ') is the value on the row with the latest ' + g.order + '.' : '') + (ms.some(m => m.fn === 'median') ? ' F.median needs Spark 3.4 or later (Databricks Runtime 13+).' : ''), 'groupBy(...).agg(F.sum(...).alias(...))',
+        head.concat(agg, [by.length && !g.keepEmpty ? '))' : ')'])));
+      const after = [];
+      if (hv) after.push(out + ' = ' + out + '.filter(F.col(' + py(hv.name) + ') ' + hv.op + ' ' + Number(hv.value) + ')   # keep only these groups');
+      if (g.pct) after.push('total = ' + out + '.agg(F.sum(' + py(g.pct) + ')).first()[0]', out + ' = ' + out + '.withColumn(' + py(g.pct + '_pct') + ', F.round(F.col(' + py(g.pct) + ') / F.lit(total) * 100, 2))');
+      if (sortBy) after.push(out + ' = ' + out + '.orderBy(F.col(' + py(sortBy) + ').' + (g.sort.desc ? 'desc' : 'asc') + '())');
+      if (after.length) S.push(step('after', 'Filter, share of total, sort', 'These work on the summary, not on the original rows: ' + [hv ? 'a filter on a result (what SQL calls HAVING)' : '', g.pct ? 'each group’s share of the total (first() brings the one total back to Python)' : '', sortBy ? 'the biggest first' : ''].filter(Boolean).join(', ') + '.', 'filter, withColumn, orderBy', after));
+      S.push(step('look', 'Check the result', 'Spark is lazy: nothing runs until you show, count or write. Compare one total with the original table: the sum of a sum over all groups must equal the sum over all rows' + (hv ? ' (before the filter)' : '') + '.', 'count(), show()', ['print(f"' + out + ': {' + out + '.count():,} group(s)")', out + '.show(20, truncate=False)   # in Databricks: display(' + out + ')']));
+    }
+    return { title: 'Group ' + A + (by.length ? ' by ' + by.join(', ') : ''), intro: 'Grouping turns many rows into one row per group, with results worked out from each group’s rows: the same as a pivot table or SQL GROUP BY. Decide two things: what makes a group (the columns) and what to work out (sum, count, distinct count...).', steps: S,
+      mistakes: ['Summing numbers stored as text.', 'Counting rows when you meant distinct values (orders vs order lines): Rows counts every row, Distinct values counts each value once.', 'Rows with an empty group value dropping out silently (pandas does this unless dropna=False).', 'Filtering before grouping when you meant after (WHERE vs HAVING).'],
+      verify: ['A grand total: the sum of a summed column over all groups equals the sum over the original rows.', 'The number of groups: is it what you expect (the number of regions, months...)?', 'One group by hand: filter the original table to it and work the number out.'] };
+  }
+
+  /* ---------- referential integrity ---------- */
+  function ri(cfg, lib) {
+    const r = cfg.ri, A = cfg.a.name, B = cfg.b.name, L = r.keys.map(k => k.l), R = r.keys.map(k => k.r), S = [], lo = r.loose ? 'True' : 'False';
+    const missingIsOrphan = r.missing === 'orphan';
+    if (lib === 'pandas') {
+      S.push(step('setup', 'Say which key points where', 'Each row of ' + A + ' points at a row of ' + B + ' through ' + L.join(' + ') + ' → ' + R.join(' + ') + ' (a foreign key). Referential integrity means every one of those points at a row that exists.', 'lists of column names', ['import pandas as pd', '', 'CHILD_KEYS = ' + pyList(L) + '    # in ' + A, 'PARENT_KEYS = ' + pyList(R) + '   # in ' + B + ', same order']));
+      S.push(step('keys', 'Make the keys comparable', 'The same trick as for a merge: one text key per row on each side, so a number and the same number written as text still match.' + (r.loose ? ' Capitals and spaces are ignored.' : ''), 'astype("string"), .str.strip()', KEY_PD.concat(['', 'child_key = key_text(' + A + ', CHILD_KEYS, loose=' + lo + ')', 'parent_key = key_text(' + B + ', PARENT_KEYS, loose=' + lo + ')'])));
+      S.push(step('parent', 'Check the parent key is unique', 'A key in ' + B + ' should be on one row only. If it’s on two, a later merge repeats rows, so it’s worth knowing now.', 'duplicated(keep=False)', ['repeated = parent_key.notna() & parent_key.duplicated(keep=False)', 'if repeated.any():', '    print(f"! ' + B + ': {parent_key[repeated].nunique():,} key(s) are on more than one row, for example {parent_key[repeated].unique()[:5].tolist()}")']));
+      S.push(step('orphans', 'Find the orphans', 'isin() asks, for each row, “is my key in this set?”. A set makes that fast even for millions of keys. ' + (missingIsOrphan ? 'Rows with no key at all count as orphans too.' : 'Rows with no key at all are counted separately: an empty reference is often allowed (an order without a salesperson).'), 'isin(set(...))', [
+        'no_key = child_key.isna()', 'orphan = ' + (missingIsOrphan ? 'no_key | ~child_key.isin(set(parent_key.dropna()))' : '~no_key & ~child_key.isin(set(parent_key.dropna()))'),
+        'print(f"' + A + ': {len(' + A + '):,} rows, {no_key.sum():,} with no key, {orphan.sum():,} orphan(s): key not in ' + B + '")', 'if orphan.any():', '    print("Most common missing keys (rows):")', '    print(' + A + '.loc[orphan, CHILD_KEYS].value_counts(dropna=False).head(10).to_string())']));
+      const act = r.action === 'stop' ? ['if orphan.any():', '    raise ValueError(f"{orphan.sum():,} row(s) of ' + A + ' point at keys that aren\'t in ' + B + '")'] : r.action === 'split' ? [A + '_valid = ' + A + '[~orphan]', A + '_orphans = ' + A + '[orphan]', 'print(f"{len(' + A + '_valid):,} valid, {len(' + A + '_orphans):,} set aside")'] : [A + '_orphans = ' + A + '[orphan]   # look at these', A + '_orphans.head(20)'];
+      S.push(step('act', { report: 'Look at the orphans', stop: 'Stop when there are orphans', split: 'Set the orphans aside' }[r.action], { report: 'Nothing is removed: you decide what to do once you know why the keys are missing (a late file, a typo, a deleted parent).', stop: 'Use this in a load that must not go on with bad references: the error stops the run with the count.', split: 'The valid rows go on; the orphans are kept in their own table so you can send them back or load them later.' }[r.action], 'boolean indexing with ~', act));
+      if (r.unused) S.push(step('unused', 'Parents nothing points at', 'The other direction: rows of ' + B + ' that no row of ' + A + ' uses. Not an error, but useful (customers with no orders, products never sold).', 'isin with ~', ['unused = parent_key.notna() & ~parent_key.isin(set(child_key.dropna()))', B + '_unused = ' + B + '[unused]', 'print(f"' + B + ': {unused.sum():,} of {len(' + B + '):,} row(s) aren\'t used by ' + A + '")']));
+    } else {
+      S.push(step('setup', 'Say which key points where', 'Each row of ' + A + ' points at a row of ' + B + ' through ' + L.join(' + ') + ' → ' + R.join(' + ') + ' (a foreign key). Referential integrity means every one of those points at a row that exists.', 'lists of column names', ['from pyspark.sql import functions as F', '', 'CHILD_KEYS = ' + pyList(L) + '    # in ' + A, 'PARENT_KEYS = ' + pyList(R) + '   # in ' + B + ', same order']));
+      S.push(step('keys', 'Make the keys comparable', 'The same trick as for a join: one text key per row on each side, so a number and the same number written as text still match.' + (r.loose ? ' Capitals and spaces are ignored.' : ''), 'F.trim, F.lower, F.concat', KEY_PS.concat(['', 'child = ' + A + '.withColumn("_key", key_text(' + A + ', CHILD_KEYS, loose=' + lo + '))', 'parents = ' + B + '.select(key_text(' + B + ', PARENT_KEYS, loose=' + lo + ').alias("_key")).filter(F.col("_key").isNotNull())'])));
+      S.push(step('parent', 'Check the parent key is unique', 'A key in ' + B + ' should be on one row only. If it’s on two, a later join repeats rows. distinct() afterwards makes sure the check below can’t repeat rows either.', 'groupBy().count(), distinct()', ['repeated = parents.groupBy("_key").count().filter(F.col("count") > 1)', 'n_repeated = repeated.count()', 'if n_repeated:', '    print(f"! ' + B + ': {n_repeated:,} key(s) are on more than one row")', '    repeated.show(5, truncate=False)', 'parents = parents.distinct().withColumn("_found", F.lit(True))']));
+      S.push(step('orphans', 'Find the orphans', 'A left join to the distinct parent keys marks each row _found or not, without changing the number of rows. ' + (missingIsOrphan ? 'Rows with no key at all count as orphans too.' : 'Rows with no key at all are counted separately: an empty reference is often allowed.'), 'join(..., how="left")', [
+        'checked = child.join(parents, on="_key", how="left").withColumn("_orphan", ' + (missingIsOrphan ? 'F.col("_found").isNull()' : 'F.col("_key").isNotNull() & F.col("_found").isNull()') + ')',
+        'counts = checked.agg(F.count(F.lit(1)).alias("rows"), F.sum(F.col("_key").isNull().cast("int")).alias("no_key"), F.sum(F.col("_orphan").cast("int")).alias("orphans")).first()',
+        'print(f"' + A + ': {counts[\'rows\']:,} rows, {counts[\'no_key\'] or 0:,} with no key, {counts[\'orphans\'] or 0:,} orphan(s): key not in ' + B + '")', 'if counts["orphans"]:', '    print("Most common missing keys (rows):")', '    checked.filter("_orphan").groupBy(*[F.col("`" + c + "`") for c in CHILD_KEYS]).count().orderBy(F.desc("count")).show(10, truncate=False)']));
+      const act = r.action === 'stop' ? ['if counts["orphans"]:', '    raise ValueError(f"{counts[\'orphans\']:,} row(s) of ' + A + ' point at keys that aren\'t in ' + B + '")'] : r.action === 'split' ? [A + '_valid = checked.filter(~F.col("_orphan")).drop("_key", "_found", "_orphan")', A + '_orphans = checked.filter("_orphan").drop("_key", "_found", "_orphan")'] : [A + '_orphans = checked.filter("_orphan").drop("_key", "_found", "_orphan")   # look at these', A + '_orphans.show(20, truncate=False)   # in Databricks: display(' + A + '_orphans)'];
+      S.push(step('act', { report: 'Look at the orphans', stop: 'Stop when there are orphans', split: 'Set the orphans aside' }[r.action], { report: 'Nothing is removed: you decide what to do once you know why the keys are missing (a late file, a typo, a deleted parent).', stop: 'Use this in a load that must not go on with bad references: the error stops the job with the count.', split: 'The valid rows go on; the orphans are kept in their own table so you can send them back or load them later.' }[r.action], 'filter on a true/false column', act));
+      if (r.unused) S.push(step('unused', 'Parents nothing points at', 'The other direction: keys of ' + B + ' that no row of ' + A + ' uses. A left_anti join keeps the rows on the left that have NO match on the right.', 'join(..., how="left_anti")', ['used = child.select("_key").filter(F.col("_key").isNotNull()).distinct()', 'unused = parents.join(used, on="_key", how="left_anti")', 'print(f"' + B + ': {unused.count():,} key(s) aren\'t used by ' + A + '")']));
+    }
+    return { title: 'Check ' + A + ' → ' + B, intro: 'Referential integrity: every reference points at something that exists. Here every ' + L.join(' + ') + ' in ' + A + ' should be a ' + R.join(' + ') + ' in ' + B + '. Rows that point at nothing are orphans. Databases can enforce this; files and lake tables don’t, so you check it.', steps: S,
+      mistakes: ['Comparing keys of different types (number vs text), so everything looks like an orphan.', 'Treating an empty reference as an orphan when empty is allowed, or the other way round: decide which, on purpose.', 'A parent key that isn’t unique: the check passes but the next merge repeats rows.', 'Checking against an old copy of the parent table: load the parent first.'],
+      verify: ['Pick one orphan key and search for it in ' + B + ' by hand (look for spaces and leading zeros).', 'Rows with no key + orphans + matched rows = all rows of ' + A + '.'] };
+  }
+
+  /* ---------- data types ---------- */
+  N.DATE_FORMATS_PS = ['M/d/yyyy', 'M/d/yyyy H:mm', 'M/d/yyyy h:mm a', 'M/d/yyyy H:mm:ss', 'd-MMM-yyyy', 'MMM d, yyyy', 'MMMM d, yyyy', 'yyyyMMdd'];
+  function types(cfg, lib) {
+    const t = cfg.types, A = cfg.a.name, cols = N.typeCols(cfg).filter(c => c.on), S = [];
+    const NAMES = { text: 'text', whole: 'a whole number', decimal: 'a number', date: 'a date', datetime: 'a date and time', bool: 'true/false' };
+    const exp = cols.map(c => '    ' + (py(c.name) + ':').padEnd(Math.max.apply(null, cols.map(x => py(x.name).length)) + 1) + ' (' + py(c.type) + ', ' + (c.req ? 'True' : 'False') + '),');
+    const fmts = String(t.formats || '').split(/\n|;/).map(s => s.trim()).filter(Boolean);
+    if (lib === 'pandas') {
+      S.push(step('setup', 'Write down what you expect', 'A data contract in one place: each column, the type it should be, and whether it may be empty. Types: text, whole, decimal, date, datetime, bool. This list is the part you’ll edit most.', 'a dict: column -> (type, required)', ['import pandas as pd', '', 'EXPECTED = {   # column: (type, required)'].concat(exp, ['}', 'DATE_FORMAT = ' + (fmts[0] ? py(fmts[0]) : 'None') + '   # None reads any common date format; "%m/%d/%Y" accepts only that one', 'DAY_FIRST = ' + (t.dayFirst ? 'True' : 'False') + '      # True: 03/04/2026 is 3 April'])));
+      S.push(step('read', 'Read each value as its type', 'Files usually arrive as text, so the question is “can this value be read as a number / date…?”. Each line tries; a value that can’t be read becomes empty (errors="coerce"). Comparing with the original then finds exactly the values that failed, without stopping at the first one.', 'pd.to_numeric, pd.to_datetime(errors="coerce")', [
+        'def read_as(s, kind):', '    """The column read as the expected type. A value that can\'t be read becomes missing."""', '    text = s.astype("string").str.strip().replace("", pd.NA)', '    if kind == "text":', '        return text',
+        '    if kind in ("whole", "decimal"):', '        if pd.api.types.is_numeric_dtype(s):', '            n = s.astype("Float64")', '        else:', '            clean = text.str.replace(r"[,$€£\\s]", "", regex=True).str.replace(r"^\\((.*)\\)$", r"-\\1", regex=True)   # (12.50) = -12.50',
+        '            n = pd.to_numeric(clean, errors="coerce").astype("Float64")', '        if kind == "whole":', '            n = n.where(n.isna() | (n % 1 == 0))   # 2.5 isn\'t a whole number', '            return n.round().astype("Int64")', '        return n',
+        '    if kind in ("date", "datetime"):', '        if pd.api.types.is_datetime64_any_dtype(s):', '            d = s', '        else:', '            fmt = DATE_FORMAT or ("mixed" if int(pd.__version__.split(".")[0]) >= 2 else None)   # mixed: each value read on its own',
+        '            d = pd.to_datetime(text, errors="coerce", format=fmt, dayfirst=DAY_FIRST)', '        return d.dt.normalize() if kind == "date" else d',
+        '    if kind == "bool":', '        words = {"true": True, "yes": True, "y": True, "1": True, "t": True, "false": False, "no": False, "n": False, "0": False, "f": False}', '        return text.str.casefold().map(words).astype("boolean")',
+        '    raise ValueError(f"Unknown type {kind!r}")']));
+      S.push(step('check', 'Check every column and count the failures', 'For each column: values that are there but couldn’t be read, and empty values where the column is required. The report has one row per column, with examples and their index so you can find them. ' + (t.extra ? 'Columns you didn’t list are named too: a new column in a file is worth knowing about.' : ''), 'boolean masks, pd.DataFrame(list of dicts)', [
+        'report, typed = [], {}', 'problems = pd.Series("", index=' + A + '.index)', 'for c, (kind, required) in EXPECTED.items():', '    if c not in ' + A + '.columns:',
+        '        report.append({"column": c, "expected": kind, "stored_as": "(missing)", "values": 0, "not_readable": 0, "empty_but_required": 0, "examples": "the column isn\'t there"})', '        continue',
+        '    raw = ' + A + '[c].astype("string").str.strip().replace("", pd.NA)', '    value = read_as(' + A + '[c], kind)', '    wrong = raw.notna() & value.isna()', '    empty = raw.isna() if required else pd.Series(False, index=' + A + '.index)',
+        '    report.append({"column": c, "expected": kind, "stored_as": str(' + A + '[c].dtype), "values": int(raw.notna().sum()), "not_readable": int(wrong.sum()), "empty_but_required": int(empty.sum()),',
+        '                   "examples": ", ".join(f"[{i}] {v}" for i, v in raw[wrong].head(5).items())})', '    problems[wrong] += c + ": not " + {' + Object.keys(NAMES).map(k => py(k) + ': ' + py(NAMES[k])).join(', ') + '}[kind] + "; "',
+        '    problems[empty] += c + ": empty; "', '    typed[c] = value', 'report = pd.DataFrame(report)', 'bad_rows = problems != ""', 'print(report.to_string(index=False))', 'print(f"{bad_rows.sum():,} of {len(' + A + '):,} row(s) have a problem")'].concat(t.extra ? ['extra = [c for c in ' + A + '.columns if c not in EXPECTED]', 'if extra:', '    print(f"Columns not in EXPECTED: {extra}")'] : [])));
+      const base = t.convert ? A + '.assign(**typed)' : A, act = [];
+      if (t.convert) act.push(A + '_typed = ' + base + '   # every checked column as its type; values that couldn\'t be read are empty');
+      if (t.action === 'stop') act.push('if bad_rows.any():', '    raise ValueError(f"{bad_rows.sum():,} row(s) don\'t match the expected types; see the report above")');
+      if (t.action === 'split') act.push(A + '_good = ' + (t.convert ? A + '_typed' : A) + '[~bad_rows]', A + '_rejects = ' + A + '[bad_rows].assign(_problems=problems[bad_rows].str.rstrip("; "))', 'print(f"{len(' + A + '_good):,} good, {len(' + A + '_rejects):,} set aside with the reason in _problems")');
+      if (t.action === 'report') act.push(A + '[bad_rows].assign(_problems=problems[bad_rows].str.rstrip("; ")).head(20)   # the rows with problems');
+      S.push(step('act', t.action === 'split' ? 'Keep the good rows, set the rest aside' : t.action === 'stop' ? 'Stop when anything fails' : 'Look at the rows with problems', (t.convert ? 'Converting means later code can do sums and date arithmetic without surprises. ' : '') + { report: 'Nothing is removed: read the report and the examples first.', stop: 'For a load that must not go on with bad data.', split: 'The good rows go on; rejects keep their original text and a _problems column saying why.' }[t.action], 'assign(**dict), boolean indexing', act));
+    } else {
+      const fm = (fmts.length ? fmts : N.DATE_FORMATS_PS).map(f => t.dayFirst ? f.replace(/^M\/d/, 'd/M') : f);
+      S.push(step('setup', 'Write down what you expect', 'A data contract in one place: each column, the type it should be, and whether it may be empty. Types: text, whole, decimal, date, datetime, bool. This list is the part you’ll edit most.', 'a dict: column -> (type, required)', ['from pyspark.sql import functions as F', '', 'def col(c):', '    return F.col("`" + c.replace("`", "``") + "`")   # a column by its exact name', '', 'EXPECTED = {   # column: (type, required)'].concat(exp, ['}', 'DATE_FORMATS = ' + pyList(fm) + '   # tried in order after yyyy-MM-dd' + (t.dayFirst ? ' (day first)' : '')])));
+      S.push(step('read', 'Read each value as its type', 'Files usually arrive as text, so the question is “can this value be read as a number / date…?”. try_cast and try_to_timestamp give null instead of failing the job (Databricks Runtime 13.3+), so comparing with the original finds exactly the values that failed. Each check adds two helper columns: _raw<i> (the text) and _val<i> (the value).', 'F.expr("try_cast(... as ...)"), try_to_timestamp', [
+        'def read_as(df, i, c, kind):', '    """Adds _raw<i> (the value as trimmed text) and _val<i> (read as the type, null when it can\'t be)."""', '    text = F.trim(col(c).cast("string"))', '    df = df.withColumn(f"_raw{i}", F.when(text == "", None).otherwise(text))', '    raw = F.col(f"_raw{i}")',
+        '    if kind == "text":', '        return df.withColumn(f"_val{i}", raw)', '    if kind in ("whole", "decimal"):', '        df = df.withColumn(f"_cl{i}", F.regexp_replace(F.regexp_replace(raw, r"[,$€£\\s]", ""), r"^\\((.*)\\)$", "-$1"))   # (12.50) = -12.50',
+        '        num = F.expr(f"try_cast(_cl{i} as decimal(38,10))")', '        value = F.when(num == F.floor(num), num.cast("bigint")) if kind == "whole" else num.cast("double")', '        return df.withColumn(f"_val{i}", value).drop(f"_cl{i}")',
+        '    if kind in ("date", "datetime"):', '        ts = F.coalesce(F.expr(f"try_cast(_raw{i} as timestamp)"), *[F.expr(f"try_to_timestamp(_raw{i}, \'{f}\')") for f in DATE_FORMATS])', '        return df.withColumn(f"_val{i}", F.to_date(ts) if kind == "date" else ts)',
+        '    if kind == "bool":', '        low = F.lower(raw)', '        return df.withColumn(f"_val{i}", F.when(low.isin("true", "yes", "y", "1", "t"), True).when(low.isin("false", "no", "n", "0", "f"), False))', '    raise ValueError(f"Unknown type {kind!r}")']));
+      S.push(step('check', 'Check every column and count the failures', 'All the counts come from ONE pass over the data (one agg), which matters on big tables. For each column: values that are there but couldn’t be read, and empty values where the column is required, with up to 5 examples.' + (t.extra ? ' Columns you didn’t list are named too.' : ''), 'F.sum(condition.cast("int")) in one agg()', [
+        'NAMES = {' + Object.keys(NAMES).map(k => py(k) + ': ' + py(NAMES[k])).join(', ') + '}', 'here = [(i, c, kind, req) for i, (c, (kind, req)) in enumerate(EXPECTED.items()) if c in ' + A + '.columns]',
+        'for c in EXPECTED:', '    if c not in ' + A + '.columns:', '        print(f"! {c}: the column isn\'t there")', 'checked = ' + A, 'for i, c, kind, req in here:', '    checked = read_as(checked, i, c, kind)',
+        'wrong = {i: F.col(f"_raw{i}").isNotNull() & F.col(f"_val{i}").isNull() for i, c, kind, req in here}', 'empty = {i: (F.col(f"_raw{i}").isNull() if req else F.lit(False)) for i, c, kind, req in here}',
+        'checked = checked.withColumn("_problems", F.concat_ws("; ", *[F.when(wrong[i], F.lit(f"{c}: not {NAMES[kind]}")) for i, c, kind, req in here], *[F.when(empty[i], F.lit(f"{c}: empty")) for i, c, kind, req in here]))',
+        'counts = checked.agg(F.count(F.lit(1)).alias("rows"), F.sum((F.col("_problems") != "").cast("int")).alias("bad"), *[F.sum(wrong[i].cast("int")).alias(f"w{i}") for i, c, kind, req in here], *[F.sum(empty[i].cast("int")).alias(f"e{i}") for i, c, kind, req in here]).first()',
+        'for i, c, kind, req in here:', '    examples = [r[0] for r in checked.filter(wrong[i]).select(f"_raw{i}").limit(5).collect()] if counts[f"w{i}"] else []',
+        '    print(f"{c:<20} {kind:<9} stored as {dict(' + A + '.dtypes)[c]:<10} not readable: {counts[f\'w{i}\'] or 0:,}  empty but required: {counts[f\'e{i}\'] or 0:,}  {examples}")',
+        'print(f"{counts[\'bad\'] or 0:,} of {counts[\'rows\']:,} row(s) have a problem")'].concat(t.extra ? ['extra = [c for c in ' + A + '.columns if c not in EXPECTED]', 'if extra:', '    print(f"Columns not in EXPECTED: {extra}")'] : [])));
+      const act = [], helpers = '[c for c in checked.columns if c.startswith(("_raw", "_val"))]';
+      if (t.convert) act.push('position = {c: i for i, c, kind, req in here}', A + '_typed = checked.select(*[F.col(f"_val{position[c]}").alias(c) if c in position else col(c) for c in ' + A + '.columns], "_problems")');
+      if (t.action === 'stop') act.push('if counts["bad"]:', '    raise ValueError(f"{counts[\'bad\']:,} row(s) don\'t match the expected types; see the counts above")');
+      if (t.action === 'split') act.push('source = ' + (t.convert ? A + '_typed' : 'checked.drop(*' + helpers + ')'), A + '_good = source.filter(F.col("_problems") == "").drop("_problems")', A + '_rejects = checked.filter(F.col("_problems") != "").drop(*' + helpers + ')   # original text + _problems');
+      if (t.action === 'report') act.push('checked.filter(F.col("_problems") != "").select(*[col(c) for c in ' + A + '.columns], "_problems").show(20, truncate=False)   # the rows with problems');
+      if (t.convert && t.action !== 'split') act.push(A + '_typed = ' + A + '_typed.drop("_problems")');
+      S.push(step('act', t.action === 'split' ? 'Keep the good rows, set the rest aside' : t.action === 'stop' ? 'Stop when anything fails' : 'Look at the rows with problems', (t.convert ? 'Converting means later code can do sums and date arithmetic without surprises: ' + A + '_typed has the same columns, each as its type. ' : '') + { report: 'Nothing is removed: read the counts and the examples first.', stop: 'For a load that must not go on with bad data.', split: 'The good rows go on; rejects keep their original text and a _problems column saying why.' }[t.action], 'select with alias, filter', act));
+    }
+    return { title: 'Validate the types in ' + A, intro: 'Checks that each value can be read as the type you expect, before anything relies on it. A column that should be numbers but holds “N/A”, a date written 31/12/2026 in a month-first file, an id with a letter in it: you find them here, with examples, instead of as a wrong total later.', steps: S,
+      mistakes: ['Letting the reader guess types: one odd value turns a whole number column into text, or a date column into strings.', 'Converting with errors="raise" (or cast in Spark): the first bad value stops everything, and you never see the rest.', 'Converting without counting: errors="coerce" or try_cast make bad values empty silently unless you compare with the original.', 'Day and month swapped: 03/04/2026 reads fine both ways, so set the order on purpose.', 'Ids as numbers: 00123 becomes 123. Keep codes as text.', lib === 'pandas' ? 'pandas read_csv turns N/A, NA, null and a few other words into empty by itself, so they never show up as “not readable”. Read with keep_default_na=False to see them.' : 'Letting Spark infer the schema (inferSchema=True): it reads the whole file twice and still guesses. Read as text and convert here, or give a schema.'],
+      verify: ['The report: every column with not_readable 0, or examples you understand.', 'The typed table’s types (df.dtypes / df.printSchema()).', 'A sum or a date range on the typed table that you can compare with the source.'] };
+  }
+
+  const GEN = { merge, group, ri, types };
+  N.build = function (cfg, libOverride) {
+    const lib = libOverride || cfg.lib, b = GEN[cfg.task](cfg, lib);
+    const W = 100, line = s => '# ' + s;
+    const wrap = text => { const out = []; let cur = ''; String(text).split(/\s+/).forEach(w => { if ((cur + ' ' + w).trim().length > W - 2) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }); if (cur) out.push(cur); return out; };
+    const code = [line(b.title + ' (' + (lib === 'pandas' ? 'pandas' : 'PySpark') + '), from the Foster BI Python Snippets page')].concat(wrap(b.intro).map(line), ['']);
+    b.steps.forEach((s, i) => { code.push('# ' + (i + 1) + '. ' + s.title, ...wrap(s.why).map(line), ...s.code, ''); });
+    b.code = code.join('\n').replace(/\n+$/, '\n'); b.lib = lib;
+    return b;
+  };
+
+  /* ---------- Copilot: explain or change the snippet ---------- */
+  N.aiPrompt = function (cfg) {
+    const b = N.build(cfg), lib = cfg.lib === 'pandas' ? 'pandas' : 'PySpark', two = cfg.task === 'merge' || cfg.task === 'ri';
+    const tables = [cfg.a].concat(two ? [cfg.b] : []).map(t => '- ' + t.name + ': ' + N.cols(t).join(', '));
+    if (cfg.aiKind === 'explain') return ['TASK', 'Explain the ' + lib + ' code below to someone learning data engineering. Go step by step: what each line does, why it is written that way, and one thing that commonly goes wrong. ' + (cfg.aiReq.trim() ? 'They especially asked: ' + cfg.aiReq.trim() : ''), 'Then give a short exercise they can try on their own data to check they understood, without the answer.', '',
+      'CONTEXT', 'Library: ' + lib + '. Tables (name: columns):', ...tables, '', 'STARTING POINT (the code to explain)', b.code, 'RULES', '- Plain words; define any term the first time you use it.', '- Don’t rewrite the code unless asked.', '', 'REPLY FORMAT (template)', '@@@ EXPLANATION @@@', '<step by step>', '@@@ EXERCISE @@@', '<one exercise, no answer>'].join('\n');
+    return ['TASK', 'Change the ' + lib + ' code below so that it also does this: ' + (cfg.aiReq.trim() || '<describe the change>'), '', 'CONTEXT', 'Library: ' + lib + '. Tables (name: columns):', ...tables, '', 'STARTING POINT (the code to change)', b.code,
+      'RULES', '- Keep the structure: numbered comment steps, each explaining what and why in plain words. Add new steps the same way.', '- Keep the table and variable names.', '- Only ' + (cfg.lib === 'pandas' ? 'pandas, numpy and the Python standard library (re, datetime, math)' : 'pyspark (functions as F, Window, types)') + '. No installs, no reading or writing files, no network.', '- Every column you use must be one of the columns listed above or made earlier in the code.', '',
+      'REPLY FORMAT (template)', '@@@ CODE @@@', '<the whole changed code>', '@@@ WHAT CHANGED @@@', '<one line per change, and why>'].join('\n');
+  };
+  const FORBID = /\b(import\s+(os|sys|subprocess|shutil|socket|requests|urllib|http|pathlib|glob|pickle)\b|from\s+(os|sys|subprocess|shutil|socket|requests|urllib|http|pathlib|glob|pickle)\b|open\s*\(|eval\s*\(|exec\s*\(|__\w+__|pip\s+install|to_csv|to_excel|to_parquet|\.write\b|saveAsTable|dbutils)/;
+  N.aiParse = function (reply, cfg, parseBlocks, fields) {
+    const blocks = parseBlocks(reply), code = blocks.find(b => b.tag === 'CODE'), what = blocks.find(b => b.tag === 'WHAT CHANGED');
+    if (!code || !code.body.trim() || /<the whole changed code>/.test(code.body)) return { err: 'No @@@ CODE @@@ block with code in it was found. Paste Copilot’s whole reply.' };
+    const body = code.body.replace(/^\n+|\s+$/g, ''), warn = [];
+    body.split('\n').forEach((l, i) => { const m = FORBID.exec(l.replace(/#.*$/, '')); if (m) warn.push('Line ' + (i + 1) + ' uses ' + m[0].trim() + ', which the snippet shouldn’t need. Read it before you run it.'); });
+    if (cfg.lib === 'pyspark' && /\bimport pandas\b/.test(body)) warn.push('It imports pandas in PySpark code: that brings the data onto one machine. Check it’s meant.');
+    if (/\t/.test(body)) warn.push('It has tab characters: Python mixes them badly with spaces.');
+    const known = new Set(N.cols(cfg.a).concat(N.cols(cfg.b))), used = new Set();
+    (body.match(/\[\s*"([^"]+)"\s*\]|col\(\s*"([^"]+)"\s*\)/g) || []).forEach(x => used.add(/"([^"]+)"/.exec(x)[1]));
+    const esc = c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const made = c => new RegExp('\\[\\s*"' + esc(c) + '"\\s*\\]\\s*=(?!=)|alias\\(\\s*"' + esc(c) + '"|withColumn\\(\\s*"' + esc(c) + '"|"' + esc(c) + '"\\s*:\\s*\\(').test(body);
+    const unknown = Array.from(used).filter(c => !known.has(c) && !/^_/.test(c) && !made(c));
+    return { code: body + '\n', changed: what ? what.body.trim() : '', warn, unknown: unknown.slice(0, 8) };
+  };
+
+  root.SNIP = N;
+  if (typeof module !== 'undefined') module.exports = N;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Python Snippets: the example the page opens with (generic orders and customers). */
+window.SNIP_EX = function (N) {
+  const c = N.blank();
+  c.task = 'merge'; c.lib = 'pandas';
+  c.a = { name: 'orders', head: 'order_id,customer_id,order_date,amount,status,sales_region' };
+  c.b = { name: 'customers', head: 'customer_id,customer_name,tier,sales_region' };
+  c.merge.keys = [{ l: 'customer_id', r: 'customer_id' }]; c.merge.bring = ['customer_name', 'tier']; c.merge.out = 'orders_customers';
+  c.group.by = ['sales_region']; c.group.measures = [{ col: 'amount', fn: 'sum', name: 'total_amount' }, { col: 'order_id', fn: 'nunique', name: 'orders' }, { col: 'customer_id', fn: 'nunique', name: 'customers' }];
+  c.group.sort = { name: 'total_amount', desc: true };
+  c.ri.keys = [{ l: 'customer_id', r: 'customer_id' }];
+  c.types.cols = [{ name: 'order_id', type: 'text', req: true, on: true }, { name: 'customer_id', type: 'text', req: true, on: true }, { name: 'order_date', type: 'date', req: true, on: true },
+    { name: 'amount', type: 'decimal', req: false, on: true }, { name: 'status', type: 'text', req: false, on: true }, { name: 'sales_region', type: 'text', req: false, on: true }];
+  return c;
+};
+
+</script>
+<script>
+/* Python Snippets page: wiring only. Everything the code says comes from sn_core.js (SNIP). */
+(function () {
+  'use strict';
+  const S = window.DE_SUITE, N = window.SNIP, $ = S.$, esc = S.esc;
+  const store = S.store('dsn.');
+  let cfg, st = { example: false }, seen = { reveal: new Set(), other: new Set(), all: false }, built = null, aiOut = null;
+
+  /* saved settings can be anything: keep what has the right shape, the rest comes from a blank */
+  function fit(blank, s) {
+    if (Array.isArray(blank)) return Array.isArray(s) ? s.filter(x => x != null && typeof x === typeof (blank[0] === undefined ? x : blank[0])).map(x => (blank[0] && typeof blank[0] === 'object' ? fit(blank[0], x) : x)) : blank;
+    if (blank && typeof blank === 'object') { const o = {}; Object.keys(blank).forEach(k => { o[k] = s && typeof s === 'object' ? fit(blank[k], s[k]) : blank[k]; }); return o; }
+    return typeof s === typeof blank ? s : blank;
+  }
+  function restore(s) {
+    const b = N.blank(), c = fit(b, s);
+    c.types.cols = (Array.isArray(s && s.types && s.types.cols) ? s.types.cols : []).filter(x => x && typeof x.name === 'string').map(x => ({ name: x.name, type: N.TYPES.some(t => t[0] === x.type) ? x.type : 'text', req: !!x.req, on: x.on !== false }));
+    if (!N.TASKS.some(t => t[0] === c.task)) c.task = 'merge';
+    if (!/^(pandas|pyspark)$/.test(c.lib)) c.lib = 'pandas';
+    if (!/^(show|try)$/.test(c.mode)) c.mode = 'show';
+    return c;
+  }
+  const firstLine = t => String(t || '').replace(/\r\n?/g, '\n').split('\n').find(l => l.trim() !== '') || '';
+  function save() {
+    const c = JSON.parse(JSON.stringify(cfg));
+    c.a.head = firstLine(c.a.head); c.b.head = firstLine(c.b.head);   // the rows are only for suggesting types; they're never kept
+    store.set('cfg', c); store.set('st', st);
+  }
+  const get = (o, p) => p.split('.').reduce((x, k) => (x == null ? x : x[k]), o);
+  const set = (o, p, v) => { const ks = p.split('.'), last = ks.pop(); ks.reduce((x, k) => x[k], o)[last] = v; };
+
+  function fill() {
+    document.querySelectorAll('[data-k]').forEach(el => {
+      const v = get(cfg, el.dataset.k);
+      if (el.type === 'radio') el.checked = el.value === v; else if (el.type === 'checkbox') el.checked = !!v; else if (document.activeElement !== el) el.value = v == null ? '' : v;
+    });
+    $('exampleBanner').hidden = !st.example;
+  }
+
+  /* ---------- the settings form for the chosen task ---------- */
+  const opts = (list, v, empty) => (empty != null ? '<option value="">' + esc(empty) + '</option>' : '') + list.map(o => { const [k, l] = Array.isArray(o) ? o : [o, o]; return '<option value="' + esc(k) + '"' + (k === v ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('')
+    + (v && !list.some(o => (Array.isArray(o) ? o[0] : o) === v) ? '<option value="' + esc(v) + '" selected>' + esc(v) + ' (not a column)</option>' : '');
+  const sel = (path, list, v, empty, label) => '<select data-k="' + path + '" aria-label="' + esc(label || path) + '">' + opts(list, v, empty) + '</select>';
+  const chk = (path, v, text) => '<label class="chk"><input type="checkbox" data-k="' + path + '"' + (v ? ' checked' : '') + '> <span>' + text + '</span></label>';
+  const txt = (path, v, ph, label) => '<input type="text" class="plain" data-k="' + path + '" value="' + esc(v) + '" placeholder="' + esc(ph || '') + '" spellcheck="false" autocomplete="off" aria-label="' + esc(label || path) + '">';
+  const lab = (text, hint, inner, wide) => '<label class="lab"' + (wide ? ' style="grid-column:1/-1"' : '') + '>' + text + (hint ? ' <span class="hint">' + hint + '</span>' : '') + inner + '</label>';
+  const chips = (path, list, chosen, ordered) => '<div class="chips">' + (list.length ? list.map(c => { const at = chosen.indexOf(c); return '<button type="button" class="chip" data-chip="' + path + '" data-v="' + esc(c) + '" aria-pressed="' + (at >= 0) + '">' + esc(c) + (ordered && at >= 0 ? '<small>' + (at + 1) + '</small>' : '') + '</button>'; }).join('') : '<span class="note small">Paste the columns in Step 2 first.</span>') + '</div>';
+  function keyRows(path, keys, A, B, an, bn) {
+    return '<div class="rlist">' + keys.map((k, i) => '<div class="rrow snkey" data-list="' + path + '" data-i="' + i + '">'
+      + '<select data-f="l" aria-label="Column of ' + esc(an) + '">' + opts(A, k.l, 'Column of ' + an) + '</select><span class="eq" aria-hidden="true">=</span>'
+      + '<select data-f="r" aria-label="Column of ' + esc(bn) + '">' + opts(B, k.r, 'Column of ' + bn) + '</select>'
+      + (keys.length > 1 ? '<button type="button" class="x" data-del aria-label="Remove this key column">&times;</button>' : '<span></span>') + '</div>').join('')
+      + '</div><div><button type="button" class="btn" data-add="' + path + '">Add a key column</button> <span class="hint">for a key made of two or more columns</span></div>';
+  }
+  function drawForm() {
+    const A = N.cols(cfg.a), B = N.cols(cfg.b), an = cfg.a.name || 'table', bn = cfg.b.name || 'second table', T = cfg.task;
+    let h = '';
+    if (T === 'merge') {
+      const m = cfg.merge;
+      $('formLede').textContent = 'Which columns match, which rows to keep, and which columns to bring in.';
+      h = '<div class="picker"><div class="picker-head"><h3>Match on</h3><span class="hint">' + esc(an) + ' column = ' + esc(bn) + ' column</span></div>' + keyRows('merge.keys', m.keys, A, B, an, bn) + '</div>'
+        + '<div class="qgrid">' + lab('Rows to keep', '', sel('merge.how', [['left', 'Every row of ' + an + ' (left join)'], ['inner', 'Only rows that match (inner join)'], ['outer', 'Every row of both (full outer join)']], m.how, null, 'Rows to keep'))
+        + lab('When a key is on two rows of ' + esc(bn), '', sel('merge.dupes', [['stop', 'Stop and show them (safest)'], ['first', 'Use the first row'], ['allow', 'Allow it: rows repeat']], m.dupes, null, 'Repeated keys'))
+        + lab('Name of the result', '', txt('merge.out', m.out, 'merged', 'Name of the result')) + '</div>'
+        + '<div class="picker"><div class="picker-head"><h3>Columns to bring from ' + esc(bn) + '</h3><span class="hint">none chosen = all of them</span></div>' + chips('merge.bring', B.filter(c => m.keys.every(k => k.r !== c)), m.bring) + '</div>'
+        + chk('merge.loose', m.loose, 'Ignore capitals and spaces around the key (ABC = abc )') + chk('merge.flag', m.flag, 'Keep a _match column saying where each row came from');
+    }
+    if (T === 'group') {
+      const g = cfg.group, names = g.measures.map(N.measureName);
+      $('formLede').textContent = 'What makes a group, and what to work out for each group.';
+      h = '<div class="picker"><div class="picker-head"><h3>One row per</h3><span class="hint">none chosen = one row for the whole table</span></div>' + chips('group.by', A, g.by) + '</div>'
+        + '<div class="picker"><div class="picker-head"><h3>Work out</h3></div><div class="rlist">' + g.measures.map((m, i) => '<div class="rrow snmeasure" data-list="group.measures" data-i="' + i + '">'
+          + '<select data-f="fn" aria-label="What to work out">' + opts(N.FNS, m.fn) + '</select>'
+          + (m.fn === 'size' ? '<span class="muted small" style="align-self:center">every row</span>' : '<select data-f="col" aria-label="Of which column">' + opts(A, m.col, 'Of column') + '</select>')
+          + '<input type="text" class="plain" data-f="name" value="' + esc(m.name) + '" placeholder="' + esc(N.measureName(Object.assign({}, m, { name: '' }))) + '" spellcheck="false" aria-label="Name of the result">'
+          + (g.measures.length > 1 ? '<button type="button" class="x" data-del aria-label="Remove">&times;</button>' : '<span></span>') + '</div>').join('') + '</div>'
+        + '<div><button type="button" class="btn" data-add="group.measures">Add another</button></div></div>'
+        + '<div class="qgrid">' + (g.measures.some(m => /latest|earliest/.test(m.fn)) ? lab('Order rows by', 'for latest and earliest', sel('group.order', A, g.order, 'Choose a column', 'Order rows by')) : '')
+        + lab('Keep only groups where', 'optional', '<span class="snhaving">' + sel('group.having.name', names, g.having.name, '(all groups)', 'Result to filter on') + (g.having.name ? sel('group.having.op', ['>', '>=', '<', '<=', '==', '!='], g.having.op, null, 'Compare') + txt('group.having.value', g.having.value, '100', 'Value') : '') + '</span>')
+        + lab('Add % of total for', 'optional', sel('group.pct', names, g.pct, '(none)', '% of total'))
+        + lab('Sort by', 'optional', sel('group.sort.name', names, g.sort.name, '(group order)', 'Sort by'))
+        + lab('Name of the result', '', txt('group.out', g.out, 'summary', 'Name of the result')) + '</div>'
+        + (g.sort.name ? chk('group.sort.desc', g.sort.desc, 'Biggest first') : '') + (g.by.length ? chk('group.keepEmpty', g.keepEmpty, 'Keep rows with an empty group value as their own group') : '');
+    }
+    if (T === 'ri') {
+      const r = cfg.ri;
+      $('formLede').textContent = 'Which column of ' + an + ' points at which column of ' + bn + ', and what to do with rows that point at nothing.';
+      h = '<div class="picker"><div class="picker-head"><h3>Reference</h3><span class="hint">' + esc(an) + ' column → ' + esc(bn) + ' column</span></div>' + keyRows('ri.keys', r.keys, A, B, an, bn) + '</div>'
+        + '<div class="qgrid">' + lab('A row with no key at all', '', sel('ri.missing', [['allow', 'Is allowed (counted apart)'], ['orphan', 'Counts as an orphan']], r.missing, null, 'Rows with no key'))
+        + lab('Rows that point at nothing', '', sel('ri.action', [['report', 'Show them'], ['split', 'Set them aside in their own table'], ['stop', 'Stop with an error']], r.action, null, 'Action')) + '</div>'
+        + chk('ri.loose', r.loose, 'Ignore capitals and spaces around the key') + chk('ri.unused', r.unused, 'Also list rows of ' + esc(bn) + ' that nothing points at');
+    }
+    if (T === 'types') {
+      const t = cfg.types, list = N.typeCols(cfg);
+      $('formLede').textContent = 'The type each column should have, and whether it may be empty. Untick a column to leave it out of the check.';
+      h = '<div class="tablewrap"><table class="maptable sntypes"><thead><tr><th scope="col">Check</th><th scope="col">Column</th><th scope="col">Should be</th><th scope="col">Required</th></tr></thead><tbody>'
+        + (list.length ? list.map((c, i) => '<tr data-list="types.cols" data-i="' + i + '"><td><input type="checkbox" data-f="on"' + (c.on ? ' checked' : '') + ' aria-label="Check ' + esc(c.name) + '"></td><td class="nm">' + esc(c.name) + '</td><td><select data-f="type" aria-label="Type of ' + esc(c.name) + '">' + opts(N.TYPES, c.type) + '</select></td><td><input type="checkbox" data-f="req"' + (c.req ? ' checked' : '') + ' aria-label="' + esc(c.name) + ' is required"></td></tr>').join('') : '<tr><td colspan="4" class="note small">Paste the columns in Step 2 first.</td></tr>')
+        + '</tbody></table></div>'
+        + '<div class="qgrid">' + lab('Rows with a problem', '', sel('types.action', [['report', 'Show them'], ['split', 'Set them aside, with the reason'], ['stop', 'Stop with an error']], t.action, null, 'Rows with a problem'))
+        + lab('Date format', cfg.lib === 'pandas' ? 'optional: only this one, e.g. %m/%d/%Y' : 'optional, one per line: tried after yyyy-MM-dd', cfg.lib === 'pandas' ? txt('types.formats', t.formats, '%m/%d/%Y', 'Date format') : '<textarea data-k="types.formats" rows="2" spellcheck="false" placeholder="M/d/yyyy" aria-label="Date formats">' + esc(t.formats) + '</textarea>') + '</div>'
+        + chk('types.convert', t.convert, 'Also make a copy with every checked column converted to its type') + chk('types.dayFirst', t.dayFirst, 'Dates are written day first (31/12/2026)') + chk('types.extra', t.extra, 'Name columns that aren’t in the list');
+    }
+    $('taskForm').innerHTML = h;
+  }
+
+  /* ---------- the steps ---------- */
+  const KW = 'def|return|if|elif|else|for|while|in|not|and|or|import|from|as|raise|True|False|None|lambda|is|continue|break|with|try|except|pass';
+  const hl = code => code.replace(new RegExp('("""[\\s\\S]*?"""|\'\'\'[\\s\\S]*?\'\'\')|(#[^\\n]*)|([rfbRFB]{0,2}"(?:\\\\.|[^"\\\\\\n])*"|[rfbRFB]{0,2}\'(?:\\\\.|[^\'\\\\\\n])*\')|\\b(' + KW + ')\\b|([^#"\'\\w]+|\\w+)', 'g'),
+    (m, doc, com, str, kw, other) => doc || str ? '<span class="tok-str">' + esc(m) + '</span>' : com ? '<span class="tok-com">' + esc(m) + '</span>' : kw ? '<span class="tok-kw">' + esc(m) + '</span>' : esc(m));
+  N.highlight = hl;
+  function renderLearn(errs) {
+    $('learn').hidden = !!errs.length;
+    if (errs.length) { built = null; return; }
+    const other = cfg.lib === 'pandas' ? 'pyspark' : 'pandas', otherName = other === 'pandas' ? 'pandas' : 'PySpark', b = N.build(cfg), o = N.build(cfg, other), tryIt = cfg.mode === 'try';
+    built = b;
+    $('snIntro').innerHTML = '<h3>' + esc(b.title) + '</h3><p>' + esc(b.intro) + '</p>';
+    $('snSteps').innerHTML = b.steps.map((s, i) => {
+      const shown = !tryIt || seen.reveal.has(s.id) || seen.all, os = o.steps.find(x => x.id === s.id);
+      return '<li class="snstep" data-step="' + s.id + '"><div class="snhead"><span class="snnum">' + (i + 1) + '</span><h3>' + esc(s.title) + '</h3></div><p>' + esc(s.why) + '</p>'
+        + (tryIt ? '<p class="snhint"><b>Try it:</b> ' + esc(s.hint) + '</p>' : '')
+        + (shown ? '<pre class="stepcode">' + hl(s.code.join('\n')) + '</pre>' : '<button type="button" class="btn" data-reveal="' + s.id + '">Show the code for this step</button>')
+        + (os && shown ? '<button type="button" class="linkbtn snother" data-other="' + s.id + '" aria-expanded="' + seen.other.has(s.id) + '">' + (seen.other.has(s.id) ? 'Hide the ' + otherName + ' version' : 'See it in ' + otherName) + '</button>'
+          + (seen.other.has(s.id) ? '<p class="snaltcap">The same step in ' + otherName + ':</p><pre class="stepcode snalt" aria-label="The same step in ' + otherName + '">' + hl(os.code.join('\n')) + '</pre>' : '') : '') + '</li>';
+    }).join('');
+    $('snMistakes').innerHTML = b.mistakes.map(m => '<li>' + esc(m) + '</li>').join('');
+    $('snVerify').innerHTML = b.verify.map(m => '<li>' + esc(m) + '</li>').join('');
+    const all = !tryIt || seen.all || b.steps.every(s => seen.reveal.has(s.id));
+    $('codeView').innerHTML = all ? hl(b.code) : '<span class="tok-com"># Hidden while you try each step. Show the steps one by one above, or the whole snippet here.</span>';
+    $('showAll').hidden = all;
+    $('codeTitle').textContent = 'Whole snippet (' + (cfg.lib === 'pandas' ? 'pandas' : 'PySpark') + ')';
+  }
+
+  function renderAi(errs) {
+    const explain = cfg.aiKind === 'explain';
+    $('aiReqLabel').textContent = explain ? 'Anything you’d like explained in particular? (optional)' : 'What should it also do? (in plain words)';
+    $('aiReq').placeholder = explain ? 'why the keys are turned into text' : 'also keep only Gold customers, and add the order month';
+    $('promptView').textContent = errs.length ? 'Fix the items in Step 3 first.' : S.fullPrompt(N.aiPrompt(cfg));
+    $('replyBox').hidden = explain;
+    aiOut = null; $('replyOut').hidden = true; $('replyMsg').innerHTML = '';
+    if (explain || !cfg.aiReply.trim() || errs.length) return;
+    const r = N.aiParse(cfg.aiReply, cfg, S.parseBlocks, S.fields);
+    if (r.err) { $('replyMsg').innerHTML = S.msg('err', esc(r.err)); return; }
+    aiOut = r;
+    $('replyMsg').innerHTML = (r.changed ? S.msg('ok', '<b>What changed, according to Copilot:</b><br>' + esc(r.changed).replace(/\n/g, '<br>')) : '')
+      + r.warn.map(w => S.msg('warn', esc(w))).join('') + (r.unknown.length ? S.msg('warn', 'These column names aren’t in your tables and the code doesn’t seem to make them: ' + r.unknown.map(esc).join(', ') + '. Check the spelling.') : '')
+      + S.msg('info', 'Read it step by step before you run it, and run it on a copy first. Compare the counts it prints with the page’s version.');
+    $('aiView').innerHTML = hl(r.code); $('replyOut').hidden = false;
+  }
+
+  function render() {
+    const T = cfg.task, two = T === 'merge' || T === 'ri';
+    $('taskPick').innerHTML = N.TASKS.map(t => '<button type="button" class="sntask" role="radio" aria-checked="' + (t[0] === T) + '" data-task="' + t[0] + '"><b>' + esc(t[1]) + '</b><span>' + esc(t[2]) + '</span></button>').join('');
+    $('modeHint').textContent = cfg.mode === 'try' ? 'Each step says what to do and gives a hint. Write it yourself, then open the code to compare.' : 'Each step’s code sits under its explanation.';
+    $('bBox').hidden = !two;
+    $('aTitle').textContent = T === 'merge' ? 'Left table (keeps its rows)' : T === 'ri' ? 'Table with the reference' : 'Table';
+    $('bTitle').textContent = T === 'merge' ? 'Right table (columns come from it)' : 'Table it points to';
+    const A = N.parseTable(cfg.a.head), B = N.cols(cfg.b);
+    $('aCols').textContent = A.cols.length ? A.cols.length + ' column' + (A.cols.length > 1 ? 's' : '') + (A.rows.length ? ', ' + A.rows.length + ' sample row' + (A.rows.length > 1 ? 's' : '') + ' (used to suggest types, not kept)' : '') : '';
+    $('bCols').textContent = B.length ? B.length + ' column' + (B.length > 1 ? 's' : '') : '';
+    drawForm(); renderOut(); fill();
+  }
+  function renderOut() {
+    const P = N.problems(cfg), errs = P.filter(p => p.sev === 'err');
+    $('setupMsg').innerHTML = P.map(p => S.msg(p.sev === 'err' ? 'err' : p.sev === 'warn' ? 'warn' : 'info', esc(p.msg))).join('')
+      + (errs.length ? '' : '');
+    renderLearn(errs); renderAi(errs); save();
+  }
+
+  function toBlank(keep) {
+    const keepPath = keep && keep.dataset && keep.dataset.k, keepVal = keepPath ? keep.value : null;
+    const b = N.blank(); b.task = cfg.task; b.lib = cfg.lib; b.mode = cfg.mode;
+    cfg = b; st.example = false;
+    if (keepPath) set(cfg, keepPath, keepVal);
+    seen = { reveal: new Set(), other: new Set(), all: false };
+    render();
+  }
+
+  function init() {
+    S.nav();
+    const saved = store.get('cfg', null);
+    if (saved) { cfg = restore(saved); st = Object.assign({ example: false }, store.get('st', {})); }
+    else if (store.get('blank', false)) cfg = N.blank();
+    else { cfg = window.SNIP_EX(N); st.example = true; }
+    render();
+
+    document.addEventListener('input', e => {
+      const el = e.target, row = el.closest('[data-list]');
+      if (row && el.dataset.f && (el.tagName === 'TEXTAREA' || el.type === 'text')) {
+        const item = get(cfg, row.dataset.list)[Number(row.dataset.i)], was = row.dataset.list === 'group.measures' ? N.measureName(item) : null;
+        item[el.dataset.f] = el.value;
+        if (was != null) {
+          const now = N.measureName(item), g = cfg.group; if (g.having.name === was) g.having.name = now; if (g.sort.name === was) g.sort.name = now; if (g.pct === was) g.pct = now;   // a renamed result stays chosen
+          const names = g.measures.map(N.measureName);   // refresh the lists that offer the results, without redrawing the box being typed in
+          [['group.having.name', '(all groups)'], ['group.pct', '(none)'], ['group.sort.name', '(group order)']].forEach(([k, empty]) => { const el2 = document.querySelector('select[data-k="' + k + '"]'); if (el2) el2.innerHTML = opts(names, get(cfg, k), empty); });
+        }
+        renderOut(); return;
+      }
+      if (!el.dataset.k || el.type === 'radio' || el.type === 'checkbox' || el.tagName === 'SELECT') return;
+      set(cfg, el.dataset.k, el.value);
+      if (/^(a|b)\.(head|name)$/.test(el.dataset.k)) {
+        if (el.dataset.k === 'a.head' && N.parseTable(el.value).rows.length) cfg.types.cols = N.typeCols(cfg);   // keep the guesses from the rows
+        const t = document.activeElement; render(); if (t && t.focus) t.focus();
+        return;
+      }
+      renderOut();
+    });
+    document.addEventListener('change', e => {
+      const el = e.target, row = el.closest('[data-list]');
+      if (el.type === 'text' || el.tagName === 'TEXTAREA') return;   // typed text was taken on input; redrawing here would move the focus the person just gave another box
+      if (row && el.dataset.f) {
+        if (row.dataset.list === 'types.cols') cfg.types.cols = N.typeCols(cfg);   // the list shown is the guessed one: keep it
+        get(cfg, row.dataset.list)[Number(row.dataset.i)][el.dataset.f] = el.type === 'checkbox' ? el.checked : el.value;
+        render(); return;
+      }
+      if (!el.dataset.k) return;
+      if (el.type === 'radio') { if (!el.checked) return; set(cfg, el.dataset.k, el.value); }
+      else set(cfg, el.dataset.k, el.type === 'checkbox' ? el.checked : el.value);
+      if (el.dataset.k === 'mode' || el.dataset.k === 'lib') seen = { reveal: new Set(), other: new Set(), all: false };
+      if (el.dataset.k === 'group.having.name' && el.value === '') cfg.group.having = { name: '', op: '>', value: '' };
+      render();
+    });
+    document.addEventListener('click', e => {
+      const t = e.target.closest('[data-task]'), chip = e.target.closest('[data-chip]'), addB = e.target.closest('[data-add]'), del = e.target.closest('[data-del]');
+      const rev = e.target.closest('[data-reveal]'), oth = e.target.closest('[data-other]');
+      if (t) { cfg.task = t.dataset.task; seen = { reveal: new Set(), other: new Set(), all: false }; render(); const b = document.querySelector('[data-task="' + cfg.task + '"]'); if (b) b.focus(); return; }
+      if (chip) { const a = get(cfg, chip.dataset.chip), i = a.indexOf(chip.dataset.v); if (i >= 0) a.splice(i, 1); else a.push(chip.dataset.v); render(); return; }
+      if (addB) { const p = addB.dataset.add; get(cfg, p).push(p === 'group.measures' ? { col: '', fn: 'sum', name: '' } : { l: '', r: '' }); render(); return; }
+      if (del) { const row = del.closest('[data-list]'); get(cfg, row.dataset.list).splice(Number(row.dataset.i), 1); render(); return; }
+      if (rev) { seen.reveal.add(rev.dataset.reveal); renderLearn([]); const b = document.querySelector('[data-step="' + rev.dataset.reveal + '"] pre'); if (b) b.setAttribute('tabindex', '-1'), b.focus(); return; }
+      if (oth) { const id = oth.dataset.other; if (seen.other.has(id)) seen.other.delete(id); else seen.other.add(id); renderLearn([]); const b = document.querySelector('[data-other="' + id + '"]'); if (b) b.focus(); return; }
+    });
+    $('taskPick').addEventListener('keydown', e => {
+      if (!/^Arrow(Left|Right|Up|Down)$/.test(e.key)) return;
+      const ids = N.TASKS.map(x => x[0]), i = ids.indexOf(cfg.task), d = /Right|Down/.test(e.key) ? 1 : -1;
+      cfg.task = ids[(i + d + ids.length) % ids.length]; seen = { reveal: new Set(), other: new Set(), all: false }; render(); document.querySelector('[data-task="' + cfg.task + '"]').focus(); e.preventDefault();
+    });
+    $('showAll').addEventListener('click', () => { seen.all = true; renderLearn([]); });
+    $('startOwn').addEventListener('click', () => toBlank(null));
+    S.ownEntry({ isExample: () => st.example, toBlank });
+    S.clearSetup({ onClear: () => { store.clear(); store.set('blank', true); st = { example: false }; cfg = N.blank(); seen = { reveal: new Set(), other: new Set(), all: false }; render(); } });
+    const fileBase = () => (cfg.task === 'merge' ? 'merge_' + cfg.a.name + '_' + cfg.b.name : cfg.task === 'ri' ? 'check_' + cfg.a.name + '_' + cfg.b.name : cfg.task === 'group' ? 'group_' + cfg.a.name : 'types_' + cfg.a.name) + (cfg.lib === 'pandas' ? '' : '_pyspark');
+    S.wireCopy({
+      code: () => built && built.code, py: () => built && ({ name: fileBase() + '.py', text: built.code }),
+      prompt: () => $('promptView').textContent, ai: () => aiOut && ({ name: fileBase() + '_copilot.py', text: aiOut.code })
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+</script>
+</body>
+</html>
