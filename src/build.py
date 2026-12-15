@@ -22,7 +22,8 @@ PAGES = {
     'adf-pipeline-generator.html': ('ADF Pipeline Generator', 'Describe a load and get an Azure Data Factory pipeline as JSON, with datasets, supporting SQL and build steps.', 'adf_body.html', ['suite.js', 'adf_core.js', 'adf_med.js', 'adf_change.js', 'adf_ex.js', 'adf_ui.js', 'adf_change_ui.js']),
     'python-script-generator.html': ('Python Script Generator', 'A pandas script for cleaning, checking and reshaping a file, as a Jupyter notebook or a .py script.', 'ps_body.html', ['suite.js', 'ps_core.js', 'ps_tasks.js', 'ps_ex.js', 'ps_ui.js']),
     'data-notebook.html': ('Data Notebook', 'Open a CSV, Excel workbook, Parquet file or Delta table and work through it in steps, like a notebook with no code: check every column and fix what it finds, filter, clean, reshape and look up, then download the result as CSV or Excel. Read in your browser; nothing is uploaded or installed.', 'nb_body.html', ['suite.js', 'fr_unzip.js', 'fr_read.js', 'fr_core.js', 'fr_ex.js', 'fr_xlsx.js', 'nb_steps.js', 'nb_ui.js']),
-    'python-snippets.html': ('Python Snippets', 'Code for common data engineering tasks in pandas or PySpark (merge, group and aggregate, referential integrity, data types), in small steps that explain what each part does and why.', 'sn_body.html', ['suite.js', 'sn_core.js', 'sn_ex.js', 'sn_ui.js']),
+    # Removed Dec 2026 (owner: learning is kept apart from the toolkit). The address stays so old links still land somewhere.
+    'python-snippets.html': ('Page removed', 'This page is no longer part of the Foster BI Data Engineering Toolkit.', 'removed_body.html', ['removed.js']),
     'python-notebook-generator.html': ('Python Notebook Generator', 'Bronze, silver and gold PySpark notebooks for Databricks, built from your columns and rules and run by Azure Data Factory.', 'py_body.html', ['suite.js', 'py_core.js', 'py_ex.js', 'py_ui.js']),
 }
 def page(name):
