@@ -7,16 +7,14 @@
     { file: 'adf-pipeline-generator.html', name: 'ADF Pipeline Generator', prefix: 'dea.' },
     { file: 'python-notebook-generator.html', name: 'Python Notebook Generator (Databricks)', prefix: 'dep.' },
     { file: 'python-script-generator.html', name: 'Python Script Generator (pandas)', prefix: 'des.' },
-    { file: 'data-notebook.html', name: 'Data Notebook (CSV, Excel, Parquet, Delta)', prefix: 'dnb.' },
-    { file: 'python-snippets.html', name: 'Python Snippets (learn the code)', prefix: 'dsn.' }
+    { file: 'data-notebook.html', name: 'Data Notebook (CSV, Excel, Parquet, Delta)', prefix: 'dnb.' }
   ];
   S.PREFIXES = S.TOOLS.map(t => t.prefix);
   S.NEXT = {
-    'python-snippets.html': [['data-notebook.html', 'Look inside a file first, no code: rows, column checks and keys'], ['python-script-generator.html', 'A whole pandas script for cleaning one file'], ['python-notebook-generator.html', 'Bronze, silver and gold notebooks for Databricks']],
     'adf-pipeline-generator.html': [['python-notebook-generator.html', 'Write the Databricks notebooks this pipeline runs']],
     'python-notebook-generator.html': [['adf-pipeline-generator.html', 'Build the ADF pipeline that runs this notebook'], ['python-script-generator.html', 'Prepare a file with pandas, outside Databricks']],
     'data-notebook.html': [['python-script-generator.html', 'Clean every new file like this with a pandas script'], ['python-notebook-generator.html', 'Clean it at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the file on a schedule with Azure Data Factory']],
-    'python-script-generator.html': [['python-snippets.html', 'Learn the code for merges, groups and checks, step by step'], ['data-notebook.html', 'Look inside the file first: rows, column checks and keys'], ['python-notebook-generator.html', 'Do this at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the cleaned data on a schedule with Azure Data Factory']]
+    'python-script-generator.html': [['data-notebook.html', 'Look inside the file first: rows, column checks and keys'], ['python-notebook-generator.html', 'Do this at scale in Databricks: bronze, silver and gold notebooks'], ['adf-pipeline-generator.html', 'Load the cleaned data on a schedule with Azure Data Factory']]
   };
   S.END = '=== END OF PROMPT ===';
   S.READ_RULE = '\n\nHOW TO READ THIS PROMPT\n'
